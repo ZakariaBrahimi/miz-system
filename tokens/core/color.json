@@ -1,0 +1,63 @@
+{
+  "color": {
+    "$type": "color",
+    "white": { "$value": "#FFFFFF" },
+    "black": { "$value": "#000000" },
+    "primary": {
+      "50":  { "$value": "#EBF4F9", "$description": "Fix: app value kept; partner file had #FAFDFE (indistinguishable from white)" },
+      "100": { "$value": "#D8EAF3" },
+      "200": { "$value": "#B1D4E7" },
+      "300": { "$value": "#89BFDC" },
+      "400": { "$value": "#62A9D0" },
+      "500": { "$value": "#2F769D" },
+      "600": { "$value": "#1F4E67", "$description": "Brand primary" },
+      "700": { "$value": "#1C455A", "$description": "Fix: Figma #235976 is lighter than 600; set to midpoint of 600 and 800" },
+      "800": { "$value": "#183B4E", "$description": "From app file (missing in partner file)" },
+      "900": { "$value": "#0C1E27" }
+    },
+    "secondary": {
+      "50":  { "$value": "#FEFDE6" },
+      "100": { "$value": "#FDFACE" },
+      "200": { "$value": "#FCF69C" },
+      "300": { "$value": "#FAF16B" },
+      "400": { "$value": "#F9EC39" },
+      "500": { "$value": "#F8E91D", "$description": "Brand secondary. Never use as text on light backgrounds" },
+      "600": { "$value": "#DFBE1B" },
+      "700": { "$value": "#948B05" },
+      "800": { "$value": "#635D03" },
+      "900": { "$value": "#312E02" }
+    },
+    "gray": {
+      "50":  { "$value": "#F7F8F9" },
+      "100": { "$value": "#F1F5F9" },
+      "200": { "$value": "#E2E8F0" },
+      "300": { "$value": "#CBD5E1" },
+      "400": { "$value": "#94A3B8" },
+      "500": { "$value": "#64748B" },
+      "600": { "$value": "#475569" },
+      "700": { "$value": "#334155" },
+      "800": { "$value": "#1E293B" },
+      "900": { "$value": "#0F172A" }
+    },
+    "success": {
+      "50":  { "$value": "#E9F8EF" },
+      "500": { "$value": "#3D9456" },
+      "700": { "$value": "#2B6B3E", "$description": "Added: AA-contrast text on success-50" }
+    },
+    "error": {
+      "50":  { "$value": "#FFF9F9" },
+      "100": { "$value": "#FFE0E0" },
+      "500": { "$value": "#CC0912" },
+      "700": { "$value": "#A3070E", "$description": "Added: hover/pressed for destructive buttons" }
+    },
+    "warning": {
+      "50":  { "$value": "#FFFCF5" },
+      "500": { "$value": "#F79009" },
+      "700": { "$value": "#B54708", "$description": "Added: AA-contrast text on warning-50" }
+    },
+    "surface": {
+      "canvas": { "$value": "#FFFFFF" },
+      "subtle": { "$value": "#FBFBFB", "$description": "Figma 'backgraound' / 'Backgraound 2'" }
+    }
+  }
+}

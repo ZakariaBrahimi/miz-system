@@ -1,0 +1,5 @@
+packages:
+  - packages/tokens
+  - packages/react
+onlyBuiltDependencies:
+  - esbuild

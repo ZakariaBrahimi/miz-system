@@ -1,0 +1,154 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "Poppins",
+          "IBM Plex Sans Arabic",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "arabic": {
+        "$value": [
+          "IBM Plex Sans Arabic",
+          "Poppins",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Arabic font found in the partner Figma (sidebar AR variant)"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "strong": {
+        "$value": 600,
+        "$description": "Bold (700) in app, SemiBold (600) in partner"
+      }
+    }
+  },
+  "typography": {
+    "h1": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "64px",
+        "lineHeight": "80px",
+        "fontWeight": 700
+      }
+    },
+    "h2": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "48px",
+        "lineHeight": "56px",
+        "fontWeight": 600
+      }
+    },
+    "h3": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "36px",
+        "lineHeight": "48px",
+        "fontWeight": 600
+      }
+    },
+    "h4": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 600
+      }
+    },
+    "h5": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 600
+      }
+    },
+    "text-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "18px",
+        "lineHeight": "25px",
+        "fontWeight": 400
+      }
+    },
+    "text-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      }
+    },
+    "text-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "14px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      }
+    },
+    "text-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "12px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      }
+    },
+    "text-xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "10px",
+        "lineHeight": "15px",
+        "fontWeight": 400
+      }
+    }
+  },
+  "control": {
+    "$type": "dimension",
+    "height-sm": {
+      "$value": "36px"
+    },
+    "height-md": {
+      "$value": "44px"
+    },
+    "height-lg": {
+      "$value": "50px"
+    },
+    "input-height": {
+      "$value": "44px"
+    },
+    "icon-sm": {
+      "$value": "16px"
+    },
+    "icon-md": {
+      "$value": "20px"
+    },
+    "icon-lg": {
+      "$value": "24px"
+    }
+  },
+  "$description": "Partner dashboard (React)."
+}

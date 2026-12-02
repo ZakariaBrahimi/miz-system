@@ -1,0 +1,14 @@
+node_modules/
+dist/
+storybook-static/
+coverage/
+.vercel
+*.log
+.DS_Store
+# Flutter
+packages/flutter/.dart_tool/
+packages/flutter/build/
+packages/flutter/.flutter-plugins*
+packages/flutter/pubspec.lock
+packages/flutter/widgetbook/.dart_tool/
+packages/flutter/widgetbook/build/

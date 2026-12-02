@@ -1,0 +1,32 @@
+{
+  "spacing": {
+    "$type": "dimension",
+    "0":  { "$value": "0px" },
+    "1":  { "$value": "4px" },
+    "2":  { "$value": "8px" },
+    "3":  { "$value": "12px" },
+    "4":  { "$value": "16px" },
+    "5":  { "$value": "20px" },
+    "6":  { "$value": "24px" },
+    "8":  { "$value": "32px" },
+    "10": { "$value": "40px" },
+    "12": { "$value": "48px" },
+    "16": { "$value": "64px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "sm":   { "$value": "4px" },
+    "md":   { "$value": "8px" },
+    "lg":   { "$value": "12px" },
+    "xl":   { "$value": "16px" },
+    "full": { "$value": "9999px" }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "xs": { "$value": { "color": "#1212170D", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" } },
+    "sm": { "$value": { "color": "#1212171A", "offsetX": "0px", "offsetY": "2px", "blur": "6px", "spread": "0px" }, "$description": "Added: dropdowns, tooltips" },
+    "md": { "$value": { "color": "#1212171F", "offsetX": "0px", "offsetY": "8px", "blur": "24px", "spread": "-4px" }, "$description": "Added: popovers, toasts" },
+    "lg": { "$value": { "color": "#12121729", "offsetX": "0px", "offsetY": "20px", "blur": "48px", "spread": "-8px" }, "$description": "Added: modals, sheets" }
+  }
+}

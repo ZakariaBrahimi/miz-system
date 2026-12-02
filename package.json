@@ -1,0 +1,16 @@
+{
+  "name": "miz-system",
+  "private": true,
+  "description": "Mizaniya Pay design system: shared tokens, React (partner) and Flutter (app) components",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "tokens": "pnpm --filter @miz/tokens build",
+    "build": "pnpm tokens && pnpm --filter @miz/react build",
+    "storybook": "pnpm --filter @miz/react storybook",
+    "build-storybook": "pnpm tokens && pnpm --filter @miz/react build-storybook",
+    "test": "pnpm --filter @miz/react test",
+    "lint": "pnpm --filter @miz/react lint",
+    "typecheck": "pnpm --filter @miz/react typecheck"
+  },
+  "engines": { "node": ">=20" }
+}

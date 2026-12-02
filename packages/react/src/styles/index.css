@@ -1,0 +1,46 @@
+/* @miz/react stylesheet. Import once: import '@miz/react/styles.css', then set
+   data-miz-theme="partner" (or "app") on <html>. Includes Tailwind's preflight reset in the
+   `base` layer; if the app also uses Tailwind v4 the duplicate reset is identical and harmless. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/preflight" layer(base);
+@import "tailwindcss/utilities" layer(utilities);
+@import "@miz/tokens/css/all.css";
+@import "@miz/tokens/tailwind.css";
+
+@source "../";
+
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+
+@layer base {
+  .miz-root,
+  [data-miz-theme] {
+    font-family: var(--miz-font-family-sans);
+    color: var(--miz-semantic-text-default);
+    -webkit-font-smoothing: antialiased;
+  }
+  [dir="rtl"] [data-miz-theme],
+  [data-miz-theme][dir="rtl"],
+  [dir="rtl"].miz-root {
+    font-family: var(--miz-font-family-arabic);
+  }
+}
+
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  &:focus-visible {
+    outline-color: var(--miz-semantic-focus-ring);
+  }
+}
+
+@keyframes miz-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@utility animate-shimmer {
+  background-image: linear-gradient(90deg, var(--miz-color-gray-100) 0%, var(--miz-color-gray-50) 40%, var(--miz-color-gray-100) 80%);
+  background-size: 200% 100%;
+  animation: miz-shimmer 1.4s var(--miz-easing-standard) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@miz/tokens",
+  "version": "0.1.0",
+  "description": "Mizaniya Pay design tokens (CSS variables, Tailwind v4 theme, TS, Dart)",
+  "type": "module",
+  "main": "./dist/js/index.js",
+  "types": "./dist/js/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/js/index.d.ts", "default": "./dist/js/index.js" },
+    "./css/core.css": "./dist/css/core.css",
+    "./css/theme-app.css": "./dist/css/theme-app.css",
+    "./css/theme-partner.css": "./dist/css/theme-partner.css",
+    "./css/all.css": "./dist/css/all.css",
+    "./tailwind.css": "./dist/tailwind/theme.css"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.3.0"
+  }
+}

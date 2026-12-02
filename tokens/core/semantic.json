@@ -1,0 +1,43 @@
+{
+  "semantic": {
+    "$type": "color",
+    "bg": {
+      "canvas":   { "$value": "{color.surface.canvas}" },
+      "surface":  { "$value": "{color.surface.subtle}" },
+      "subtle":   { "$value": "{color.gray.50}" },
+      "muted":    { "$value": "{color.gray.100}" },
+      "inverse":  { "$value": "{color.primary.600}" },
+      "brand-subtle": { "$value": "{color.primary.50}" }
+    },
+    "text": {
+      "default":  { "$value": "{color.black}" },
+      "strong":   { "$value": "{color.gray.900}" },
+      "muted":    { "$value": "{color.gray.500}" },
+      "placeholder": { "$value": "{color.gray.500}", "$description": "Fix: Gray 400 failed WCAG contrast on Gray 50" },
+      "disabled": { "$value": "{color.gray.400}" },
+      "inverse":  { "$value": "{color.white}" },
+      "brand":    { "$value": "{color.primary.600}" },
+      "error":    { "$value": "{color.error.500}" },
+      "success":  { "$value": "{color.success.700}" },
+      "warning":  { "$value": "{color.warning.700}" }
+    },
+    "border": {
+      "default":  { "$value": "{color.gray.200}" },
+      "strong":   { "$value": "{color.gray.300}" },
+      "focus":    { "$value": "{color.primary.600}" },
+      "error":    { "$value": "{color.error.500}" },
+      "success":  { "$value": "{color.success.500}" }
+    },
+    "action": {
+      "primary":          { "$value": "{color.primary.600}" },
+      "primary-hover":    { "$value": "{color.primary.700}", "$description": "Improvement: hover darkens (Figma used lighter Primary 500)" },
+      "primary-pressed":  { "$value": "{color.primary.800}" },
+      "destructive":       { "$value": "{color.error.500}" },
+      "destructive-hover": { "$value": "{color.error.700}" },
+      "success":          { "$value": "{color.success.500}" },
+      "disabled-bg":      { "$value": "{color.gray.100}", "$description": "Improvement: one disabled style for both products" },
+      "disabled-text":    { "$value": "{color.gray.400}" }
+    },
+    "focus-ring": { "$value": "{color.primary.400}", "$description": "Improvement: visible keyboard focus (not in Figma)" }
+  }
+}

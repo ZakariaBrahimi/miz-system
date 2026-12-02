@@ -1,0 +1,22 @@
+{
+  "duration": {
+    "$type": "duration",
+    "instant":  { "$value": "0ms" },
+    "fast":     { "$value": "120ms", "$description": "Hover, press, color" },
+    "base":     { "$value": "200ms", "$description": "Dropdowns, tooltips, inputs" },
+    "slow":     { "$value": "320ms", "$description": "Modals, sheets, page transitions" },
+    "emphasis": { "$value": "600ms", "$description": "Success moments only" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard":   { "$value": [0.2, 0, 0, 1] },
+    "decelerate": { "$value": [0, 0, 0, 1] },
+    "accelerate": { "$value": [0.3, 0, 1, 1] },
+    "emphasized": { "$value": [0.2, 0, 0, 1.2] }
+  },
+  "spring": {
+    "snappy": { "$type": "spring", "$value": { "stiffness": 400, "damping": 30, "mass": 1 } },
+    "gentle": { "$type": "spring", "$value": { "stiffness": 220, "damping": 26, "mass": 1 } },
+    "bouncy": { "$type": "spring", "$value": { "stiffness": 500, "damping": 18, "mass": 1 } }
+  }
+}
