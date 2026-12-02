@@ -3,21 +3,29 @@
   "version": "0.1.0",
   "description": "Mizaniya Pay React components (partner dashboard), animated with Motion",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "pnpm tokens && vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o storybook-static"
+    "build-storybook": "pnpm tokens && storybook build -o storybook-static",
+    "tokens": "pnpm --filter @miz/tokens build"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
