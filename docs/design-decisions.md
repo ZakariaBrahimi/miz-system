@@ -51,6 +51,20 @@ Sources:
 | Sidebar | collapsed 72px mode with tooltips; active icon switches outline → bold | Figma has a collapse button but no collapsed design |
 | Sidebar workspace switch | small (`sm`) segmented control | "Technical" was clipped at 241px |
 
+### App (Flutter) components
+
+| Component | Change | Why |
+|---|---|---|
+| Balance card | Primary 600 → 500 gradient (Figma used Primary 700 `#235976`) | the palette fix made 700 darker; the gradient keeps the card's lighter navy |
+| Balance card | digits roll on change; hide blurs amounts | motion + privacy without layout jump |
+| Quick action | lock icon + 10px "KYC Required" badge (Figma 7.5px); locked tiles open an explanation sheet | 7.5px text is unreadable; locked tiles were dead ends |
+| Quick action / bottom nav | inactive labels Gray 500 (Figma Gray 400) | Gray 400 on white is ~2.6:1 |
+| Bottom nav | sliding indicator, outline → bold icon morph, selection haptic | feedback on tab change |
+| OTP | active box 2px Secondary 500 border + soft glow (Figma 1px) | 1px yellow on Gray 50 is ~1.2:1, barely visible |
+| OTP | SMS autofill, paste, auto-advance, shake + haptic on error, resend countdown ring | usability |
+| Keypad / PIN | press scale + haptic, long-press delete clears, PIN dots pop and shake on error | feedback |
+| Transactions | grouped by date, incoming amounts green with "+" | scannability |
+
 ## 4. Motion (not in Figma)
 
 See [motion.md](./motion.md). All animation respects the OS "reduce motion" setting.

@@ -53,8 +53,18 @@ dependencies:
 ```
 
 ```dart
-MaterialApp(theme: MizTheme.app(), home: …);
+import 'package:miz_design/miz_design.dart';
+
+MaterialApp(theme: MizTheme.app(), home: …);   // context.miz.text.md, MizColors.primary600, MizMotion.of(context)…
 ```
+
+- **Satoshi** is not bundled (Fontshare licence). Keep declaring it in the app's `pubspec.yaml` as family `Satoshi`;
+  Poppins and IBM Plex Sans Arabic ship with the package.
+- **Icons:** `iconsax_flutter` names are inverted — `Iconsax.home_2_copy` is the *outline* glyph, `Iconsax.home_2` the *bold* one.
+- Widgets: `MizButton`, `MizTextField`, `MizOtpField`, `MizResendCode`, `MizKeypad`, `MizPinDots`, `MizBalanceCard`,
+  `MizQuickAction`, `MizBottomNav`, `MizStatusBadge`, `MizTransactionTile`, `MizResultMark`, `MizSkeleton`,
+  `MizToast`, `showMizBottomSheet`, `MizAnimatedIcon`, `MizLottie`.
+- Workbench: `cd packages/flutter/widgetbook && flutter run -d chrome`.
 
 ## Develop
 
@@ -66,5 +76,10 @@ pnpm test              # React unit tests
 pnpm --filter @miz/tokens test   # WCAG contrast checks for every text/background pair
 cd packages/flutter && flutter test
 ```
+
+## Preview site (Vercel)
+
+`vercel.json` builds Storybook (`pnpm build-storybook` → `packages/react/storybook-static`). Import the repo in Vercel
+(Add New → Project → `miz-system`) with no extra settings; every push then gets a preview URL.
 
 Change a color or size **only in `/tokens`**, then run `pnpm tokens`; React and Flutter both pick it up.

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+
+jobs:
+  web:
+    name: Tokens + React
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build tokens
+        run: pnpm tokens
+      - name: Generated Dart tokens are up to date
+        run: git diff --exit-code packages/flutter/lib/src/tokens
+      - name: WCAG contrast tests
+        run: pnpm --filter @miz/tokens test
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm --filter @miz/react build
+      - run: pnpm build-storybook
+
+  flutter:
+    name: Flutter
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib/src/widgets lib/src/theme lib/src/motion test
+      - run: flutter analyze
+      - run: flutter test
+      - name: Widgetbook compiles
+        working-directory: packages/flutter/widgetbook
+        run: flutter pub get && flutter analyze

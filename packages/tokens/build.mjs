@@ -18,6 +18,7 @@ const dist = resolve(here, 'dist');
 const dartOut = resolve(root, 'packages/flutter/lib/src/tokens');
 
 const PREFIX = 'miz';
+const BUNDLED_FONTS = new Set(['Poppins', 'IBM Plex Sans Arabic']);
 const isRef = (v) => typeof v === 'string' && /^\{[^}]+\}$/.test(v.trim());
 const refToName = (v) => `${PREFIX}-${v.trim().slice(1, -1).split('.').join('-')}`;
 const kebab = (path) => [PREFIX, ...path].join('-').replace(/\s+/g, '-');
@@ -245,9 +246,12 @@ function dartModule(core, app, partner) {
     out.push(`/// ${name} theme: typography + control sizes.`, `abstract final class Miz${name}Theme {`);
     const fam = theme.find((t) => t.path.join('.') === 'font.family.sans').$value;
     const ar = theme.find((t) => t.path.join('.') === 'font.family.arabic').$value;
-    out.push(`  static const fontFamily = '${fam[0]}';`);
-    out.push(`  static const arabicFontFamily = '${ar[0]}';`);
-    out.push(`  static const fontFamilyFallback = <String>[${fam.slice(1, -2).map((f) => `'${f}'`).join(', ')}];`);
+    // Fonts bundled in packages/flutter/fonts resolve as 'packages/miz_design/<family>'.
+    // Satoshi is not bundled (Fontshare licence): the app declares it in its own pubspec.
+    const dartFamily = (f) => (BUNDLED_FONTS.has(f) ? `packages/miz_design/${f}` : f);
+    out.push(`  static const fontFamily = '${dartFamily(fam[0])}';`);
+    out.push(`  static const arabicFontFamily = '${dartFamily(ar[0])}';`);
+    out.push(`  static const fontFamilyFallback = <String>[${fam.slice(1, -2).map((f) => `'${dartFamily(f)}'`).join(', ')}];`);
     const strong = theme.find((t) => t.path.join('.') === 'font.weight.strong').$value;
     out.push(`  static const strongWeight = FontWeight.w${strong};`);
     for (const t of theme.filter((x) => x.path[0] === 'typography')) {

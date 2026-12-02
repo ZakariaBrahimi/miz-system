@@ -142,8 +142,8 @@ abstract final class MizSprings {
 /// App theme: typography + control sizes.
 abstract final class MizAppTheme {
   static const fontFamily = 'Satoshi';
-  static const arabicFontFamily = 'IBM Plex Sans Arabic';
-  static const fontFamilyFallback = <String>['IBM Plex Sans Arabic'];
+  static const arabicFontFamily = 'packages/miz_design/IBM Plex Sans Arabic';
+  static const fontFamilyFallback = <String>['packages/miz_design/IBM Plex Sans Arabic'];
   static const strongWeight = FontWeight.w700;
   static const h1 = TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: 64, height: 1.2500, fontWeight: FontWeight.w700, letterSpacing: 0);
   static const h2 = TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: 48, height: 1.1667, fontWeight: FontWeight.w700, letterSpacing: 0);
@@ -166,9 +166,9 @@ abstract final class MizAppTheme {
 
 /// Partner theme: typography + control sizes.
 abstract final class MizPartnerTheme {
-  static const fontFamily = 'Poppins';
-  static const arabicFontFamily = 'IBM Plex Sans Arabic';
-  static const fontFamilyFallback = <String>['IBM Plex Sans Arabic'];
+  static const fontFamily = 'packages/miz_design/Poppins';
+  static const arabicFontFamily = 'packages/miz_design/IBM Plex Sans Arabic';
+  static const fontFamilyFallback = <String>['packages/miz_design/IBM Plex Sans Arabic'];
   static const strongWeight = FontWeight.w600;
   static const h1 = TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: 64, height: 1.2500, fontWeight: FontWeight.w700, letterSpacing: 0);
   static const h2 = TextStyle(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback, fontSize: 48, height: 1.1667, fontWeight: FontWeight.w600, letterSpacing: 0);

@@ -1,0 +1,9 @@
+analyzer:
+  errors:
+    deprecated_member_use: ignore # see ../analysis_options.yaml
+  exclude:
+    - build/**
+    - web/**
+
+formatter:
+  page_width: 160
