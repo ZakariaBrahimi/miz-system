@@ -9,5 +9,5 @@
     "types": []
   },
   "include": ["src"],
-  "exclude": ["src/**/*.stories.tsx", "src/**/*.test.tsx", "src/test"]
+  "exclude": ["src/stories", "src/docs", "src/test", "src/**/*.stories.tsx", "src/**/*.test.tsx"]
 }

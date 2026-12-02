@@ -8,6 +8,8 @@ const config: StorybookConfig = {
     // The package vite.config builds a library; Storybook needs an app build.
     if (cfg.build) delete cfg.build.lib;
     if (cfg.build?.rollupOptions) delete cfg.build.rollupOptions.external;
+    // Docs pages read Flutter sources from ../flutter for the "Flutter" tab.
+    cfg.server = { ...cfg.server, fs: { ...cfg.server?.fs, allow: ['../..'] } };
     return cfg;
   },
 };

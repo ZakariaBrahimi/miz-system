@@ -27,20 +27,32 @@ Shared: colors, spacing (4px grid), radius, shadows, motion. Per product:
 
 ### React (partner dashboard)
 
-```bash
-pnpm add github:ZakariaBrahimi/miz-system#path:packages/react
+Private package on GitHub Packages, aliased so code imports `@miz/react`:
+
+```jsonc
+// package.json
+"dependencies": { "@miz/react": "npm:@zakariabrahimi/miz-react@^0.2.0" }
+```
+
+```ini
+# .npmrc in the project
+@zakariabrahimi:registry=https://npm.pkg.github.com
+# ~/.npmrc (each developer) and CI secrets: a GitHub token with read:packages + access to this repo
+//npm.pkg.github.com/:_authToken=YOUR_TOKEN
 ```
 
 ```tsx
 import '@miz/react/styles.css';            // tokens + component styles (includes a CSS reset)
 import { Button, DataTable, Toaster, notify } from '@miz/react';
-
 // <html data-miz-theme="partner" dir="ltr|rtl">
 ```
 
 Fonts: load Poppins (and IBM Plex Sans Arabic for RTL), e.g. via `@fontsource/poppins`.
-Using Tailwind v4 yourself? `@import "@miz/tokens/tailwind.css";` gives you `bg-primary-600`,
+Using Tailwind v4 yourself? `@import "@miz/react/tailwind.css";` gives you `bg-primary-600`,
 `text-text-muted`, `rounded-md`, `shadow-md`, `ease-standard`, `text-md`… mapped to the same variables.
+Raw values for JS: `import { tokens, motion } from '@miz/react/tokens'`.
+
+**Or copy the code:** every component page on https://miz-system-react.vercel.app has a *Copy code* tab.
 
 ### Flutter (app)
 
@@ -48,8 +60,9 @@ Using Tailwind v4 yourself? `@import "@miz/tokens/tailwind.css";` gives you `bg-
 dependencies:
   miz_design:
     git:
-      url: https://github.com/ZakariaBrahimi/miz-system.git
+      url: git@github.com:ZakariaBrahimi/miz-system.git   # private: needs repo access
       path: packages/flutter
+      ref: flutter-v0.2.0                                # pin a release tag
 ```
 
 ```dart
@@ -76,6 +89,13 @@ pnpm test              # React unit tests
 pnpm --filter @miz/tokens test   # WCAG contrast checks for every text/background pair
 cd packages/flutter && flutter test
 ```
+
+## Releasing
+
+- **React:** add a changeset in your PR (`pnpm changeset`). On `main` the Release workflow opens a
+  "chore: version packages" PR; merging it publishes `@zakariabrahimi/miz-react` and tags `react-v<version>`.
+- **Flutter:** bump `version:` in `packages/flutter/pubspec.yaml` and its CHANGELOG; on `main` the
+  Release workflow tags `flutter-v<version>`.
 
 ## Preview site (Vercel)
 

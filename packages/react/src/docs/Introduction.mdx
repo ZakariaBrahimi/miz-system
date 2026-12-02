@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Mizaniya Pay design system
+
+One set of tokens and components for both products:
+
+| | Partner dashboard | Consumer app |
+|---|---|---|
+| Stack | React + Tailwind | Flutter |
+| Package | `@miz/react` (private, GitHub Packages) | `miz_design` (private, git tag) |
+| Font | Poppins | Satoshi |
+| Workbench | this site | Widgetbook (`packages/flutter/widgetbook`) |
+
+Every component page has three tabs:
+
+- **Use** — install once, then import by name: `import { Button } from '@miz/react'` / `MizButton(...)`.
+- **Copy code** — the full source, to paste into your project and customise.
+- **Flutter** — the matching widget, its usage and source.
+
+Use the toolbar to switch **Theme** (Partner / App) and **Direction** (LTR / RTL Arabic).
+All animation respects the OS "reduce motion" setting.
+
+## Install (React, partner team)
+
+1. Create a GitHub token with `read:packages`, then add to `~/.npmrc`:
+   ```
+   //npm.pkg.github.com/:_authToken=YOUR_TOKEN
+   ```
+2. In the project's `.npmrc`: `@zakariabrahimi:registry=https://npm.pkg.github.com`
+3. Add the dependency (aliased, so code imports `@miz/react`):
+   ```json
+   "@miz/react": "npm:@zakariabrahimi/miz-react@^0.2.0"
+   ```
+4. `import '@miz/react/styles.css'` once and set `<html data-miz-theme="partner">`.
+
+## Install (Flutter, mobile team)
+
+```yaml
+dependencies:
+  miz_design:
+    git:
+      url: git@github.com:ZakariaBrahimi/miz-system.git
+      path: packages/flutter
+      ref: flutter-v0.2.0   # pin a release tag
+```
+
+Keep declaring the **Satoshi** font in the app's pubspec (not bundled for licensing reasons).
+
+## Adding a component
+
+New components are designed code-first (here and in Widgetbook) and mirrored in Figma.
+Every component gets an entry in `src/docs/catalog.ts`, which feeds the [status matrix](?path=/docs/introduction-component-status--docs) and these docs pages.
+See `CONTRIBUTING.md`.

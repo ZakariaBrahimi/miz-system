@@ -1,6 +1,6 @@
 {
   "name": "@miz/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mizaniya Pay design tokens (CSS variables, Tailwind v4 theme, TS, Dart)",
   "type": "module",
   "main": "./dist/js/index.js",
@@ -26,5 +26,6 @@
   },
   "devDependencies": {
     "style-dictionary": "^5.3.0"
-  }
+  },
+  "private": true
 }

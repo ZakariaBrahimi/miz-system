@@ -1,6 +1,6 @@
 name: miz_design
 description: Mizaniya Pay design system for Flutter — tokens, Material 3 theme and animated widgets.
-version: 0.1.0
+version: 0.2.0
 publish_to: none
 
 environment:

@@ -10,7 +10,14 @@
     "build-storybook": "pnpm tokens && pnpm --filter @miz/react build-storybook",
     "test": "pnpm --filter @miz/react test",
     "lint": "pnpm --filter @miz/react lint",
-    "typecheck": "pnpm --filter @miz/react typecheck"
+    "typecheck": "pnpm --filter @miz/react typecheck",
+    "changeset": "changeset",
+    "release": "pnpm --filter @miz/react build && node scripts/publish-react.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0"
+  }
 }

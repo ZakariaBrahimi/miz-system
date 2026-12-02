@@ -1,11 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Add, ArrowRight } from '../icons';
 import { useState } from 'react';
 import { Button } from '../components/Button';
+import { IconButton } from '../components/IconButton';
+import { Add, ArrowRight, Edit2, Refresh2, Trash } from '../icons';
 
 const meta: Meta<typeof Button> = {
-  title: 'Components/Button',
+  title: 'Components/Actions/Button',
   component: Button,
+  tags: ['autodocs'],
+  parameters: { miz: 'button' },
   args: { children: 'Click here', variant: 'primary', size: 'md' },
   argTypes: {
     variant: { control: 'select', options: ['primary', 'secondary', 'destructive', 'destructive-outline', 'success', 'success-outline', 'link', 'link-destructive'] },
@@ -68,3 +71,14 @@ function SaveDemo() {
   );
 }
 export const LoadingAndSuccess: Story = { render: () => <SaveDemo /> };
+
+export const IconButtons: Story = {
+  parameters: { docs: { description: { story: 'Icon-only buttons always carry a tooltip and an accessible label (see the Icon button docs).' } } },
+  render: () => (
+    <div className="flex items-center gap-2">
+      <IconButton label="Resend invite" icon={<Refresh2 />} />
+      <IconButton label="Edit user" icon={<Edit2 />} />
+      <IconButton label="Delete user" icon={<Trash />} tone="destructive" />
+    </div>
+  ),
+};

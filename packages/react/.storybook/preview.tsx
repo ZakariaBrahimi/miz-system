@@ -9,6 +9,7 @@ import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '../src/styles/index.css';
 import { Toaster } from '../src/components/Toast';
+import { MizDocsPage } from '../src/docs/DocsPage';
 
 const withTheme: Decorator = (Story, ctx) => {
   const theme = ctx.globals.theme ?? 'partner';
@@ -41,9 +42,10 @@ const preview: Preview = {
   initialGlobals: { theme: 'partner', dir: 'ltr' },
   parameters: {
     layout: 'centered',
-    controls: { expanded: true, matchers: { color: /(background|color)$/i } },
+    controls: { expanded: true, matchers: { color: /(background|color)$/i }, exclude: /^(icon|leadingIcon|trailingIcon|footer|header|actions?|items|columns|rows|options)$/ },
     a11y: { test: 'error' },
-    options: { storySort: { order: ['Introduction', 'Foundations', 'Components', 'Dashboard', 'Pages'] } },
+    docs: { page: MizDocsPage, codePanel: true },
+    options: { storySort: { order: ['Introduction', ['Introduction', 'Component status'], 'Foundations', 'Components', ['Actions', 'Forms', 'Data display', 'Navigation', 'Overlays', 'Feedback'], 'Dashboard', 'Pages'] } },
   },
 };
 export default preview;
