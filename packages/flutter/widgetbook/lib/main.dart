@@ -25,6 +25,199 @@ class MizWidgetbook extends StatelessWidget {
       ],
       directories: [
         WidgetbookFolder(
+          name: 'Payment blocks',
+          children: [
+            WidgetbookComponent(
+              name: 'Top up by card (full flow)',
+              useCases: [
+                WidgetbookUseCase(name: 'With saved cards', builder: (_) => const _TopupFlowDemo()),
+                WidgetbookUseCase(name: 'No saved card', builder: (_) => const _TopupFlowDemo(withCards: false)),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Top up · amount',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Default',
+                  builder: (_) =>
+                      MizTopupAmount(balance: 13000, card: _demoCards.first, onChangeCard: () {}, onAddCard: () {}, onSubmit: (_) {}, onBack: () {}),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Add card form',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Default',
+                  builder: (_) => MizAddCardForm(banks: _demoBanks, onSubmit: (_) {}, onBack: () {}),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Change card sheet',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Open',
+                  builder: (context) => _pad(
+                    Builder(
+                      builder: (context) => MizButton(
+                        label: 'Choose a card',
+                        onPressed: () => showMizChangeCardSheet(context, cards: _demoCards, selectedId: 'c1'),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Send money · review + PIN',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'PIN 1234 works',
+                  builder: (_) => MizSendMoneyReview(
+                    recipient: const MizRecipient(name: 'Amina Benali', phone: '+213 •• •• •• 12'),
+                    amount: 15000,
+                    purpose: 'Family support',
+                    balance: 20500,
+                    onEdit: () {},
+                    onBack: () {},
+                    onSend: (pin) async {
+                      await Future<void>.delayed(const Duration(milliseconds: 600));
+                      if (pin != '1234') throw const MizFlowException('Wrong PIN. 2 attempts left.');
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        WidgetbookFolder(
+          name: 'Payment components',
+          children: [
+            WidgetbookComponent(
+              name: 'Amount input',
+              useCases: [WidgetbookUseCase(name: 'Default', builder: (_) => _pad(const _AmountDemo()))],
+            ),
+            WidgetbookComponent(
+              name: 'Money summary',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Free fee',
+                  builder: (_) =>
+                      _pad(const MizMoneySummary(rows: [MizMoneyRow('Amount', 7500), MizMoneyRow('Fee', 0, isFee: true)], total: MizMoneyRow('Total', 7500))),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Card row',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Variants',
+                  builder: (_) => _pad(
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        MizCardRow(
+                          brand: MizCardBrand.edahabia,
+                          last4: '2378',
+                          bank: 'Algérie Poste',
+                          trailing: MizButton(label: 'Change', variant: MizButtonVariant.link, onPressed: () {}),
+                        ),
+                        const SizedBox(height: 8),
+                        MizCardRow(
+                          brand: MizCardBrand.cib,
+                          last4: '4410',
+                          bank: 'BNA',
+                          badge: const MizStatusBadge(label: 'Default', tone: MizBadgeTone.brand, dot: false),
+                          selected: true,
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'PIN pad',
+              useCases: [WidgetbookUseCase(name: 'PIN 1234 works', builder: (_) => _pad(const _PinPadDemo()))],
+            ),
+            WidgetbookComponent(
+              name: 'CVV input',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Default',
+                  builder: (_) => _pad(const MizCvvInput(last4: '2378', autofocus: false)),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Status sheet',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Failure',
+                  builder: (_) => _pad(
+                    Builder(
+                      builder: (context) => MizButton(
+                        label: 'Show failure',
+                        onPressed: () => showMizStatusSheet(
+                          context,
+                          status: MizStatus.error,
+                          title: "Top-up didn't go through",
+                          description: 'Not enough funds on this card. No money was taken from your card.',
+                          primaryLabel: 'Try again',
+                          secondaryLabel: 'Use another card',
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Processing steps',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Default',
+                  builder: (_) => _pad(
+                    const MizProcessingSteps(
+                      title: 'Adding 1,000.00 DZD to your balance',
+                      description: 'Waiting for confirmation from your bank. Please keep the app open.',
+                      steps: [
+                        MizProcessingStep('Card verified (CVV)', MizStepStatus.done),
+                        MizProcessingStep('SMS code confirmed', MizStepStatus.done),
+                        MizProcessingStep('Confirming with SATIM…', MizStepStatus.active),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            WidgetbookComponent(
+              name: 'Transaction receipt',
+              useCases: [
+                WidgetbookUseCase(
+                  name: 'Success',
+                  builder: (_) => SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: MizTransactionReceipt(
+                      status: MizReceiptStatus.success,
+                      title: 'Balance topped up',
+                      subtitle: const Text('1,000.00 DZD added from Edahabia •••• 2378'),
+                      rows: const [
+                        MizReceiptRow('Date & time', '12 Dec 2026, 08:06'),
+                        MizReceiptRow('Operation ID', 'TU-9234878792734927', copyValue: 'TU-9234878792734927'),
+                      ],
+                      amount: 1000,
+                      actions: [MizButton(label: 'Done', size: MizButtonSize.lg, expand: true, onPressed: () {})],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        WidgetbookFolder(
           name: 'Screens',
           children: [
             WidgetbookComponent(
@@ -361,5 +554,79 @@ class _HomePreviewState extends State<_HomePreview> {
         MizButton(label: 'Start verification', size: MizButtonSize.lg, expand: true, onPressed: () => Navigator.pop(c)),
       ],
     ),
+  );
+}
+
+const _demoCards = [
+  MizSavedCard(id: 'c1', brand: MizCardBrand.edahabia, last4: '2378', bank: 'Algérie Poste', isDefault: true),
+  MizSavedCard(id: 'c2', brand: MizCardBrand.cib, last4: '4410', bank: 'BNA'),
+];
+const _demoBanks = [MizBank('ap', 'Algérie Poste (Edahabia)'), MizBank('bna', 'BNA'), MizBank('cpa', 'CPA')];
+
+/// Fake backend: SMS code 000000 = wrong code, 111111 = card declined, anything else = success.
+class _TopupFlowDemo extends StatelessWidget {
+  const _TopupFlowDemo({this.withCards = true});
+  final bool withCards;
+
+  @override
+  Widget build(BuildContext context) {
+    Future<void> wait(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
+    return MizTopupFlow(
+      balance: 13000,
+      cards: withCards ? _demoCards : const [],
+      banks: _demoBanks,
+      onPay: ({required amount, required cardId, required cvv}) async {
+        await wait(500);
+        return '+213 •• •• •• 47';
+      },
+      onVerify: (code) async {
+        await wait(1200);
+        return switch (code) {
+          '000000' => const MizTopupWrongCode(),
+          '111111' => const MizTopupFailed('Not enough funds on this card. No money was taken from your card.'),
+          _ => const MizTopupSuccess(newBalance: 14000, operationId: 'TU-9234878792734927', date: '12 Dec 2026, 08:06'),
+        };
+      },
+      onAddCard: (v) async {
+        await wait(500);
+        return MizSavedCard(id: 'new', brand: v.number.startsWith('6280') ? MizCardBrand.edahabia : MizCardBrand.cib, last4: v.number.substring(12));
+      },
+      onDone: () => MizToast.show(context, title: 'Done', tone: MizToastTone.success),
+    );
+  }
+}
+
+class _AmountDemo extends StatefulWidget {
+  const _AmountDemo();
+  @override
+  State<_AmountDemo> createState() => _AmountDemoState();
+}
+
+class _AmountDemoState extends State<_AmountDemo> {
+  double? _value;
+  @override
+  Widget build(BuildContext context) => MizAmountInput(value: _value, onChanged: (v) => setState(() => _value = v), min: 500, max: 100000, balance: 13000);
+}
+
+class _PinPadDemo extends StatefulWidget {
+  const _PinPadDemo();
+  @override
+  State<_PinPadDemo> createState() => _PinPadDemoState();
+}
+
+class _PinPadDemoState extends State<_PinPadDemo> {
+  String? _error;
+  int _tries = 0;
+  @override
+  Widget build(BuildContext context) => MizPinPad(
+    errorText: _error,
+    onBiometric: () {},
+    onCompleted: (pin) {
+      if (pin == '1234') {
+        MizToast.show(context, title: 'PIN accepted', tone: MizToastTone.success);
+      } else {
+        setState(() => _error = 'Wrong PIN. ${2 - (_tries++ % 3)} attempts left.');
+      }
+    },
   );
 }

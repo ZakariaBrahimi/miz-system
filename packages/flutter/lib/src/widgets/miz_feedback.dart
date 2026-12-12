@@ -296,10 +296,18 @@ abstract final class MizToast {
 }
 
 /// Bottom sheet with the brand shape, drag handle and spring-in.
-Future<T?> showMizBottomSheet<T>(BuildContext context, {required WidgetBuilder builder, bool isScrollControlled = true}) {
+Future<T?> showMizBottomSheet<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+  bool isScrollControlled = true,
+  bool isDismissible = true,
+  bool enableDrag = true,
+}) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: isScrollControlled,
+    isDismissible: isDismissible,
+    enableDrag: enableDrag,
     useSafeArea: true,
     sheetAnimationStyle: AnimationStyle(duration: MizMotion.of(context).slow, curve: MizEasing.decelerate, reverseDuration: MizMotion.of(context).base),
     builder: (ctx) => Padding(

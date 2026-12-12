@@ -77,6 +77,11 @@ MaterialApp(theme: MizTheme.app(), home: …);   // context.miz.text.md, MizColo
 - Widgets: `MizButton`, `MizTextField`, `MizOtpField`, `MizResendCode`, `MizKeypad`, `MizPinDots`, `MizBalanceCard`,
   `MizQuickAction`, `MizBottomNav`, `MizStatusBadge`, `MizTransactionTile`, `MizResultMark`, `MizSkeleton`,
   `MizToast`, `showMizBottomSheet`, `MizAnimatedIcon`, `MizLottie`.
+- Payment widgets: `MizAmountInput`, `MizMoneySummary`, `MizCardRow`, `MizPinPad`, `MizCvvInput`, `showMizStatusSheet`,
+  `MizProcessingSteps`, `MizTransactionReceipt`, `formatDZD`.
+- Payment blocks (whole screens; you pass callbacks that call your API): `MizTopupFlow` (amount → CVV → SMS code →
+  processing → receipt), `MizTopupAmount`, `MizAddCardForm`, `showMizChangeCardSheet`, `MizSendMoneyReview`.
+  Same steps and wording as the web `@miz/registry` blocks.
 - Workbench: `cd packages/flutter/widgetbook && flutter run -d chrome`.
 
 ## Develop

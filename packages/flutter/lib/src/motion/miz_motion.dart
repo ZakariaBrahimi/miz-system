@@ -31,3 +31,18 @@ class MizMotion {
   /// Spring-like overshoot used for pops (badges, counters, PIN dots).
   Curve get pop => reduced ? Curves.linear : Curves.easeOutBack;
 }
+
+/// [AnimatedSize] that switches off when motion is reduced. (An AnimatedSize with a zero duration
+/// re-lays itself out during layout and trips a Flutter assertion.)
+class MizAnimatedSize extends StatelessWidget {
+  const MizAnimatedSize({super.key, required this.child, this.alignment = Alignment.center});
+  final Widget child;
+  final AlignmentGeometry alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = MizMotion.of(context);
+    if (m.reduced) return child;
+    return AnimatedSize(duration: m.base, curve: m.standard, alignment: alignment, child: child);
+  }
+}

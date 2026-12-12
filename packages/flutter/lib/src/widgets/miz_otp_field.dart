@@ -18,7 +18,17 @@ enum MizOtpStatus { idle, success, error }
 /// Improvements: SMS one-time-code autofill + paste, auto-advance, active box glow (the 1px yellow
 /// border alone was ~1.2:1 against Gray 50), digits pop in, error shake + haptic, success turns green.
 class MizOtpField extends StatefulWidget {
-  const MizOtpField({super.key, this.length = 6, this.onCompleted, this.onChanged, this.status = MizOtpStatus.idle, this.errorText, this.autofocus = true});
+  const MizOtpField({
+    super.key,
+    this.length = 6,
+    this.onCompleted,
+    this.onChanged,
+    this.status = MizOtpStatus.idle,
+    this.errorText,
+    this.autofocus = true,
+    this.obscure = false,
+    this.semanticLabel,
+  });
 
   final int length;
   final ValueChanged<String>? onCompleted;
@@ -26,6 +36,12 @@ class MizOtpField extends StatefulWidget {
   final MizOtpStatus status;
   final String? errorText;
   final bool autofocus;
+
+  /// Shows a dot instead of each digit (CVV, PIN).
+  final bool obscure;
+
+  /// Screen reader label. Defaults to "Verification code, N digits".
+  final String? semanticLabel;
 
   @override
   State<MizOtpField> createState() => _MizOtpFieldState();
@@ -92,7 +108,7 @@ class _MizOtpFieldState extends State<MizOtpField> {
             alignment: Alignment.center,
             child: filled
                 ? Text(
-                    code[i],
+                    widget.obscure ? '•' : code[i],
                     style: miz.text.h5.copyWith(fontWeight: FontWeight.w500, color: MizColors.black),
                   ).animate(key: ValueKey('$i${code[i]}')).scaleXY(begin: 0.6, end: 1, duration: motion.fast, curve: motion.pop).fadeIn(duration: motion.fast)
                 : active
@@ -108,7 +124,7 @@ class _MizOtpFieldState extends State<MizOtpField> {
     }
 
     return Semantics(
-      label: 'Verification code, ${widget.length} digits',
+      label: widget.semanticLabel ?? 'Verification code, ${widget.length} digits',
       textField: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,8 +166,7 @@ class _MizOtpFieldState extends State<MizOtpField> {
               ),
             ],
           ).animate(key: ValueKey(_shake), autoPlay: _shake > 0).shakeX(hz: 6, amount: 5, duration: motion.reduced ? Duration.zero : 360.ms),
-          AnimatedSize(
-            duration: motion.base,
+          MizAnimatedSize(
             child: isError && widget.errorText != null
                 ? Padding(
                     padding: const EdgeInsets.only(top: MizSpacing.s2),

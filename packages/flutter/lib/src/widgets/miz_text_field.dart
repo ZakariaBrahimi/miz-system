@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 
@@ -31,6 +32,7 @@ class MizTextField extends StatefulWidget {
     this.autofillHints,
     this.enabled = true,
     this.focusNode,
+    this.inputFormatters,
   });
 
   final String? label;
@@ -53,6 +55,9 @@ class MizTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final bool enabled;
   final FocusNode? focusNode;
+
+  /// e.g. digits only, or grouping a card number.
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   State<MizTextField> createState() => _MizTextFieldState();
@@ -162,6 +167,7 @@ class _MizTextFieldState extends State<MizTextField> {
               textInputAction: widget.textInputAction,
               autofillHints: widget.autofillHints,
               maxLength: widget.maxLength,
+              inputFormatters: widget.inputFormatters,
               onChanged: widget.onChanged,
               style: miz.text.md.copyWith(color: widget.enabled ? MizColors.black : MizSemanticColors.textDisabled),
               decoration: InputDecoration(
@@ -201,9 +207,7 @@ class _MizTextFieldState extends State<MizTextField> {
           const SizedBox(height: MizSpacing.s2),
         ],
         field,
-        AnimatedSize(
-          duration: motion.base,
-          curve: motion.standard,
+        MizAnimatedSize(
           alignment: AlignmentDirectional.topStart,
           child: message == null && widget.maxLength == null
               ? const SizedBox(width: double.infinity)
