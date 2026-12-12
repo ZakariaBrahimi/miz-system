@@ -488,6 +488,137 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "change-card-sheet",
+      "type": "registry:block",
+      "title": "Change card sheet",
+      "description": "Bottom sheet listing saved cards; tap selects and closes; Add a new card.",
+      "categories": [
+        "payments"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@miz/sheet",
+        "@miz/card-row",
+        "@miz/badge",
+        "@miz/button"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/components/change-card-sheet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "add-card-form",
+      "type": "registry:block",
+      "title": "Add card form",
+      "description": "Bank, card number (grouped), name, expiry MM/YY, save toggle, validation.",
+      "categories": [
+        "payments"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@miz/input",
+        "@miz/select",
+        "@miz/switch",
+        "@miz/badge",
+        "@miz/button"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/components/add-card-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "topup-amount",
+      "type": "registry:block",
+      "title": "Top up · amount",
+      "description": "Amount, pay-with card or empty state, fee + total, terms, amount button.",
+      "categories": [
+        "payments"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@miz/amount-input",
+        "@miz/card-row",
+        "@miz/money-summary",
+        "@miz/button",
+        "@miz/format-dzd",
+        "@miz/change-card-sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/components/topup-amount.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "topup-flow",
+      "type": "registry:block",
+      "title": "Top up by card · full flow",
+      "description": "Amount → CVV → SMS (auto-submit) → processing → receipt, with change card, add card and failure handling.",
+      "categories": [
+        "payments"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@miz/topup-amount",
+        "@miz/change-card-sheet",
+        "@miz/add-card-form",
+        "@miz/cvv-input",
+        "@miz/otp-input",
+        "@miz/processing-steps",
+        "@miz/status-sheet",
+        "@miz/transaction-receipt",
+        "@miz/sheet",
+        "@miz/button",
+        "@miz/format-dzd"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/components/topup-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "send-money-review",
+      "type": "registry:block",
+      "title": "Send money · review + PIN",
+      "description": "Recipient, amount, purpose, fee, total, balance after, then PIN sheet with auto-submit.",
+      "categories": [
+        "payments"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@miz/money-summary",
+        "@miz/pin-pad",
+        "@miz/sheet",
+        "@miz/button",
+        "@miz/format-dzd"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/components/send-money-review.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

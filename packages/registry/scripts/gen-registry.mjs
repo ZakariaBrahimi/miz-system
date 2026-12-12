@@ -171,7 +171,25 @@ const registry = {
     ui("status-sheet", "Status sheet", "Success / failure / warning bottom sheet with up to two actions.", ["lucide-react"], ["@miz/sheet", "@miz/button"]),
     ui("processing-steps", "Processing steps", "Spinner, title and a live checklist while a payment is confirmed.", ["lucide-react"]),
     ui("transaction-receipt", "Transaction receipt", "Status, headline, details with copy, amount / fee / total, action slot.", ["lucide-react"], [deps.format]),
+    block("change-card-sheet", "Change card sheet", "Bottom sheet listing saved cards; tap selects and closes; Add a new card.", ["@miz/sheet", "@miz/card-row", "@miz/badge", "@miz/button"]),
+    block("add-card-form", "Add card form", "Bank, card number (grouped), name, expiry MM/YY, save toggle, validation.", ["@miz/input", "@miz/select", "@miz/switch", "@miz/badge", "@miz/button"]),
+    block("topup-amount", "Top up · amount", "Amount, pay-with card or empty state, fee + total, terms, amount button.", ["@miz/amount-input", "@miz/card-row", "@miz/money-summary", "@miz/button", deps.format, "@miz/change-card-sheet"]),
+    block("topup-flow", "Top up by card · full flow", "Amount → CVV → SMS (auto-submit) → processing → receipt, with change card, add card and failure handling.", ["@miz/topup-amount", "@miz/change-card-sheet", "@miz/add-card-form", "@miz/cvv-input", "@miz/otp-input", "@miz/processing-steps", "@miz/status-sheet", "@miz/transaction-receipt", "@miz/sheet", "@miz/button", deps.format]),
+    block("send-money-review", "Send money · review + PIN", "Recipient, amount, purpose, fee, total, balance after, then PIN sheet with auto-submit.", ["@miz/money-summary", "@miz/pin-pad", "@miz/sheet", "@miz/button", deps.format]),
   ],
+}
+
+function block(name, title, description, registryDependencies) {
+  return {
+    name,
+    type: "registry:block",
+    title,
+    description,
+    categories: ["payments"],
+    dependencies: ["lucide-react"],
+    registryDependencies,
+    files: [{ path: `registry/miz/components/${name}.tsx`, type: "registry:component" }],
+  }
 }
 
 function ui(name, title, description, dependencies, extraRegistryDeps = []) {

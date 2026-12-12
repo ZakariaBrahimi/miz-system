@@ -63,6 +63,39 @@ The theme maps Mizaniya colors onto shadcn's variables (`--primary`, `--muted`, 
 | `processing-steps` | Spinner, title, reassurance and a live checklist (done / active / pending / error). |
 | `transaction-receipt` | Status, headline, details with copy buttons, amount / fee (0 = Free) / total, and a slot for actions. |
 
+## Blocks (whole screens and flows)
+
+Blocks install into `components/` and pull in every component they need.
+
+```bash
+npx shadcn@latest add @miz/topup-flow          # the whole Top up by card flow
+npx shadcn@latest add @miz/send-money-review   # review + PIN
+```
+
+| Name | What it is |
+|---|---|
+| `topup-flow` | **The whole Top up by card flow**, wired: amount → CVV → SMS code (auto-submit) → processing → receipt. Also handles change card, add card, wrong code, and failure with Try again / Use another card. |
+| `topup-amount` | Top up amount screen: amount, pay-with card (or a "no card" state), fee + total, terms, button with the amount. |
+| `change-card-sheet` | Saved-card list in a bottom sheet. Tapping a card selects it and closes the sheet. Includes "Add a new card". Exports the `SavedCard` type. |
+| `add-card-form` | Bank, card number (grouped by 4), name, expiry MM/YY, save toggle (on), validation on submit. |
+| `send-money-review` | Recipient, amount, purpose, fee, total, balance after, then a PIN sheet that submits on the last digit. |
+
+`topup-flow` doesn't call any API itself. You pass it async functions, and it owns the screens and states:
+
+```tsx
+<TopupFlow
+  balance={13000}
+  cards={savedCards}                       // { id, brand, last4, bank, isDefault }
+  banks={[{ value: "ap", label: "Algérie Poste (Edahabia)" }]}
+  onPay={({ amount, cardId, cvv }) => api.startTopup(...)}   // → { maskedPhone }
+  onVerify={(code) => api.confirmTopup(code)}               // → success | wrong-code | failed
+  onAddCard={(values) => api.addCard(values)}               // → SavedCard (masked)
+  onDone={() => router.push("/")}
+/>
+```
+
+`send-money-review` takes `onSend(pin)`. Throw an `Error("Wrong PIN. 2 attempts left.")` and that message appears under the PIN dots.
+
 ## Work on the registry
 
 ```bash
