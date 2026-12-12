@@ -57,53 +57,50 @@ class _MizQuickActionState extends State<MizQuickAction> {
           duration: motion.fast,
           curve: motion.standard,
           child: Container(
-            height: 74,
+            // minHeight, not a fixed height: the tile grows with large text instead of clipping.
+            constraints: const BoxConstraints(minHeight: 74),
             decoration: BoxDecoration(color: MizColors.gray50, borderRadius: BorderRadius.circular(MizRadius.lg)),
-            padding: const EdgeInsets.all(MizSpacing.s2),
-            child: Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: MizSpacing.s1, vertical: 6),
+            alignment: Alignment.center,
+            // Stacked in a column so the label and the "KYC Required" badge never overlap
+            // (they did with the previous absolute-positioned badge).
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Align(
-                  alignment: widget.locked ? const Alignment(0, -0.45) : Alignment.center,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(widget.icon, size: 20, color: fg),
-                      const SizedBox(height: 5),
-                      Text(
-                        widget.label,
-                        style: miz.text.sm.copyWith(color: fg, fontWeight: FontWeight.w500),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
+                Icon(widget.icon, size: 20, color: fg),
+                const SizedBox(height: 2),
+                Text(
+                  widget.label,
+                  style: miz.text.sm.copyWith(color: fg, fontWeight: FontWeight.w500),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                // Badge overlaps the tile's lower edge, as in Figma (top: 54px).
-                if (widget.locked)
-                  Positioned(
-                    bottom: -2,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: MizColors.error50,
-                        borderRadius: BorderRadius.circular(MizRadius.sm),
-                        border: Border.all(color: MizColors.error500, width: 0.5),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Iconsax.lock_1, size: 9, color: MizColors.error500),
-                          const SizedBox(width: 3),
-                          Text(
+                if (widget.locked) ...[
+                  const SizedBox(height: 2),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    decoration: BoxDecoration(
+                      color: MizColors.error50,
+                      borderRadius: BorderRadius.circular(MizRadius.sm),
+                      border: Border.all(color: MizColors.error500, width: 0.5),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Iconsax.lock_1, size: 9, color: MizColors.error500),
+                        const SizedBox(width: 3),
+                        Flexible(
+                          child: Text(
                             widget.lockedLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: miz.text.xs.copyWith(color: MizColors.error500, fontWeight: FontWeight.w700, height: 1.4),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
+                ],
               ],
             ),
           ),

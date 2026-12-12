@@ -3,6 +3,8 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:miz_design/miz_design.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import 'mobile_components.dart';
+
 void main() => runApp(const MizWidgetbook());
 
 /// Widgetbook for the consumer-app widgets. Run: `flutter run -d chrome` in this folder.
@@ -230,8 +232,10 @@ class MizWidgetbook extends StatelessWidget {
                 ),
               ],
             ),
+            ...appScreens,
           ],
         ),
+        WidgetbookFolder(name: 'App components', children: appComponents),
         WidgetbookFolder(
           name: 'Components',
           children: [
