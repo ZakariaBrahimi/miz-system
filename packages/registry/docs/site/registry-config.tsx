@@ -5,10 +5,17 @@ import * as React from "react"
 import { Code } from "./code"
 
 /** components.json snippet with this site's own address filled in. */
-export function RegistryConfig() {
+export function RegistryConfig({ isPublic = false }: { isPublic?: boolean }) {
   const [origin, setOrigin] = React.useState("https://<registry-domain>")
   React.useEffect(() => setOrigin(window.location.origin), [])
-  const code = `{
+  const code = isPublic
+    ? `{
+  "style": "new-york",
+  "registries": {
+    "@miz": "${origin}/r/{name}.json"
+  }
+}`
+    : `{
   "style": "new-york",
   "registries": {
     "@miz": {

@@ -5,6 +5,8 @@ import { Code, Command } from "@/docs/site/code"
 import { RegistryConfig } from "@/docs/site/registry-config"
 
 export default function Home() {
+  // Read at build time: MIZ_REGISTRY_PUBLIC=true means no token header and no token step.
+  const isPublic = process.env.MIZ_REGISTRY_PUBLIC === "true"
   return (
     <div className="flex max-w-4xl flex-col gap-12">
       <section className="flex flex-col gap-3">
@@ -25,12 +27,14 @@ export default function Home() {
           title="Add the Mizaniya registry to components.json"
           hint="Use a Radix style such as new-york. With a Base UI style (base-*), the CLI changes our components when it installs them."
         >
-          <RegistryConfig />
+          <RegistryConfig isPublic={isPublic} />
         </Step>
-        <Step n={3} title="Put the registry token in .env.local" hint="Ask the design system team for the token. Never commit it.">
-          <Code title=".env.local" code="MIZ_REGISTRY_TOKEN=…" />
-        </Step>
-        <Step n={4} title="Add the theme, then any component or block">
+        {!isPublic && (
+          <Step n={3} title="Put the registry token in .env.local" hint="Ask the design system team for the token. Never commit it.">
+            <Code title=".env.local" code="MIZ_REGISTRY_TOKEN=…" />
+          </Step>
+        )}
+        <Step n={isPublic ? 3 : 4} title="Add the theme, then any component or block">
           <div className="flex flex-col gap-2">
             <Command command="npx shadcn@latest add @miz/miz-theme" />
             <Command command="npx shadcn@latest add @miz/topup-flow" />

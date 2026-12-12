@@ -20,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="grid size-7 place-items-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">M</span>
               Mizaniya UI
             </Link>
-            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">Private</span>
+            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
+              {process.env.MIZ_REGISTRY_PUBLIC === "true" ? "Public preview" : "Private"}
+            </span>
             <a
               href="https://miz-system-react.vercel.app"
               className="ml-auto text-sm text-muted-foreground hover:text-foreground"
