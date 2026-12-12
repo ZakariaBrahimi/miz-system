@@ -12,7 +12,8 @@
     "lint": "pnpm --filter @miz/react lint",
     "typecheck": "pnpm --filter @miz/react typecheck",
     "changeset": "changeset",
-    "release": "pnpm --filter @miz/react build && node scripts/publish-react.mjs"
+    "release": "pnpm --filter @miz/react build && node scripts/publish-react.mjs",
+    "registry:build": "pnpm --filter @miz/registry build"
   },
   "engines": {
     "node": ">=20"

@@ -1,0 +1,29 @@
+{
+  "name": "@miz/registry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mizaniya Pay shadcn registry: copy-paste components installed with `npx shadcn add @miz/<name>`",
+  "type": "module",
+  "scripts": {
+    "registry": "node scripts/gen-registry.mjs",
+    "build": "pnpm --filter @miz/tokens build && node scripts/gen-registry.mjs && shadcn build -o public/r",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@miz/tokens": "workspace:*",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@vercel/functions": "^4.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "input-otp": "^1.5.0",
+    "lucide-react": "^1.91.0",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^5.9.2"
+  }
+}

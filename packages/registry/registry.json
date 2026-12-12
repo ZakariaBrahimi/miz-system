@@ -1,0 +1,205 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "miz",
+  "homepage": "https://miz-system-react.vercel.app",
+  "items": [
+    {
+      "name": "miz-theme",
+      "type": "registry:theme",
+      "title": "Mizaniya theme",
+      "description": "Mizaniya Pay colors, radius and font as shadcn CSS variables (light + dark).",
+      "cssVars": {
+        "theme": {
+          "font-sans": "Satoshi, \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)"
+        },
+        "light": {
+          "radius": "0.625rem",
+          "background": "#FFFFFF",
+          "foreground": "#0F172A",
+          "card": "#FFFFFF",
+          "card-foreground": "#0F172A",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#0F172A",
+          "primary": "#1F4E67",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#EBF4F9",
+          "secondary-foreground": "#1F4E67",
+          "muted": "#F1F5F9",
+          "muted-foreground": "#64748B",
+          "accent": "#F7F8F9",
+          "accent-foreground": "#0F172A",
+          "destructive": "#CC0912",
+          "border": "#E2E8F0",
+          "input": "#E2E8F0",
+          "ring": "#62A9D0",
+          "success": "#3D9456",
+          "success-foreground": "#FFFFFF",
+          "warning": "#FFFCF5",
+          "warning-foreground": "#B54708"
+        },
+        "dark": {
+          "background": "#0F172A",
+          "foreground": "#F7F8F9",
+          "card": "#0C1E27",
+          "card-foreground": "#F7F8F9",
+          "popover": "#0C1E27",
+          "popover-foreground": "#F7F8F9",
+          "primary": "#62A9D0",
+          "primary-foreground": "#0C1E27",
+          "secondary": "#183B4E",
+          "secondary-foreground": "#EBF4F9",
+          "muted": "#1E293B",
+          "muted-foreground": "#94A3B8",
+          "accent": "#1E293B",
+          "accent-foreground": "#F7F8F9",
+          "destructive": "#CC0912",
+          "border": "#334155",
+          "input": "#334155",
+          "ring": "#89BFDC",
+          "success": "#3D9456",
+          "success-foreground": "#FFFFFF",
+          "warning": "#B54708",
+          "warning-foreground": "#FFFCF5"
+        }
+      }
+    },
+    {
+      "name": "format-dzd",
+      "type": "registry:lib",
+      "title": "formatDZD",
+      "description": "One way to show money: 7,560.00 DZD. Plus helpers for amount fields.",
+      "files": [
+        {
+          "path": "registry/miz/lib/format-dzd.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "shadcn Button with Mizaniya styles, a success variant, block width and a loading state.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "48px text field with focus and error styles.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Bottom sheet by default, with grab handle and safe-area padding.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "amount-input",
+      "type": "registry:ui",
+      "title": "Amount input",
+      "description": "Large DZD amount field with live formatting, quick-pick chips, min/max check and balance.",
+      "registryDependencies": [
+        "utils",
+        "@miz/format-dzd"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/amount-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "SMS / PIN code boxes with SMS auto-fill, auto-submit on the last digit and error shake.",
+      "dependencies": [
+        "input-otp"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-miz-shake": "miz-shake 0.4s ease-in-out"
+        }
+      },
+      "css": {
+        "@keyframes miz-shake": {
+          "0%, 100%": {
+            "transform": "translateX(0)"
+          },
+          "20%, 60%": {
+            "transform": "translateX(-6px)"
+          },
+          "40%, 80%": {
+            "transform": "translateX(6px)"
+          }
+        }
+      }
+    },
+    {
+      "name": "money-summary",
+      "type": "registry:ui",
+      "title": "Money summary",
+      "description": "Amount, fee and total card shown before a payment. A fee of 0 shows Free.",
+      "registryDependencies": [
+        "utils",
+        "@miz/format-dzd"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/money-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+// Generates registry.json from the design tokens, so the shadcn theme always matches @miz/tokens.
+// Run: node scripts/gen-registry.mjs   (the `build` script does this before `shadcn build`)
+import { writeFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+import { tokens, themes } from "@miz/tokens"
+
+const c = tokens.color
+const font = (list) => list.map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ")
+
+const light = {
+  background: c.white,
+  foreground: c.gray[900],
+  card: c.white,
+  "card-foreground": c.gray[900],
+  popover: c.white,
+  "popover-foreground": c.gray[900],
+  primary: c.primary[600],
+  "primary-foreground": c.white,
+  secondary: c.primary[50],
+  "secondary-foreground": c.primary[600],
+  muted: c.gray[100],
+  "muted-foreground": c.gray[500],
+  accent: c.gray[50],
+  "accent-foreground": c.gray[900],
+  destructive: c.error[500],
+  border: c.gray[200],
+  input: c.gray[200],
+  ring: c.primary[400],
+  success: c.success[500],
+  "success-foreground": c.white,
+  warning: c.warning[50],
+  "warning-foreground": c.warning[700],
+}
+
+// Dark mode is derived from the same scales. Not yet reviewed by design.
+const dark = {
+  background: c.gray[900],
+  foreground: c.gray[50],
+  card: c.primary[900],
+  "card-foreground": c.gray[50],
+  popover: c.primary[900],
+  "popover-foreground": c.gray[50],
+  primary: c.primary[400],
+  "primary-foreground": c.primary[900],
+  secondary: c.primary[800],
+  "secondary-foreground": c.primary[50],
+  muted: c.gray[800],
+  "muted-foreground": c.gray[400],
+  accent: c.gray[800],
+  "accent-foreground": c.gray[50],
+  destructive: c.error[500],
+  border: c.gray[700],
+  input: c.gray[700],
+  ring: c.primary[300],
+  success: c.success[500],
+  "success-foreground": c.white,
+  warning: c.warning[700],
+  "warning-foreground": c.warning[50],
+}
+
+const deps = {
+  utils: "utils", // shadcn's own lib/utils (cn)
+  format: "@miz/format-dzd",
+}
+
+const registry = {
+  $schema: "https://ui.shadcn.com/schema/registry.json",
+  name: "miz",
+  homepage: "https://miz-system-react.vercel.app",
+  items: [
+    {
+      name: "miz-theme",
+      type: "registry:theme",
+      title: "Mizaniya theme",
+      description: "Mizaniya Pay colors, radius and font as shadcn CSS variables (light + dark).",
+      cssVars: {
+        theme: {
+          "font-sans": font(themes.app.font.family.sans),
+          "color-success": "var(--success)",
+          "color-success-foreground": "var(--success-foreground)",
+          "color-warning": "var(--warning)",
+          "color-warning-foreground": "var(--warning-foreground)",
+        },
+        light: { radius: "0.625rem", ...light },
+        dark,
+      },
+    },
+    {
+      name: "format-dzd",
+      type: "registry:lib",
+      title: "formatDZD",
+      description: "One way to show money: 7,560.00 DZD. Plus helpers for amount fields.",
+      files: [{ path: "registry/miz/lib/format-dzd.ts", type: "registry:lib" }],
+    },
+    {
+      name: "button",
+      type: "registry:ui",
+      title: "Button",
+      description: "shadcn Button with Mizaniya styles, a success variant, block width and a loading state.",
+      dependencies: ["radix-ui", "class-variance-authority", "lucide-react"],
+      registryDependencies: [deps.utils],
+      files: [{ path: "registry/miz/ui/button.tsx", type: "registry:ui" }],
+    },
+    {
+      name: "input",
+      type: "registry:ui",
+      title: "Input",
+      description: "48px text field with focus and error styles.",
+      registryDependencies: [deps.utils],
+      files: [{ path: "registry/miz/ui/input.tsx", type: "registry:ui" }],
+    },
+    {
+      name: "sheet",
+      type: "registry:ui",
+      title: "Sheet",
+      description: "Bottom sheet by default, with grab handle and safe-area padding.",
+      dependencies: ["radix-ui", "lucide-react"],
+      registryDependencies: [deps.utils],
+      files: [{ path: "registry/miz/ui/sheet.tsx", type: "registry:ui" }],
+    },
+    {
+      name: "amount-input",
+      type: "registry:ui",
+      title: "Amount input",
+      description: "Large DZD amount field with live formatting, quick-pick chips, min/max check and balance.",
+      registryDependencies: [deps.utils, deps.format],
+      files: [{ path: "registry/miz/ui/amount-input.tsx", type: "registry:ui" }],
+    },
+    {
+      name: "otp-input",
+      type: "registry:ui",
+      title: "OTP input",
+      description: "SMS / PIN code boxes with SMS auto-fill, auto-submit on the last digit and error shake.",
+      dependencies: ["input-otp"],
+      registryDependencies: [deps.utils],
+      files: [{ path: "registry/miz/ui/otp-input.tsx", type: "registry:ui" }],
+      cssVars: { theme: { "animate-miz-shake": "miz-shake 0.4s ease-in-out" } },
+      css: {
+        "@keyframes miz-shake": {
+          "0%, 100%": { transform: "translateX(0)" },
+          "20%, 60%": { transform: "translateX(-6px)" },
+          "40%, 80%": { transform: "translateX(6px)" },
+        },
+      },
+    },
+    {
+      name: "money-summary",
+      type: "registry:ui",
+      title: "Money summary",
+      description: "Amount, fee and total card shown before a payment. A fee of 0 shows Free.",
+      registryDependencies: [deps.utils, deps.format],
+      files: [{ path: "registry/miz/ui/money-summary.tsx", type: "registry:ui" }],
+    },
+  ],
+}
+
+const out = fileURLToPath(new URL("../registry.json", import.meta.url))
+writeFileSync(out, JSON.stringify(registry, null, 2) + "\n")
+console.log(`registry.json: ${registry.items.length} items`)
