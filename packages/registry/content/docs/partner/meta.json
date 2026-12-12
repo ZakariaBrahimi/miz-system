@@ -1,0 +1,16 @@
+{
+  "title": "Partner dashboard",
+  "pages": [
+    "index",
+    "dashboard",
+    "transactions",
+    "users",
+    "vtpe",
+    "qr-codes",
+    "payment-links",
+    "withdrawals",
+    "api-keys",
+    "plan-billing",
+    "states"
+  ]
+}

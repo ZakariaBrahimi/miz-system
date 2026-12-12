@@ -1,7 +1,7 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared"
 
 import { Logo } from "@/docs/site/logo"
-import { isPublic, storybookUrl, widgetbookUrl } from "./shared"
+import { isPublic } from "./shared"
 
 export function baseOptions({ badge = false }: { badge?: boolean } = {}): BaseLayoutProps {
   return {
@@ -18,9 +18,9 @@ export function baseOptions({ badge = false }: { badge?: boolean } = {}): BaseLa
     },
     links: [
       { text: "Docs", url: "/docs", active: "nested-url" },
-      { text: "Components", url: "/docs/components/button", active: "none" },
-      { text: "Storybook", url: storybookUrl, external: true },
-      { text: "Flutter", url: widgetbookUrl, external: true },
+      { text: "Partner dashboard", url: "/docs/partner", active: "nested-url" },
+      { text: "Components", url: "/docs/partner-components", active: "nested-url" },
+      { text: "Flutter", url: "/docs/flutter", active: "url" },
     ],
   }
 }

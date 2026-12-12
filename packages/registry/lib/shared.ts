@@ -3,8 +3,6 @@ import { createGetUrl } from "fumadocs-core/source"
 export const appName = "Mizaniya UI"
 export const docsRoute = "/docs"
 export const docsImageRoute = "/og/docs"
-export const storybookUrl = "https://miz-system-react.vercel.app"
-export const widgetbookUrl = "https://miz-widgetbook.vercel.app"
 export const gitConfig = { user: "ZakariaBrahimi", repo: "miz-system", branch: "main", dir: "packages/registry/content/docs" }
 
 /** Read at build time. MIZ_REGISTRY_PUBLIC=true: no token step, "Open in v0" works. */

@@ -5,7 +5,6 @@ import { groups, items } from "@/docs/registry"
 import { Bento } from "@/docs/site/home/bento"
 import { Hero } from "@/docs/site/home/hero"
 import { Reveal } from "@/docs/site/home/reveal"
-import { storybookUrl, widgetbookUrl } from "@/lib/shared"
 
 export default function Home() {
   const names = items.filter((i) => i.type !== "registry:theme" && i.type !== "registry:lib").map((i) => i.title)
@@ -46,9 +45,9 @@ export default function Home() {
       <section className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6">
         <Reveal className="grid gap-4 md:grid-cols-3">
           {[
-            ["Web", "This registry. shadcn components you own.", "/docs/installation", "Read the docs"],
-            ["React package", "@miz/react, browse it in Storybook.", storybookUrl, "Open Storybook"],
-            ["Flutter", "miz_design, same tokens and flows.", widgetbookUrl, "Open Widgetbook"],
+            ["Partner dashboard", "@miz/react: every screen and component, live, light and dark.", "/docs/partner", "See the screens"],
+            ["Web and mobile, one page", "Each component shows its React and Flutter versions side by side.", "/docs/partner-components", "Browse components"],
+            ["App components", "shadcn components you own, installed with the CLI.", "/docs/installation", "Read the docs"],
           ].map(([title, text, href, cta]) => (
             <Link key={title} href={href} className="group flex flex-col gap-2 rounded-3xl border bg-fd-card p-6 transition-colors hover:border-fd-primary/40">
               <span className="text-lg font-semibold">{title}</span>

@@ -4,7 +4,7 @@ import { Step, Steps } from "fumadocs-ui/components/steps"
 import { Tab, Tabs } from "fumadocs-ui/components/tabs"
 import { TypeTable } from "fumadocs-ui/components/type-table"
 import type { MDXComponents } from "mdx/types"
-import { BookOpen, Component, Palette, Rocket, Smartphone, Wallet } from "lucide-react"
+import { BookOpen, Component, Globe, Palette, Rocket, Smartphone, Wallet } from "lucide-react"
 
 import { isPublic } from "@/lib/shared"
 import { Command } from "./copy-button"
@@ -13,6 +13,8 @@ import { ComponentPreview } from "./component-preview"
 import { FlutterMap } from "./flutter-map"
 import { ColorPalette, MotionTokens, RadiusScale, ShadowScale, SpacingScale, ThemeColors, TypeScale } from "./foundations"
 import { Installation, PmCommand } from "./installation"
+import { MobilePreview, Platforms, StoryPreview } from "./live-preview"
+import { MobileNote, PartnerIndex } from "./partner-index"
 import { RegistryConfig } from "./registry-config"
 
 /** Shown only while the registry is private (token step). */
@@ -26,6 +28,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Accordion,
     BookOpen,
     Component,
+    Globe,
     Palette,
     Rocket,
     Smartphone,
@@ -38,6 +41,11 @@ export function getMDXComponents(components?: MDXComponents) {
     TypeTable,
     Command,
     ComponentIndex,
+    MobileNote,
+    MobilePreview,
+    PartnerIndex,
+    Platforms,
+    StoryPreview,
     ComponentPreview,
     FlutterMap,
     ColorPalette,

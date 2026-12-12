@@ -6,12 +6,13 @@
   "type": "module",
   "scripts": {
     "registry": "node scripts/gen-registry.mjs",
-    "build": "pnpm --filter @miz/tokens build && node scripts/gen-registry.mjs && shadcn build -o public/r && next build",
+    "build": "pnpm --filter @miz/tokens build && node scripts/gen-registry.mjs && shadcn build -o public/r && bash scripts/build-previews.sh && next build",
     "dev": "pnpm --filter @miz/tokens build && node scripts/gen-registry.mjs && shadcn build -o public/r && next dev",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "previews": "bash scripts/build-previews.sh"
   },
   "dependencies": {
     "fumadocs-core": "16.20.4",
@@ -24,6 +25,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@miz/react": "workspace:*",
     "@miz/tokens": "workspace:*",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/mdx": "^2.0.14",

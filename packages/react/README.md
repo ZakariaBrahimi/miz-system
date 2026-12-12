@@ -18,4 +18,4 @@ import { Button, DataTable, Toaster, notify } from '@miz/react';
 // <html data-miz-theme="partner" dir="ltr">
 ```
 
-Docs, live examples and copy-paste source: https://miz-system-react.vercel.app
+Docs and live examples (web and mobile): https://miz-registry.vercel.app/docs/partner

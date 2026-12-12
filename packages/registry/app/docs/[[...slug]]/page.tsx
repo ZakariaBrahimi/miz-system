@@ -15,6 +15,13 @@ import { FadeIn } from "@/docs/site/fade-in"
 import { getPageImageUrl, gitConfig } from "@/lib/shared"
 import { source } from "@/lib/source"
 
+const sectionLabel: Record<string, string> = {
+  payments: "Payment components",
+  components: "App components",
+  partner: "Partner dashboard",
+  "partner-components": "Partner components",
+}
+
 type Props = { params: Promise<{ slug?: string[] }> }
 
 export default async function Page({ params }: Props) {
@@ -30,7 +37,7 @@ export default async function Page({ params }: Props) {
     <DocsPage toc={toc} full={page.data.full} tableOfContent={{ style: "clerk" }}>
       <FadeIn key={page.url}>
         {section && (
-          <p className="mb-2 text-sm font-medium text-fd-primary capitalize">{section === "payments" ? "Payment components" : section}</p>
+          <p className="mb-2 text-sm font-medium text-fd-primary capitalize">{sectionLabel[section] ?? section}</p>
         )}
         <DocsTitle className="tracking-tight">{page.data.title}</DocsTitle>
         <DocsDescription className="mt-2 mb-0">{page.data.description}</DocsDescription>

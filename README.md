@@ -52,7 +52,7 @@ Using Tailwind v4 yourself? `@import "@miz/react/tailwind.css";` gives you `bg-p
 `text-text-muted`, `rounded-md`, `shadow-md`, `ease-standard`, `text-md`… mapped to the same variables.
 Raw values for JS: `import { tokens, motion } from '@miz/react/tokens'`.
 
-**Or copy the code:** every component page on https://miz-system-react.vercel.app has a *Copy code* tab.
+**Docs:** every screen and component, live on web and mobile, at https://miz-registry.vercel.app/docs/partner.
 
 ### Flutter (app)
 
@@ -82,7 +82,7 @@ MaterialApp(theme: MizTheme.app(), home: …);   // context.miz.text.md, MizColo
 - Payment blocks (whole screens; you pass callbacks that call your API): `MizTopupFlow` (amount → CVV → SMS code →
   processing → receipt), `MizTopupAmount`, `MizAddCardForm`, `showMizChangeCardSheet`, `MizSendMoneyReview`.
   Same steps and wording as the web `@miz/registry` blocks.
-- Workbench: https://miz-widgetbook.vercel.app (Vercel project `miz-widgetbook`, root `packages/flutter/widgetbook`), or locally `cd packages/flutter/widgetbook && flutter run -d chrome`.
+- Live in the docs (each component page has a Mobile tab): https://miz-registry.vercel.app. Locally: `cd packages/flutter/widgetbook && flutter run -d chrome`.
 
 ## Develop
 
@@ -102,9 +102,11 @@ cd packages/flutter && flutter test
 - **Flutter:** bump `version:` in `packages/flutter/pubspec.yaml` and its CHANGELOG; on `main` the
   Release workflow tags `flutter-v<version>`.
 
-## Preview site (Vercel)
+## Docs site (Vercel)
 
-`vercel.json` builds Storybook (`pnpm build-storybook` → `packages/react/storybook-static`). Import the repo in Vercel
-(Add New → Project → `miz-system`) with no extra settings; every push then gets a preview URL.
+One site documents web and mobile: https://miz-registry.vercel.app (Vercel project `miz-registry`, root
+`packages/registry`). Its build also builds the live previews it embeds: the `@miz/react` stories
+(`public/preview/web`) and the Flutter widgets (`public/preview/mobile`, Flutter fetched during install).
+See `packages/registry/README.md`.
 
 Change a color or size **only in `/tokens`**, then run `pnpm tokens`; React and Flutter both pick it up.

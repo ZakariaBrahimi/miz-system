@@ -127,13 +127,14 @@ MIZ_REGISTRY_TOKEN=dev-token pnpm --filter @miz/registry serve   # registry only
 - Write imports as `@/lib/utils` and `@/registry/miz/lib/…`. The CLI rewrites them to the app's own aliases.
 - `registry.json` and `app/miz-theme.css` are **generated** by `scripts/gen-registry.mjs` from `@miz/tokens`. Edit that script, not the output, so the theme always matches the tokens.
 - Use shadcn's variable names (`bg-primary`, `text-muted-foreground`), not `--miz-*` variables, so components work in any shadcn app.
+- Partner dashboard pages (`content/docs/partner*`) are **generated** by `scripts/gen-partner-docs.mjs` from `packages/react/src/docs/catalog.ts` and the stories. After adding a component or story: `pnpm --filter @miz/react build-storybook && node --experimental-strip-types scripts/gen-partner-docs.mjs`.
 - When you add an item, add `docs/examples/<name>.tsx`, list it in `docs/examples/index.ts`, and add its page in `content/docs/` (copy a neighbour).
 
 ## Hosting (Vercel, private)
 
 Create a Vercel project from this repo:
 - **Root directory:** `packages/registry`
-- **Framework, install and build:** set by `vercel.json` (Next.js; `public/r/` holds the registry JSON)
+- **Framework, install and build:** set by `vercel.json` (Next.js; `public/r/` holds the registry JSON). Install also fetches the Flutter SDK; the build runs `scripts/build-previews.sh`, which puts the `@miz/react` stories in `public/preview/web` and the Flutter widgets in `public/preview/mobile` for the docs to embed.
 - **Environment variables:**
   - `MIZ_REGISTRY_TOKEN`: a long random string. Developers put it in `.env.local`.
   - `MIZ_DOCS_PASSWORD` (optional): the docs password. Without it, the docs use `MIZ_REGISTRY_TOKEN` as the password.

@@ -1,0 +1,401 @@
+[
+  {
+    "name": "button",
+    "title": "Button",
+    "description": "Primary, secondary, destructive, success and link buttons with loading (fixed width) and success states.",
+    "href": "/docs/partner-components/button",
+    "tag": "Actions · Web + Mobile"
+  },
+  {
+    "name": "color-mode",
+    "title": "Color mode toggle",
+    "description": "Light/dark switch that follows the OS by default and remembers the choice.",
+    "href": "/docs/partner-components/color-mode",
+    "tag": "Actions · Web"
+  },
+  {
+    "name": "export-menu",
+    "title": "Export menu",
+    "description": "CSV (Excel-safe, formula-escaped) and PDF (print) export of any table.",
+    "href": "/docs/partner-components/export-menu",
+    "tag": "Actions · Web"
+  },
+  {
+    "name": "icon-button",
+    "title": "Icon button",
+    "description": "Square icon-only button that always carries a tooltip and accessible label.",
+    "href": "/docs/partner-components/icon-button",
+    "tag": "Actions · Web"
+  },
+  {
+    "name": "quick-action",
+    "title": "Quick action",
+    "description": "Home action tile with optional KYC lock that explains how to unlock.",
+    "href": "/docs/partner-components/quick-action",
+    "tag": "Actions · Mobile"
+  },
+  {
+    "name": "row-actions",
+    "title": "Row actions",
+    "description": "View / edit / delete squares, Enable/Disable toggle and copyable IDs for table rows.",
+    "href": "/docs/partner-components/row-actions",
+    "tag": "Actions · Web"
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "description": "Checkbox with drawn tick, indeterminate state and label/description.",
+    "href": "/docs/partner-components/checkbox",
+    "tag": "Forms · Web + Mobile"
+  },
+  {
+    "name": "date-range-picker",
+    "title": "Date range picker",
+    "description": "Presets plus two-month calendar; keyboard navigation, commits on Confirm.",
+    "href": "/docs/partner-components/date-range-picker",
+    "tag": "Forms · Web"
+  },
+  {
+    "name": "filter-bar",
+    "title": "Filter bar",
+    "description": "Search, filter controls, removable filter chips and a primary action.",
+    "href": "/docs/partner-components/filter-bar",
+    "tag": "Forms · Web"
+  },
+  {
+    "name": "filter-dropdown",
+    "title": "Filter dropdown",
+    "description": "\"Filter by\" menu showing the chosen value as a coloured chip with clear button.",
+    "href": "/docs/partner-components/filter-dropdown",
+    "tag": "Forms · Web"
+  },
+  {
+    "name": "keypad",
+    "title": "Keypad & PIN",
+    "description": "Numeric keypad (amounts and PIN) with haptics, plus PIN dots that pop and shake.",
+    "href": "/docs/partner-components/keypad",
+    "tag": "Forms · Mobile"
+  },
+  {
+    "name": "otp",
+    "title": "OTP code",
+    "description": "Six-box verification code with SMS autofill, paste, error shake and resend countdown.",
+    "href": "/docs/partner-components/otp",
+    "tag": "Forms · Mobile"
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "description": "Field and toolbar (Filter by / Sort by) dropdowns with keyboard support.",
+    "href": "/docs/partner-components/select",
+    "tag": "Forms · Web"
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "description": "Spring-animated toggle with a 44px hit area.",
+    "href": "/docs/partner-components/switch",
+    "tag": "Forms · Web + Mobile"
+  },
+  {
+    "name": "input",
+    "title": "Text input",
+    "description": "Label, icons, helper/error text with shake, success state, password reveal, clear button and counter.",
+    "href": "/docs/partner-components/input",
+    "tag": "Forms · Web + Mobile"
+  },
+  {
+    "name": "access-bits",
+    "title": "Access and keys",
+    "description": "Role chips, masked API keys (auto-hide after 30s), inline alerts, mini stats and remaining-quota chips.",
+    "href": "/docs/partner-components/access-bits",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "activity-list",
+    "title": "Activity lists",
+    "description": "Compact latest-transactions and top-QR-codes lists for overview pages.",
+    "href": "/docs/partner-components/activity-list",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "area-chart",
+    "title": "Area chart",
+    "description": "Responsive current vs previous period chart with keyboard tooltip and screen-reader table.",
+    "href": "/docs/partner-components/area-chart",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "description": "Image avatar with initials fallback in a stable tint.",
+    "href": "/docs/partner-components/avatar",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "bar-chart",
+    "title": "Bar chart",
+    "description": "Daily totals with the best bar highlighted; keyboard-browsable with a screen-reader table.",
+    "href": "/docs/partner-components/bar-chart",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "data-table",
+    "title": "Data table",
+    "description": "Sortable, selectable table with skeleton rows, empty state and mobile cards.",
+    "href": "/docs/partner-components/data-table",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "donut-chart",
+    "title": "Donut chart",
+    "description": "Segmented donut with centre total and linked legend / breakdown highlight.",
+    "href": "/docs/partner-components/donut-chart",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "kpi-card",
+    "title": "KPI card",
+    "description": "Icon, label, count-up value, trend pill and a sparkline / meter visual, with loading skeleton.",
+    "href": "/docs/partner-components/kpi-card",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "recent-operations",
+    "title": "Recent operations",
+    "description": "Compact operations table with status dots, skeleton, empty state and stacked mobile layout.",
+    "href": "/docs/partner-components/recent-operations",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "sparkline",
+    "title": "Sparkline & meter",
+    "description": "Tiny trend line with gradient area, and an accessible progress meter.",
+    "href": "/docs/partner-components/sparkline",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "stat-card",
+    "title": "Stat card",
+    "description": "Coloured stat with weekly trend footer; doubles as a toggle filter (aria-pressed).",
+    "href": "/docs/partner-components/stat-card",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "badge",
+    "title": "Status badge",
+    "description": "Status pill with dot, AA text colors and cross-fade on change.",
+    "href": "/docs/partner-components/badge",
+    "tag": "Data display · Web + Mobile"
+  },
+  {
+    "name": "transaction-tags",
+    "title": "Transaction tags",
+    "description": "Source tag, payment status (soft / dot), payout destination and payment method labels.",
+    "href": "/docs/partner-components/transaction-tags",
+    "tag": "Data display · Web"
+  },
+  {
+    "name": "balance",
+    "title": "Balance",
+    "description": "Animated balance with hide/show (card in the app, pill in the dashboard top bar).",
+    "href": "/docs/partner-components/balance",
+    "tag": "Money · Web + Mobile"
+  },
+  {
+    "name": "balance-card",
+    "title": "Balance card",
+    "description": "Brand gradient balance with hide/show amount, facts and actions.",
+    "href": "/docs/partner-components/balance-card",
+    "tag": "Money · Web"
+  },
+  {
+    "name": "plan-billing",
+    "title": "Plan and billing",
+    "description": "Quota meters, usage cards, current plan, monthly/yearly toggle and pricing cards.",
+    "href": "/docs/partner-components/plan-billing",
+    "tag": "Money · Web"
+  },
+  {
+    "name": "qr-code",
+    "title": "QR code",
+    "description": "Scannable QR (error correction H) with brand finders, logo, PNG/SVG download and a share card.",
+    "href": "/docs/partner-components/qr-code",
+    "tag": "Money · Web"
+  },
+  {
+    "name": "transaction-tile",
+    "title": "Transaction row",
+    "description": "Transaction list row with direction color, status and staggered entrance; date headers.",
+    "href": "/docs/partner-components/transaction-tile",
+    "tag": "Money · Mobile"
+  },
+  {
+    "name": "transaction-summary-banner",
+    "title": "Transaction summary banner",
+    "description": "Transaction detail header: breadcrumb, status, amount, fee, receipt download and facts.",
+    "href": "/docs/partner-components/transaction-summary-banner",
+    "tag": "Money · Web"
+  },
+  {
+    "name": "animated-icon",
+    "title": "Animated icon",
+    "description": "Iconsax icon with spin / shake / pop / bounce / pulse presets.",
+    "href": "/docs/partner-components/animated-icon",
+    "tag": "Feedback · Web + Mobile"
+  },
+  {
+    "name": "attention-list",
+    "title": "Attention list",
+    "description": "Dismissible to-do rows with tone, action button and animated count.",
+    "href": "/docs/partner-components/attention-list",
+    "tag": "Feedback · Web"
+  },
+  {
+    "name": "empty-state",
+    "title": "Empty state",
+    "description": "Icon, title, description and action for empty lists and errors.",
+    "href": "/docs/partner-components/empty-state",
+    "tag": "Feedback · Web"
+  },
+  {
+    "name": "illustration",
+    "title": "Illustration and page state",
+    "description": "Token-coloured illustrations for empty, no-results, error and offline states.",
+    "href": "/docs/partner-components/illustration",
+    "tag": "Feedback · Web"
+  },
+  {
+    "name": "live-updates",
+    "title": "Live updates",
+    "description": "Live/paused indicator and a \"N new\" pill that reveals incoming rows without shifting the table.",
+    "href": "/docs/partner-components/live-updates",
+    "tag": "Feedback · Web"
+  },
+  {
+    "name": "page-skeleton",
+    "title": "Page skeletons",
+    "description": "Full-page loading placeholders for the dashboard and table pages.",
+    "href": "/docs/partner-components/page-skeleton",
+    "tag": "Feedback · Web"
+  },
+  {
+    "name": "loading",
+    "title": "Spinner & skeleton",
+    "description": "Three-dot spinner and shimmering skeleton placeholders.",
+    "href": "/docs/partner-components/loading",
+    "tag": "Feedback · Web + Mobile"
+  },
+  {
+    "name": "result",
+    "title": "Success / failure",
+    "description": "Animated result mark (circle + drawn check or cross) and Lottie player.",
+    "href": "/docs/partner-components/result",
+    "tag": "Feedback · Web + Mobile"
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "description": "Toasts with icon, countdown bar, swipe to dismiss and optional Undo action.",
+    "href": "/docs/partner-components/toast",
+    "tag": "Feedback · Web + Mobile"
+  },
+  {
+    "name": "modal",
+    "title": "Modal & confirm",
+    "description": "Dialog with icon, focus trap and spring entrance; confirm dialog with async loading.",
+    "href": "/docs/partner-components/modal",
+    "tag": "Overlays · Web + Mobile"
+  },
+  {
+    "name": "more-menu",
+    "title": "More menu",
+    "description": "Row \"•••\" menu with destructive, disabled and hinted items.",
+    "href": "/docs/partner-components/more-menu",
+    "tag": "Overlays · Web"
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "description": "Delayed tooltip that also opens on keyboard focus.",
+    "href": "/docs/partner-components/tooltip",
+    "tag": "Overlays · Web + Mobile"
+  },
+  {
+    "name": "bottom-nav",
+    "title": "Bottom navigation",
+    "description": "Phone tab bar with outline→bold icons and a sliding indicator; on the web it shows below md with an optional raised centre action.",
+    "href": "/docs/partner-components/bottom-nav",
+    "tag": "Navigation · Web + Mobile"
+  },
+  {
+    "name": "command-palette",
+    "title": "Command palette",
+    "description": "⌘K palette to jump to pages and run actions.",
+    "href": "/docs/partner-components/command-palette",
+    "tag": "Navigation · Web"
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "description": "Range summary and pages with ellipsis; the active page indicator slides.",
+    "href": "/docs/partner-components/pagination",
+    "tag": "Navigation · Web"
+  },
+  {
+    "name": "period-picker",
+    "title": "Period picker",
+    "description": "Radio-group segmented control (Today / 7D / 30D / 12M) with sliding pill and arrow keys.",
+    "href": "/docs/partner-components/period-picker",
+    "tag": "Navigation · Web"
+  },
+  {
+    "name": "sidebar",
+    "title": "Sidebar",
+    "description": "Dashboard sidebar with sliding active state, groups and a collapsed mode.",
+    "href": "/docs/partner-components/sidebar",
+    "tag": "Navigation · Web"
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs & segmented control",
+    "description": "Underline tabs and pill segmented control with a sliding indicator.",
+    "href": "/docs/partner-components/tabs",
+    "tag": "Navigation · Web"
+  },
+  {
+    "name": "top-bar",
+    "title": "Top bar",
+    "description": "Dashboard header with ⌘K search, balance, notifications and user menu.",
+    "href": "/docs/partner-components/top-bar",
+    "tag": "Navigation · Web"
+  },
+  {
+    "name": "app-shell",
+    "title": "App shell & page header",
+    "description": "Dashboard frame (top bar, sidebar, scrolling main) and page title block.",
+    "href": "/docs/partner-components/app-shell",
+    "tag": "Layout · Web"
+  },
+  {
+    "name": "dashboard-card",
+    "title": "Dashboard card",
+    "description": "White dashboard card with title, aside slot and DeltaPill trend chip.",
+    "href": "/docs/partner-components/dashboard-card",
+    "tag": "Layout · Web"
+  },
+  {
+    "name": "detail-hero",
+    "title": "Detail hero",
+    "description": "Brand header for detail pages: breadcrumb, title, status, actions and a facts grid.",
+    "href": "/docs/partner-components/detail-hero",
+    "tag": "Layout · Web"
+  },
+  {
+    "name": "logo",
+    "title": "Logo",
+    "description": "Mizaniya Pay wordmark, regular and inverse.",
+    "href": "/docs/partner-components/logo",
+    "tag": "Brand · Web"
+  }
+]

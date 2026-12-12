@@ -1,0 +1,28 @@
+---
+title: Overview
+description: The partner dashboard (Mizaniya Pay New Version), screen by screen.
+---
+
+Full screens built from `@miz/react`, live. Each one works from a phone (bottom navigation, stacked layout) to a wide desktop, in light and dark mode.
+
+<Cards>
+  <Card title="Dashboard" href="/docs/partner/dashboard">Balance, KPIs, payment volume with period compare and zoom, payment methods, recent operations and what needs attention. Live updates on.</Card>
+  <Card title="Transactions" href="/docs/partner/transactions">Filters, date range, export and a live table where new payments wait behind a pill instead of pushing rows down.</Card>
+  <Card title="Users" href="/docs/partner/users">Team members with roles and status, row menus, delete confirmation and pagination.</Card>
+  <Card title="V-TPE" href="/docs/partner/vtpe">Virtual terminals: the list with quota left, and one terminal's overview with its latest payments and top QR codes.</Card>
+  <Card title="QR codes" href="/docs/partner/qr-codes">A static QR code: facts, received per day, and the code itself to share or download.</Card>
+  <Card title="Payment links" href="/docs/partner/payment-links">Generate, share and track payment links; the empty state shows before the first one.</Card>
+  <Card title="Withdrawals" href="/docs/partner/withdrawals">Request a withdrawal, see what is on its way and how many requests the plan has left this month.</Card>
+  <Card title="API keys" href="/docs/partner/api-keys">Technical workspace: keys masked by default, revealed on request and hidden again after 30 seconds.</Card>
+  <Card title="Plan & billing" href="/docs/partner/plan-billing">Current plan, usage against limits, invoices, and the plans to switch to (monthly or yearly).</Card>
+  <Card title="Loading & errors" href="/docs/partner/states">Full-page skeletons while data loads, and illustrated pages when it fails or the connection drops.</Card>
+</Cards>
+
+## Install
+
+`@miz/react` is private, on GitHub Packages. See [Installation](/docs/installation#partner-dashboard-react).
+
+```tsx
+import "@miz/react/styles.css"
+import { AppShell, TopBar, Sidebar, BottomNav } from "@miz/react"
+```

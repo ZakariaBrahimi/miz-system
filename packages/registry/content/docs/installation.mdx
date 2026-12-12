@@ -54,6 +54,23 @@ Or a whole flow; its components come with it:
 </Step>
 </Steps>
 
+## Partner dashboard (React)
+
+The partner dashboard components are the private package `@miz/react`, published on GitHub Packages as `@zakariabrahimi/miz-react`. Point the `@zakariabrahimi` scope at GitHub Packages with a token that can read packages, then alias it:
+
+```ini title=".npmrc"
+@zakariabrahimi:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+<PmCommand args="@miz/react@npm:@zakariabrahimi/miz-react" deps />
+
+```tsx title="app/layout.tsx"
+import "@miz/react/styles.css"
+```
+
+Then use the [screens](/docs/partner) and [components](/docs/partner-components) as shown on their pages.
+
 ## Fonts
 
 The theme uses **Satoshi**, with **IBM Plex Sans Arabic** for Arabic. Satoshi isn't on Google Fonts, so self-host it:
