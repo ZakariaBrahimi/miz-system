@@ -82,7 +82,7 @@ MaterialApp(theme: MizTheme.app(), home: …);   // context.miz.text.md, MizColo
 - Payment blocks (whole screens; you pass callbacks that call your API): `MizTopupFlow` (amount → CVV → SMS code →
   processing → receipt), `MizTopupAmount`, `MizAddCardForm`, `showMizChangeCardSheet`, `MizSendMoneyReview`.
   Same steps and wording as the web `@miz/registry` blocks.
-- Workbench: `cd packages/flutter/widgetbook && flutter run -d chrome`.
+- Workbench: https://miz-widgetbook.vercel.app (Vercel project `miz-widgetbook`, root `packages/flutter/widgetbook`), or locally `cd packages/flutter/widgetbook && flutter run -d chrome`.
 
 ## Develop
 
