@@ -131,6 +131,7 @@ Create a Vercel project from this repo:
 - **Environment variables:**
   - `MIZ_REGISTRY_TOKEN`: a long random string. Developers put it in `.env.local`.
   - `MIZ_DOCS_PASSWORD` (optional): the docs password. Without it, the docs use `MIZ_REGISTRY_TOKEN` as the password.
+  - `MIZ_REGISTRY_PUBLIC` (optional): `true` opens the site and the registry to anyone, no token or password. Remove it and redeploy to lock it again.
 
 `proxy.ts` locks the whole site:
 - `/r/*` (the shadcn CLI) needs `Authorization: Bearer <MIZ_REGISTRY_TOKEN>`, otherwise 401.

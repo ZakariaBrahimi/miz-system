@@ -3,6 +3,7 @@
 // - docs pages (people in a browser): the browser asks for a password. Any user name works;
 //   the password is MIZ_DOCS_PASSWORD, or MIZ_REGISTRY_TOKEN when that is not set.
 // With no token configured, everything is locked, except in `next dev`.
+// MIZ_REGISTRY_PUBLIC=true turns all of this off (site and registry open to anyone).
 import { NextResponse, type NextRequest } from "next/server"
 
 export const config = { matcher: "/:path*" }
@@ -12,6 +13,7 @@ export function proxy(request: NextRequest) {
   const docsPassword = process.env.MIZ_DOCS_PASSWORD || token
   const auth = request.headers.get("authorization") ?? ""
 
+  if (process.env.MIZ_REGISTRY_PUBLIC === "true") return NextResponse.next()
   if (!token && process.env.NODE_ENV === "development") return NextResponse.next()
 
   if (request.nextUrl.pathname.startsWith("/r/")) {
