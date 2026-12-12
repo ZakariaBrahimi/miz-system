@@ -43,7 +43,7 @@ function SheetOverlay({ className, ...props }: React.ComponentProps<typeof Sheet
 
 const sides = {
   bottom:
-    "inset-x-0 bottom-0 max-h-[90dvh] rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
+    "inset-x-0 bottom-0 mx-auto max-h-[90dvh] w-full rounded-t-3xl sm:max-w-md pb-[max(1.5rem,env(safe-area-inset-bottom))] data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
   top: "inset-x-0 top-0 rounded-b-3xl data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
   right:
     "inset-y-0 right-0 h-full w-3/4 sm:max-w-sm data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",

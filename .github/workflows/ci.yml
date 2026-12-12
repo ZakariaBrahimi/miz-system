@@ -28,12 +28,12 @@ jobs:
       - run: pnpm test
       - run: pnpm --filter @miz/react build
       - run: pnpm build-storybook
-      - name: Registry (typecheck, test, build, generated registry.json up to date)
+      - name: Registry + docs site (typecheck, test, build, generated files up to date)
         run: |
           pnpm --filter @miz/registry typecheck
           pnpm --filter @miz/registry test
           pnpm --filter @miz/registry build
-          git diff --exit-code packages/registry/registry.json
+          git diff --exit-code packages/registry/registry.json packages/registry/app/miz-theme.css
 
   flutter:
     name: Flutter

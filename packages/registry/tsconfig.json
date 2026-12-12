@@ -1,19 +1,54 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2022"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
-    "types": ["node"],
+    "allowJs": false,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "incremental": true,
+    "types": [
+      "node"
+    ],
     "skipLibCheck": true,
-    "baseUrl": ".",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "paths": {
-      "@/registry/*": ["./registry/*"],
-      "@/lib/utils": ["./lib/utils.ts"]
+      "@/registry/*": [
+        "./registry/*"
+      ],
+      "@/lib/utils": [
+        "./lib/utils.ts"
+      ],
+      "@/docs/*": [
+        "./docs/*"
+      ]
     }
   },
-  "include": ["registry", "lib", "middleware.ts"]
+  "include": [
+    "registry",
+    "lib",
+    "docs",
+    "app",
+    "proxy.ts",
+    "next.config.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next"
+  ]
 }

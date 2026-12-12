@@ -43,7 +43,7 @@ The theme maps Mizaniya colors onto shadcn's variables (`--primary`, `--muted`, 
 | `format-dzd` | `formatDZD(7560)` → `7,560.00 DZD`, plus helpers for amount fields. |
 | `button` | shadcn Button plus a `success` variant, `block` width, `loading` state, 48px `lg` size. |
 | `input` | 48px field with focus and `aria-invalid` error styles. |
-| `sheet` | Bottom sheet by default, with grab handle and safe-area padding. `hideClose` for processing states. |
+| `sheet` | Bottom sheet by default, with grab handle and safe-area padding. On screens 640px and wider it is 448px wide and centered. `hideClose` for processing states. |
 | `amount-input` | Big DZD amount, formats while typing, quick-pick chips, min/max message, available balance. |
 | `otp-input` | 6 boxes, SMS auto-fill, `onComplete` fires on the last digit (auto-submit), error shake, `masked` for PIN/CVV. |
 | `money-summary` | Amount / fee / total card. A fee of 0 shows "Free". |
@@ -96,25 +96,45 @@ npx shadcn@latest add @miz/send-money-review   # review + PIN
 
 `send-money-review` takes `onSend(pin)`. Throw an `Error("Wrong PIN. 2 attempts left.")` and that message appears under the PIN dots.
 
+## Docs site
+
+The same project is also a docs site (Next.js): an overview with the setup steps, and one page per item with a live preview, the example code (with the import paths your app will have), the install command, and what gets installed with it.
+
+```bash
+pnpm --filter @miz/registry dev        # http://localhost:3000 (no password locally)
+```
+
+- Pages: `app/` (overview) and `app/docs/[name]/` (one per registry item, built from `registry.json`).
+- Examples: `docs/examples/<name>.tsx`. Each file is both the live preview and the code shown on the page, so keep it short and realistic. A test fails if a registry item has no example.
+- Theme: `app/miz-theme.css` is generated with `registry.json`, so the docs look exactly like an app with `@miz/miz-theme`.
+
 ## Work on the registry
 
 ```bash
-pnpm --filter @miz/registry build      # tokens → registry.json → public/r/*.json
+pnpm --filter @miz/registry build      # tokens → registry.json → public/r/*.json → docs site
 pnpm --filter @miz/registry typecheck
 pnpm --filter @miz/registry test
-MIZ_REGISTRY_TOKEN=dev-token pnpm --filter @miz/registry serve   # http://localhost:4300/r/{name}.json
+MIZ_REGISTRY_TOKEN=dev-token pnpm --filter @miz/registry serve   # registry only: http://localhost:4300/r/{name}.json
 ```
 
 - Component source: `registry/miz/ui/*.tsx` and `registry/miz/lib/*.ts`.
 - Write imports as `@/lib/utils` and `@/registry/miz/lib/…`. The CLI rewrites them to the app's own aliases.
-- `registry.json` is **generated** by `scripts/gen-registry.mjs` from `@miz/tokens`. Edit that script, not the JSON, so the theme always matches the tokens.
+- `registry.json` and `app/miz-theme.css` are **generated** by `scripts/gen-registry.mjs` from `@miz/tokens`. Edit that script, not the output, so the theme always matches the tokens.
 - Use shadcn's variable names (`bg-primary`, `text-muted-foreground`), not `--miz-*` variables, so components work in any shadcn app.
+- When you add an item, add `docs/examples/<name>.tsx` and list it in `docs/examples/index.ts`.
 
 ## Hosting (Vercel, private)
 
 Create a Vercel project from this repo:
 - **Root directory:** `packages/registry`
-- **Build command / output:** set by `vercel.json` (`public/` holds the JSON)
-- **Environment variable:** `MIZ_REGISTRY_TOKEN` = a long random string
+- **Framework, install and build:** set by `vercel.json` (Next.js; `public/r/` holds the registry JSON)
+- **Environment variables:**
+  - `MIZ_REGISTRY_TOKEN`: a long random string. Developers put it in `.env.local`.
+  - `MIZ_DOCS_PASSWORD` (optional): the docs password. Without it, the docs use `MIZ_REGISTRY_TOKEN` as the password.
 
-`middleware.ts` returns 401 for any `/r/*` request without `Authorization: Bearer <token>`. To revoke access, change the token.
+`proxy.ts` locks the whole site:
+- `/r/*` (the shadcn CLI) needs `Authorization: Bearer <MIZ_REGISTRY_TOKEN>`, otherwise 401.
+- Docs pages ask the browser for a password (any user name).
+- With no token set, everything returns 401.
+
+To revoke access, change the token or the password.
