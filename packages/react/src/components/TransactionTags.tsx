@@ -11,11 +11,11 @@ import { cn } from '../lib/cn';
 export type TransactionSource = 'vtpe-business' | 'vtpe-classic' | 'payment-link' | 'gateway' | 'market';
 
 const sources: Record<TransactionSource, { label: string; icon: ReactNode; cls: string }> = {
-  'vtpe-business': { label: 'V-TPE Business', icon: <ScanBarcode />, cls: 'bg-[#e5f1f8] text-primary-500' },
-  'vtpe-classic': { label: 'V-TPE Classic', icon: <ScanBarcode />, cls: 'bg-[#e5f1f8] text-primary-500' },
-  'payment-link': { label: 'Payment link', icon: <Link2 />, cls: 'bg-[#efe7fe] text-[#511ead]' },
-  gateway: { label: 'Gateway', icon: <Global />, cls: 'bg-[#e2f5f2] text-[#116b63]' },
-  market: { label: 'Market', icon: <Shop />, cls: 'bg-[#d9eaff] text-[#0060c7]' },
+  'vtpe-business': { label: 'V-TPE Business', icon: <ScanBarcode />, cls: 'bg-(--miz-dash-tile-strong) text-primary-500' },
+  'vtpe-classic': { label: 'V-TPE Classic', icon: <ScanBarcode />, cls: 'bg-(--miz-dash-tile-strong) text-primary-500' },
+  'payment-link': { label: 'Payment link', icon: <Link2 />, cls: 'bg-(--miz-dash-purple-soft) text-(--miz-dash-purple-text)' },
+  gateway: { label: 'Gateway', icon: <Global />, cls: 'bg-(--miz-dash-teal-soft) text-(--miz-dash-teal-text)' },
+  market: { label: 'Market', icon: <Shop />, cls: 'bg-(--miz-dash-blue-soft) text-(--miz-dash-blue-text)' },
 };
 
 export function SourceTag({ source, children, className }: { source: TransactionSource; children?: ReactNode; className?: string }) {
@@ -38,11 +38,11 @@ export function SourceTag({ source, children, className }: { source: Transaction
 export type PaymentStatusValue = 'accepted' | 'paid' | 'pending' | 'failed' | 'rejected' | 'refunded';
 
 const payment: Record<PaymentStatusValue, { label: string; soft: string; dot: string; dotColor: string }> = {
-  accepted: { label: 'Accepted', soft: 'bg-success-50 text-success-500', dot: 'bg-[#e7f4ea] text-success-500', dotColor: 'bg-success-500' },
-  paid: { label: 'Paid', soft: 'bg-success-50 text-success-500', dot: 'bg-[#e7f4ea] text-success-500', dotColor: 'bg-success-500' },
-  pending: { label: 'Pending', soft: 'bg-[#fdf3e1] text-[#b7791f]', dot: 'bg-[#fdf3e1] text-[#9a6316]', dotColor: 'bg-[#b7791f]' },
-  failed: { label: 'Failed', soft: 'bg-warning-50 text-warning-700', dot: 'bg-[#fce8e9] text-error-500', dotColor: 'bg-error-500' },
-  rejected: { label: 'Rejected', soft: 'bg-error-50 text-error-500', dot: 'bg-[#fce8e9] text-error-500', dotColor: 'bg-error-500' },
+  accepted: { label: 'Accepted', soft: 'bg-success-50 text-success-500', dot: 'bg-(--miz-dash-success-soft) text-success-500', dotColor: 'bg-success-500' },
+  paid: { label: 'Paid', soft: 'bg-success-50 text-success-500', dot: 'bg-(--miz-dash-success-soft) text-success-500', dotColor: 'bg-success-500' },
+  pending: { label: 'Pending', soft: 'bg-(--miz-dash-warning-soft) text-(--miz-dash-warning-text)', dot: 'bg-(--miz-dash-warning-soft) text-(--miz-dash-warning-text-strong)', dotColor: 'bg-(--miz-dash-warning-text)' },
+  failed: { label: 'Failed', soft: 'bg-warning-50 text-warning-700', dot: 'bg-(--miz-dash-error-soft) text-error-500', dotColor: 'bg-error-500' },
+  rejected: { label: 'Rejected', soft: 'bg-error-50 text-error-500', dot: 'bg-(--miz-dash-error-soft) text-error-500', dotColor: 'bg-error-500' },
   refunded: { label: 'Refunded', soft: 'bg-gray-50 text-gray-600', dot: 'bg-gray-50 text-gray-600', dotColor: 'bg-gray-400' },
 };
 
@@ -78,7 +78,7 @@ export type PayoutDestinationValue = 'bank-account' | 'balance';
 export function PayoutDestination({ destination, children, className }: { destination: PayoutDestinationValue; children?: ReactNode; className?: string }) {
   const bank = destination === 'bank-account';
   return (
-    <span className={cn('inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gray-100 bg-[#fbfbfb] px-2 text-[14px] leading-6 text-gray-900 [&>svg]:size-3.5', className)}>
+    <span className={cn('inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-gray-100 bg-(--miz-dash-footer) px-2 text-[14px] leading-6 text-gray-900 [&>svg]:size-3.5', className)}>
       {bank ? <Bank className="text-success-500" /> : <Wallet className="text-primary-500" />}
       {children ?? (bank ? 'Bank Account' : 'My Balance')}
     </span>

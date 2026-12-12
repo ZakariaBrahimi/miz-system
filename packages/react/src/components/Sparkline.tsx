@@ -19,7 +19,7 @@ export interface SparklineProps {
   className?: string;
 }
 
-const toneColor = { success: '#3d9456', error: '#cc0912', brand: '#2f769d' };
+const toneColor = { success: 'var(--miz-color-success-500)', error: 'var(--miz-color-error-500)', brand: 'var(--miz-dash-chart-line)' };
 
 export function Sparkline({ data, tone = 'success', width = 110, height = 36, label, className }: SparklineProps) {
   const id = useId();
@@ -45,15 +45,15 @@ export function Sparkline({ data, tone = 'success', width = 110, height = 36, la
     >
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity={0.18} />
-          <stop offset="100%" stopColor={color} stopOpacity={0} />
+          <stop offset="0%" style={{ stopColor: color }} stopOpacity={0.18} />
+          <stop offset="100%" style={{ stopColor: color }} stopOpacity={0} />
         </linearGradient>
       </defs>
       <motion.path d={area} fill={`url(#${id})`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={draw} />
       <motion.path
         d={line}
         fill="none"
-        stroke={color}
+        style={{ stroke: color }}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

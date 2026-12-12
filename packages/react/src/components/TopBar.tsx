@@ -33,15 +33,17 @@ export interface TopBarProps {
   /** Items in the user dropdown. */
   userMenu?: { label: string; icon?: ReactNode; destructive?: boolean; onSelect: () => void }[];
   searchPlaceholder?: string;
+  /** Extra controls before the bell, e.g. <ColorModeToggle tone="onBrand" />. */
+  actions?: ReactNode;
   className?: string;
 }
 
 const iconBtn = 'focus-ring inline-flex size-9 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-white/20';
 
-export function TopBar({ user, balance, notifications = 0, onToggleSidebar, onSearch, onHelp, onLanguage, onNotifications, userMenu = [], searchPlaceholder = 'Search…', className }: TopBarProps) {
+export function TopBar({ user, balance, notifications = 0, onToggleSidebar, onSearch, onHelp, onLanguage, onNotifications, userMenu = [], searchPlaceholder = 'Search…', actions, className }: TopBarProps) {
   const pop = useMizTransition(transitions.base);
   return (
-    <header className={cn('flex h-[62px] shrink-0 items-center gap-4 bg-action-primary px-4 text-white md:px-6', className)}>
+    <header className={cn('flex h-[62px] shrink-0 items-center gap-2 bg-action-primary px-4 sm:gap-4 text-white md:px-6', className)}>
       <Logo inverse height={28} className="shrink-0" />
       {onToggleSidebar && (
         <Tooltip content="Toggle sidebar" side="bottom">
@@ -61,25 +63,26 @@ export function TopBar({ user, balance, notifications = 0, onToggleSidebar, onSe
           <CommandIcon size={12} aria-hidden />K
         </kbd>
       </button>
-      <div className="ms-auto flex items-center gap-2">
+      <div className="ms-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
         {balance !== undefined && <BalancePill amount={balance} className="hidden sm:inline-flex" />}
         {onHelp && (
           <Tooltip content="Tutorials" side="bottom">
-            <button type="button" aria-label="Tutorials" onClick={onHelp} className={iconBtn}>
+            <button type="button" aria-label="Tutorials" onClick={onHelp} className={cn(iconBtn, 'hidden sm:inline-flex')}>
               <Youtube size={18} />
             </button>
           </Tooltip>
         )}
         {onLanguage && (
           <Tooltip content="Language" side="bottom">
-            <button type="button" aria-label="Language" onClick={onLanguage} className={iconBtn}>
+            <button type="button" aria-label="Language" onClick={onLanguage} className={cn(iconBtn, 'hidden sm:inline-flex')}>
               <LanguageSquare size={18} />
             </button>
           </Tooltip>
         )}
+        {actions}
         <NotificationBell count={notifications} onClick={onNotifications} />
         <DropdownMenu.Root>
-          <DropdownMenu.Trigger className="focus-ring ms-2 flex items-center gap-3 rounded-md px-1 py-1 text-start hover:bg-white/10">
+          <DropdownMenu.Trigger className="focus-ring flex items-center gap-3 rounded-md sm:ms-2 px-1 py-1 text-start hover:bg-white/10">
             <Avatar name={user.name} src={user.avatarUrl} size={32} />
             <span className="hidden flex-col lg:flex">
               <span className="text-sm leading-4 font-medium">{user.name}</span>

@@ -1,28 +1,28 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AreaChart, ChartLegend } from '../components/AreaChart';
-import { AppShell } from '../components/AppShell';
 import { AttentionList } from '../components/AttentionList';
 import { BalanceCard } from '../components/BalanceCard';
 import { DashboardCard, DeltaPill } from '../components/DashboardCard';
 import { DataTable, type Column } from '../components/DataTable';
 import { DateRangePicker } from '../components/DateRangePicker';
 import { DonutBreakdown } from '../components/DonutChart';
+import { ExportMenu } from '../components/ExportMenu';
+import { PageState } from '../components/Illustration';
+import { LiveIndicator, NewItemsPill } from '../components/LiveUpdates';
+import { DashboardSkeleton, TablePageSkeleton } from '../components/PageSkeleton';
+import { Switch } from '../components/Switch';
 import { FilterDropdown } from '../components/FilterDropdown';
 import { KpiCard } from '../components/KpiCard';
 import { PeriodPicker } from '../components/PeriodPicker';
-import { PlanCard } from '../components/PlanCard';
 import { RecentOperations } from '../components/RecentOperations';
 import { CopyableId, RowActions } from '../components/RowActions';
-import { Sidebar } from '../components/Sidebar';
 import { Meter, Sparkline } from '../components/Sparkline';
 import { StatCard } from '../components/StatCard';
-import { SegmentedControl } from '../components/Tabs';
-import { TopBar } from '../components/TopBar';
 import { TransactionSummaryBanner } from '../components/TransactionSummaryBanner';
 import { PaymentMethodLabel, PaymentStatus, PayoutDestination, SourceTag } from '../components/TransactionTags';
-import { Briefcase, Chart, Code, EmptyWallet, Export, Global, Link2, MoneyRecive, Receipt2, ScanBarcode, TickCircle } from '../icons';
-import { demoNav } from './Dashboard.data';
+import { Chart, EmptyWallet, Global, Link2, MoneyRecive, Receipt2, Refresh2, ScanBarcode, TickCircle } from '../icons';
+import { Shell, ghostBtn } from './PartnerShell';
 import { attention as attentionData, methodSegments, operations, transactions, volumeSeries, type TxRow } from './NewVersion.data';
 
 /*
@@ -33,52 +33,21 @@ const meta: Meta = { title: 'Partner new version/Pages', parameters: { layout: '
 export default meta;
 type Story = StoryObj;
 
-function Shell({ active, children }: { active: string; children: React.ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false);
-  const [workspace, setWorkspace] = useState('business');
-  const [current, setCurrent] = useState(active);
-  return (
-    <AppShell
-      className="bg-[#f7f8fa]"
-      topBar={<TopBar user={{ name: 'Yacine Fares hierd', role: 'admin' }} balance={540893.1} notifications={12} onToggleSidebar={() => setCollapsed((c) => !c)} onSearch={() => {}} onHelp={() => {}} onLanguage={() => {}} />}
-      sidebar={
-        <Sidebar
-          className="hidden md:flex"
-          items={demoNav}
-          activeId={current}
-          onNavigate={setCurrent}
-          collapsed={collapsed}
-          header={
-            <SegmentedControl
-              fullWidth
-              size="sm"
-              value={workspace}
-              onValueChange={setWorkspace}
-              items={[
-                { value: 'business', label: 'Business', icon: <Briefcase /> },
-                { value: 'technical', label: 'Technical', icon: <Code /> },
-              ]}
-            />
-          }
-          footer={<PlanCard />}
-        />
-      }
-    >
-      {children}
-    </AppShell>
-  );
-}
-
 function DashboardPage() {
   const [period, setPeriod] = useState('30d');
   const [items, setItems] = useState(attentionData);
+  const [compare, setCompare] = useState(true);
+  const [live, setLive] = useState(true);
   return (
     <Shell active="dashboard">
       <div className="mx-auto flex max-w-[1116px] flex-col gap-5">
         <header className="flex flex-wrap items-end gap-4 pb-1">
           <div className="min-w-0 basis-full leading-normal md:basis-0 md:flex-1">
             <h1 className="text-[22px] md:text-[26px] font-semibold text-gray-900">Good morning, Aymen</h1>
-            <p className="text-[14px] text-gray-500">Here is how your payments are doing · updated 2 min ago</p>
+            <p className="flex flex-wrap items-center gap-2 text-[14px] text-gray-500">
+              Here is how your payments are doing
+              <LiveIndicator live={live} onLiveChange={setLive} detail={live ? 'updated just now' : 'updated 2 min ago'} />
+            </p>
           </div>
           <PeriodPicker
             label="Period"
@@ -91,10 +60,16 @@ function DashboardPage() {
               { value: '12m', label: '12M' },
             ]}
           />
-          <button type="button" className="focus-ring inline-flex items-center gap-2 rounded-[10px] border border-border-default bg-bg-canvas px-3.5 py-[9px] text-[13px] font-medium leading-normal text-gray-700 hover:bg-gray-50">
-            <Export size={18} />
-            Export report
-          </button>
+          <ExportMenu
+            label="Export report"
+            title="Payment volume · last 30 days"
+            rows={volumeSeries}
+            columns={[
+              { header: 'Date', value: (r) => r.tooltipLabel ?? r.label },
+              { header: 'This period (DZD)', value: (r) => r.value, align: 'end' },
+              { header: 'Previous period (DZD)', value: (r) => r.previous, align: 'end' },
+            ]}
+          />
         </header>
 
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-[400px_1fr]" aria-label="Overview">
@@ -116,13 +91,22 @@ function DashboardPage() {
         </section>
 
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_360px]" aria-label="Charts">
-          <DashboardCard title="Payment volume" aside={<ChartLegend />} className="min-h-[380px]">
+          <DashboardCard
+            title="Payment volume"
+            aside={
+              <div className="flex flex-wrap items-center gap-4">
+                <ChartLegend items={compare ? undefined : [{ label: 'This period' }]} />
+                <Switch checked={compare} onCheckedChange={setCompare} label="Compare" />
+              </div>
+            }
+            className="min-h-[380px]"
+          >
             <p className="-mt-3 flex flex-wrap items-center gap-2.5 leading-normal">
               <span className="text-[24px] font-semibold text-gray-900">12,436,800</span>
               <span className="text-[13px] font-medium text-gray-400">DZD</span>
               <DeltaPill trend="up">21.4% vs last 30 days</DeltaPill>
             </p>
-            <AreaChart data={volumeSeries} label="Payment volume, last 30 days" defaultActive={11} />
+            <AreaChart data={volumeSeries} label="Payment volume, last 30 days. Drag to zoom." defaultActive={11} showPrevious={compare} zoomable />
           </DashboardCard>
           <DashboardCard title="Payment methods" aside={<span className="text-[12px] text-gray-400">30 days</span>}>
             <DonutBreakdown segments={methodSegments} total="8,214" totalLabel="payments" />
@@ -143,6 +127,18 @@ function TransactionsPage() {
   const [status, setStatus] = useState<string | null>(null);
   const [rows, setRows] = useState(transactions);
   const [open, setOpen] = useState<TxRow | null>(null);
+  const [live, setLive] = useState(true);
+  const [incoming, setIncoming] = useState<TxRow[]>([]);
+  useEffect(() => {
+    if (!live) return;
+    let n = 0;
+    const timer = window.setInterval(() => {
+      n += 1;
+      const base = transactions[n % transactions.length]!;
+      setIncoming((l) => [{ ...base, id: `98765${Date.now().toString().slice(-9)}${n}`, date: 'Just now', status: n % 4 === 0 ? 'failed' : 'accepted' }, ...l]);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [live]);
   const visible = useMemo(() => (status ? rows.filter((r) => r.status === status) : rows), [rows, status]);
   const columns: Column<TxRow>[] = [
     { id: 'id', header: 'Transaction ID', cell: (r) => <CopyableId value={r.id} truncate={5} textClassName="text-[12px] text-gray-900" /> },
@@ -178,7 +174,10 @@ function TransactionsPage() {
               <StatCard color="purple" icon={<Link2 />} label="Payment link" value={123467} trend={{ direction: 'up', value: '+ 21%' }} />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="text-[18px] font-semibold text-gray-900">Transactions</h1>
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-[18px] font-semibold text-gray-900">Transactions</h1>
+                <LiveIndicator live={live} onLiveChange={setLive} />
+              </div>
               <div className="flex flex-wrap items-center gap-3">
                 <FilterDropdown
                   value={status}
@@ -191,8 +190,29 @@ function TransactionsPage() {
                   ]}
                 />
                 <DateRangePicker />
+                <ExportMenu
+                  title="Transactions"
+                  rows={visible}
+                  columns={[
+                    { header: 'Transaction ID', value: (r) => r.id },
+                    { header: 'Source', value: (r) => r.source },
+                    { header: 'Payment method', value: (r) => r.method },
+                    { header: 'Payout to', value: (r) => r.payout },
+                    { header: 'Date', value: (r) => r.date },
+                    { header: 'Amount (DA)', value: (r) => r.amount.toFixed(2), align: 'end' },
+                    { header: 'Status', value: (r) => r.status },
+                  ]}
+                />
               </div>
             </div>
+            <NewItemsPill
+              className="-my-3"
+              count={incoming.length}
+              onClick={() => {
+                setRows((l) => [...incoming, ...l]);
+                setIncoming([]);
+              }}
+            />
             <DataTable
               columns={columns}
               rows={visible}
@@ -207,3 +227,63 @@ function TransactionsPage() {
   );
 }
 export const Transactions: Story = { render: () => <TransactionsPage /> };
+
+export const DashboardLoading: Story = {
+  name: 'Dashboard · loading',
+  render: () => (
+    <Shell active="dashboard">
+      <div className="mx-auto max-w-[1116px]">
+        <DashboardSkeleton />
+      </div>
+    </Shell>
+  ),
+};
+
+export const TransactionsLoading: Story = {
+  name: 'Transactions · loading',
+  render: () => (
+    <Shell active="transactions">
+      <div className="mx-auto max-w-[1116px]">
+        <TablePageSkeleton />
+      </div>
+    </Shell>
+  ),
+};
+
+export const FailedToLoad: Story = {
+  name: 'Failed to load',
+  render: () => (
+    <Shell active="links">
+      <PageState
+        illustration="error"
+        title="Failed to load"
+        description="An error occurred while loading this page. Check your network and reload to try again."
+        action={
+          <button type="button" className={ghostBtn} onClick={() => {}}>
+            <Refresh2 />
+            Reload page
+          </button>
+        }
+      />
+    </Shell>
+  ),
+};
+
+export const Offline: Story = {
+  name: 'Offline',
+  render: () => (
+    <Shell active="dashboard">
+      <PageState
+        illustration="offline"
+        title="You're offline"
+        description="We'll refresh your payments automatically as soon as the connection is back."
+        action={
+          <button type="button" className={ghostBtn} onClick={() => {}}>
+            <Refresh2 />
+            Try again
+          </button>
+        }
+      />
+    </Shell>
+  ),
+};

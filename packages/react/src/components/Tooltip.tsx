@@ -32,7 +32,7 @@ export function Tooltip({ content, children, side = 'top', delay = 300, classNam
                   animate={{ opacity: 1, x: 0, y: 0 }}
                   exit={{ opacity: 0, ...offset }}
                   transition={t}
-                  className={cn('z-50 max-w-64 rounded-md bg-gray-900 px-2.5 py-1.5 text-sm text-white shadow-sm', className)}
+                  className={cn('z-50 max-w-64 rounded-md bg-[#0f172a] px-2.5 ring-1 ring-white/10 py-1.5 text-sm text-white shadow-sm', className)}
                 >
                   {content}
                   <RadixTooltip.Arrow className="fill-gray-900" width={10} height={5} />

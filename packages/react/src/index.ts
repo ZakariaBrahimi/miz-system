@@ -46,3 +46,18 @@ export * from './components/Sparkline';
 export * from './components/StatCard';
 export * from './components/TransactionSummaryBanner';
 export * from './components/TransactionTags';
+// Partner new version · sections + enhancements
+export * from './components/AccessBits';
+export * from './components/ActivityList';
+export * from './components/BarChart';
+export * from './components/BottomNav';
+export * from './components/ColorMode';
+export * from './components/DetailHero';
+export * from './components/ExportMenu';
+export * from './components/Illustration';
+export * from './components/LiveUpdates';
+export * from './components/MoreMenu';
+export * from './components/PageSkeleton';
+export * from './components/PlanBilling';
+export * from './components/QrCode';
+export * from './lib/export';

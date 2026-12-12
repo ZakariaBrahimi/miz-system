@@ -69,7 +69,7 @@ export function StatCard({
       <div className="flex w-full flex-col gap-3 px-4 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className={cn('inline-flex size-7 shrink-0 items-center justify-center rounded-[4px] text-white [&>svg]:size-4', tile[color])}>{icon}</span>
-          <span className="truncate text-[14px] font-medium leading-6 text-black">{label}</span>
+          <span className="truncate text-[14px] font-medium leading-6 text-(--miz-semantic-text-default)">{label}</span>
         </div>
         {loading ? (
           <Skeleton className="h-7 w-32" />
@@ -81,7 +81,7 @@ export function StatCard({
         )}
       </div>
       {trend && (
-        <div className="flex w-full items-center gap-2 border-t border-border-default bg-[#fbfbfb] px-4 py-2 text-[12px] leading-5">
+        <div className="flex w-full items-center gap-2 border-t border-border-default bg-(--miz-dash-footer) px-4 py-2 text-[12px] leading-5">
           {up ? <ArrowUp size={12} className="shrink-0 text-success-500" aria-hidden /> : <ArrowDown size={12} className="shrink-0 text-error-500" aria-hidden />}
           <span className="truncate">
             <span className="sr-only">{up ? 'Up' : 'Down'} </span>

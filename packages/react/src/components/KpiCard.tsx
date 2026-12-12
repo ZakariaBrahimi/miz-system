@@ -40,7 +40,7 @@ export function KpiCard({ icon, label, value, format, unit, delta, visual, loadi
       )}
     >
       <div className="flex w-full min-w-0 items-center gap-2.5">
-        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[#eef6fa] text-primary-500 [&>svg]:size-5">{icon}</span>
+        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-(--miz-dash-tile) text-primary-500 [&>svg]:size-5">{icon}</span>
         <span className="truncate text-[13px] font-medium leading-normal text-gray-500">{label}</span>
         <span className="flex-1" />
         {delta && !loading && <DeltaPill trend={delta.trend}>{delta.label}</DeltaPill>}

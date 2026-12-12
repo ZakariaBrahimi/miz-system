@@ -1,0 +1,112 @@
+/* Dark mode for @miz/react. Set data-miz-mode="dark" next to data-miz-theme (on <html> or any
+   container). Colour tokens are remapped and the semantic tokens re-declared so they resolve
+   against the dark values. The --miz-dash-* tokens carry the partner dashboard tints from Figma. */
+:root, [data-miz-theme] {
+  --miz-dash-page: #F7F8FA;
+  --miz-dash-tile: #EEF6FA;
+  --miz-dash-tile-strong: #E5F1F8;
+  --miz-dash-footer: #FBFBFB;
+  --miz-dash-success-soft: #E7F4EA;
+  --miz-dash-error-soft: #FCE8E9;
+  --miz-dash-warning-soft: #FDF3E1;
+  --miz-dash-warning-text: #B7791F;
+  --miz-dash-warning-text-strong: #9A6316;
+  --miz-dash-purple-soft: #EFE7FE;
+  --miz-dash-purple-text: #511EAD;
+  --miz-dash-teal-soft: #E2F5F2;
+  --miz-dash-teal-text: #116B63;
+  --miz-dash-blue-soft: #D9EAFF;
+  --miz-dash-blue-text: #0060C7;
+  --miz-dash-ink: #384252;
+  --miz-dash-chart-line: #2F769D;
+  --miz-dash-chart-prev: #94A3B8;
+  --miz-dash-chart-grid: #E2E8F0;
+  --miz-dash-shadow: rgba(15, 23, 42, 0.06);
+}
+
+[data-miz-mode="dark"] {
+  color-scheme: dark;
+  --miz-color-surface-canvas: #111B25;
+  --miz-color-surface-subtle: #0E1720;
+  --miz-color-gray-50: #0F1922;
+  --miz-color-gray-100: #16222E;
+  --miz-color-gray-200: #23313F;
+  --miz-color-gray-300: #324456;
+  --miz-color-gray-400: #5D6E80;
+  --miz-color-gray-500: #8D9CAD;
+  --miz-color-gray-600: #A9B6C4;
+  --miz-color-gray-700: #C3CEDA;
+  --miz-color-gray-800: #DCE4EC;
+  --miz-color-gray-900: #EEF3F7;
+  --miz-color-primary-50: #122838;
+  --miz-color-primary-100: #16344A;
+  --miz-color-primary-200: #1D4662;
+  --miz-color-primary-300: #3F7FA6;
+  --miz-color-primary-600: #3A86B3;
+  --miz-color-primary-700: #4C97C4;
+  --miz-color-primary-800: #62A9D0;
+  --miz-color-primary-900: #B1D4E7;
+  --miz-color-secondary-50: #29270C;
+  --miz-color-secondary-100: #3A370F;
+  --miz-color-secondary-800: #F2E35A;
+  --miz-color-secondary-900: #FAF16B;
+  --miz-color-success-50: #0F2A1A;
+  --miz-color-success-700: #5FCB85;
+  --miz-color-error-50: #2C1216;
+  --miz-color-error-100: #3D1519;
+  --miz-color-error-700: #F27C80;
+  --miz-color-warning-50: #2B1F0C;
+  --miz-color-warning-700: #F5B54C;
+  --miz-dash-page: #0A131B;
+  --miz-dash-tile: #16344A;
+  --miz-dash-tile-strong: #1D4662;
+  --miz-dash-footer: #0E1720;
+  --miz-dash-success-soft: #0F2A1A;
+  --miz-dash-error-soft: #2C1216;
+  --miz-dash-warning-soft: #2B1F0C;
+  --miz-dash-warning-text: #F5B54C;
+  --miz-dash-warning-text-strong: #F5B54C;
+  --miz-dash-purple-soft: #251A3D;
+  --miz-dash-purple-text: #C4A6FF;
+  --miz-dash-teal-soft: #0D2A27;
+  --miz-dash-teal-text: #5FD3C5;
+  --miz-dash-blue-soft: #10263F;
+  --miz-dash-blue-text: #7AB6FF;
+  --miz-dash-ink: #C3CEDA;
+  --miz-dash-chart-line: #5BA6D3;
+  --miz-dash-chart-prev: #5D6E80;
+  --miz-dash-chart-grid: #23313F;
+  --miz-dash-shadow: rgba(0, 0, 0, 0.4);
+  --miz-semantic-bg-canvas: var(--miz-color-surface-canvas);
+  --miz-semantic-bg-surface: var(--miz-color-surface-subtle);
+  --miz-semantic-bg-subtle: var(--miz-color-gray-50);
+  --miz-semantic-bg-muted: var(--miz-color-gray-100);
+  --miz-semantic-bg-inverse: var(--miz-color-primary-600);
+  --miz-semantic-bg-brand-subtle: var(--miz-color-primary-50);
+  --miz-semantic-text-default: #F3F6F9;
+  --miz-semantic-text-strong: var(--miz-color-gray-900);
+  --miz-semantic-text-muted: var(--miz-color-gray-500);
+  --miz-semantic-text-placeholder: var(--miz-color-gray-500);
+  --miz-semantic-text-disabled: var(--miz-color-gray-400);
+  --miz-semantic-text-inverse: var(--miz-color-white);
+  --miz-semantic-text-brand: var(--miz-color-primary-600);
+  --miz-semantic-text-error: var(--miz-color-error-500);
+  --miz-semantic-text-success: var(--miz-color-success-700);
+  --miz-semantic-text-warning: var(--miz-color-warning-700);
+  --miz-semantic-border-default: var(--miz-color-gray-200);
+  --miz-semantic-border-strong: var(--miz-color-gray-300);
+  --miz-semantic-border-focus: var(--miz-color-primary-600);
+  --miz-semantic-border-error: var(--miz-color-error-500);
+  --miz-semantic-border-success: var(--miz-color-success-500);
+  --miz-semantic-action-primary: var(--miz-color-primary-600);
+  --miz-semantic-action-primary-hover: var(--miz-color-primary-700);
+  --miz-semantic-action-primary-pressed: var(--miz-color-primary-800);
+  --miz-semantic-action-destructive: var(--miz-color-error-500);
+  --miz-semantic-action-destructive-hover: var(--miz-color-error-700);
+  --miz-semantic-action-success: var(--miz-color-success-500);
+  --miz-semantic-action-disabled-bg: var(--miz-color-gray-100);
+  --miz-semantic-action-disabled-text: var(--miz-color-gray-400);
+  --miz-semantic-focus-ring: var(--miz-color-primary-400);
+}
+
+[data-miz-mode="dark"] .miz-root, [data-miz-mode="dark"].miz-root { background-color: var(--miz-dash-page); }

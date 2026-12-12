@@ -22,14 +22,16 @@ export interface BalanceCardProps {
   /** Small facts under the amount, e.g. pending settlement and next payout. */
   facts?: { label: ReactNode; value: ReactNode }[];
   /** Usually one primary (white) and one secondary (glass) action. */
-  actions?: { label: ReactNode; icon?: ReactNode; onClick?: () => void; variant?: 'primary' | 'glass' }[];
+  actions?: { label: ReactNode; icon?: ReactNode; onClick?: () => void; variant?: 'primary' | 'glass' | 'accent' }[];
+  /** Line under the amount, e.g. "Requests usually paid in 1–2 business days". */
+  note?: ReactNode;
   /** Show the eye toggle that masks the amount. */
   hideable?: boolean;
   locale?: string;
   className?: string;
 }
 
-export function BalanceCard({ label = 'Available balance', amount, currency = 'DZD', facts = [], actions = [], hideable = true, locale = 'en-US', className }: BalanceCardProps) {
+export function BalanceCard({ label = 'Available balance', amount, currency = 'DZD', facts = [], actions = [], note, hideable = true, locale = 'en-US', className }: BalanceCardProps) {
   const [hidden, setHidden] = useState(false);
   const fade = useMizTransition(transitions.base);
   const press = useMizTransition(transitions.snappy);
@@ -85,6 +87,8 @@ export function BalanceCard({ label = 'Available balance', amount, currency = 'D
         </motion.p>
       </AnimatePresence>
 
+      {note && <p className="-mt-2 text-[13px] leading-normal text-white/75">{note}</p>}
+
       {facts.length > 0 && (
         <dl className="flex flex-wrap gap-x-3.5 gap-y-2 leading-normal">
           {facts.map((f, i) => (
@@ -99,7 +103,8 @@ export function BalanceCard({ label = 'Available balance', amount, currency = 'D
       {actions.length > 0 && (
         <div className="mt-auto flex flex-wrap gap-2.5">
           {actions.map((a, i) => {
-            const glass = (a.variant ?? (i === 0 ? 'primary' : 'glass')) === 'glass';
+            const variant = a.variant ?? (i === 0 ? 'primary' : 'glass');
+            const glass = variant === 'glass';
             return (
               <motion.button
                 key={i}
@@ -109,7 +114,9 @@ export function BalanceCard({ label = 'Available balance', amount, currency = 'D
                 transition={press}
                 className={cn(
                   'focus-ring inline-flex items-center gap-2 rounded-[10px] px-[18px] py-2.5 text-[14px] leading-normal transition-colors [&>svg]:size-[18px]',
-                  glass ? 'border border-white/25 bg-white/[0.12] font-medium text-white hover:bg-white/20' : 'bg-white font-semibold text-primary-600 hover:bg-primary-50',
+                  glass && 'border border-white/25 bg-white/[0.12] font-medium text-white hover:bg-white/20',
+                  variant === 'primary' && 'bg-white font-semibold text-[#1F4E67] hover:bg-[#EBF4F9]',
+                  variant === 'accent' && 'flex-1 justify-center bg-secondary-500 font-medium text-[#183B4E] hover:bg-secondary-400',
                 )}
               >
                 {a.icon}

@@ -42,7 +42,7 @@ export function Modal({ open, onOpenChange, title, description, icon, iconTone =
         {open && (
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
-              <motion.div className="fixed inset-0 z-50 bg-gray-900/40 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} />
+              <motion.div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} />
             </Dialog.Overlay>
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
               <Dialog.Content asChild forceMount>

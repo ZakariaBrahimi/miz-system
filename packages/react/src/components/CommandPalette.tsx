@@ -50,7 +50,7 @@ export function CommandPalette({ open, onOpenChange, items, placeholder = 'Searc
         {open && (
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild forceMount>
-              <motion.div className="fixed inset-0 z-50 bg-gray-900/30" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+              <motion.div className="fixed inset-0 z-50 bg-black/30" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
             </Dialog.Overlay>
             <div className="pointer-events-none fixed inset-x-0 top-[15vh] z-50 flex justify-center px-4">
             <Dialog.Content asChild forceMount aria-describedby={undefined}>

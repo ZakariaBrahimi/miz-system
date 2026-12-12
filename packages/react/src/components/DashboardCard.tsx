@@ -40,8 +40,8 @@ export interface DeltaPillProps {
 }
 
 const deltaTone = {
-  up: 'bg-[#e7f4ea] text-success-500',
-  down: 'bg-[#fce8e9] text-error-500',
+  up: 'bg-(--miz-dash-success-soft) text-success-500',
+  down: 'bg-(--miz-dash-error-soft) text-error-500',
   neutral: 'bg-gray-50 text-gray-500',
 };
 

@@ -7,6 +7,7 @@
 @import "tailwindcss/utilities" layer(utilities);
 @import "@miz/tokens/css/all.css";
 @import "@miz/tokens/tailwind.css";
+@import "./dark.css";
 
 @source "../";
 

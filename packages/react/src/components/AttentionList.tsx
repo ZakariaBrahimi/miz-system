@@ -15,10 +15,10 @@ import { DashboardCard } from './DashboardCard';
 export type AttentionTone = 'warning' | 'error' | 'brand' | 'success';
 
 const tileTone: Record<AttentionTone, string> = {
-  warning: 'bg-[#fdf3e1] text-[#b7791f]',
-  error: 'bg-[#fce8e9] text-error-500',
-  brand: 'bg-[#eef6fa] text-primary-500',
-  success: 'bg-[#e7f4ea] text-success-500',
+  warning: 'bg-(--miz-dash-warning-soft) text-(--miz-dash-warning-text)',
+  error: 'bg-(--miz-dash-error-soft) text-error-500',
+  brand: 'bg-(--miz-dash-tile) text-primary-500',
+  success: 'bg-(--miz-dash-success-soft) text-success-500',
 };
 
 export interface AttentionItemData {
@@ -80,7 +80,7 @@ export function AttentionList({ title = 'Needs your attention', items, onDismiss
       className={cn('gap-3', className)}
       aside={
         items.length > 0 && (
-          <motion.span key={items.length} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={pop} className="rounded-full bg-[#fce8e9] px-2 py-0.5 text-[12px] font-semibold leading-normal text-error-500">
+          <motion.span key={items.length} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={pop} className="rounded-full bg-(--miz-dash-error-soft) px-2 py-0.5 text-[12px] font-semibold leading-normal text-error-500">
             {items.length}
             <span className="sr-only"> items</span>
           </motion.span>

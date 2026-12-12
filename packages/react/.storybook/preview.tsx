@@ -14,13 +14,16 @@ import { MizDocsPage } from '../src/docs/DocsPage';
 const withTheme: Decorator = (Story, ctx) => {
   const theme = ctx.globals.theme ?? 'partner';
   const dir = ctx.globals.dir ?? 'ltr';
+  const mode = ctx.globals.mode ?? 'light';
   useEffect(() => {
     document.documentElement.setAttribute('data-miz-theme', theme);
     document.documentElement.setAttribute('dir', dir);
+    document.documentElement.setAttribute('data-miz-mode', mode);
+    document.body.style.background = mode === 'dark' ? 'var(--miz-dash-page)' : '';
     document.documentElement.setAttribute('lang', dir === 'rtl' ? 'ar' : 'en');
-  }, [theme, dir]);
+  }, [theme, dir, mode]);
   return (
-    <div data-miz-theme={theme} dir={dir} className="miz-root">
+    <div data-miz-theme={theme} data-miz-mode={mode} dir={dir} className="miz-root">
       <Story />
       <Toaster dir={dir} />
     </div>
@@ -34,12 +37,16 @@ const preview: Preview = {
       description: 'Product theme',
       toolbar: { title: 'Theme', icon: 'paintbrush', items: [{ value: 'partner', title: 'Partner (Poppins)' }, { value: 'app', title: 'App (Satoshi)' }], dynamicTitle: true },
     },
+    mode: {
+      description: 'Colour mode',
+      toolbar: { title: 'Mode', icon: 'mirror', items: [{ value: 'light', title: 'Light', icon: 'sun' }, { value: 'dark', title: 'Dark', icon: 'moon' }], dynamicTitle: true },
+    },
     dir: {
       description: 'Text direction',
       toolbar: { title: 'Direction', icon: 'transfer', items: [{ value: 'ltr', title: 'LTR (EN/FR)' }, { value: 'rtl', title: 'RTL (Arabic)' }], dynamicTitle: true },
     },
   },
-  initialGlobals: { theme: 'partner', dir: 'ltr' },
+  initialGlobals: { theme: 'partner', dir: 'ltr', mode: 'light' },
   parameters: {
     layout: 'centered',
     controls: { expanded: true, matchers: { color: /(background|color)$/i }, exclude: /^(icon|leadingIcon|trailingIcon|footer|header|actions?|items|columns|rows|options)$/ },

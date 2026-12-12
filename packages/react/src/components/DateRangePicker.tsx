@@ -141,7 +141,7 @@ export function DateRangePicker({
     <Popover.Root open={open} onOpenChange={onOpenChange}>
       <Popover.Trigger
         className={cn(
-          'focus-ring inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border-default bg-bg-canvas px-3 text-[14px] font-medium leading-6 text-black transition-colors hover:bg-gray-50',
+          'focus-ring inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border-default bg-bg-canvas px-3 text-[14px] font-medium leading-6 text-(--miz-semantic-text-default) transition-colors hover:bg-gray-50',
           className,
         )}
       >
@@ -216,7 +216,7 @@ export function DateRangePicker({
                       {draft.from ? (draft.to ? `${formatDay(draft.from)} – ${formatDay(draft.to)}` : `${formatDay(draft.from)} – pick an end date`) : 'No dates selected'}
                     </p>
                     <div className="flex gap-3">
-                      <button type="button" onClick={reset} className="focus-ring h-11 rounded-md border border-border-default bg-bg-canvas px-3 text-[14px] font-medium leading-6 text-black hover:bg-gray-50">
+                      <button type="button" onClick={reset} className="focus-ring h-11 rounded-md border border-border-default bg-bg-canvas px-3 text-[14px] font-medium leading-6 text-(--miz-semantic-text-default) hover:bg-gray-50">
                         Reset
                       </button>
                       <button type="button" onClick={confirm} className="focus-ring h-11 min-w-[94px] rounded-md bg-primary-600 px-3 text-[14px] font-medium leading-6 text-white hover:bg-primary-700">
@@ -294,7 +294,7 @@ function MonthGrid({ month, onMonthChange, prev, next, showNext, showNextMobile,
     }
   };
 
-  const select = 'focus-ring appearance-none rounded bg-transparent pe-6 ps-1 text-[14px] font-medium leading-5 tracking-[-0.28px] text-[#384252] hover:bg-gray-50';
+  const select = 'focus-ring appearance-none rounded bg-transparent pe-6 ps-1 text-[14px] font-medium leading-5 tracking-[-0.28px] text-(--miz-dash-ink) hover:bg-gray-50';
 
   return (
     <div className={cn('flex w-[284px] flex-col gap-5', className)} data-miz-calendar>
