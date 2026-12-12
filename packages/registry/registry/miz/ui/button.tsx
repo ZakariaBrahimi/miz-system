@@ -30,7 +30,7 @@ const buttonVariants = cva(
         lg: "h-12 px-5 text-sm",
         icon: "size-10",
       },
-      block: { true: "w-full" },
+      block: { true: "w-full shrink" },
     },
     defaultVariants: { variant: "default", size: "default" },
   }

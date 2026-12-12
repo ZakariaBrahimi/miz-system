@@ -29,6 +29,8 @@ The registry is **private**: every request needs a token.
    npx shadcn@latest add @miz/amount-input @miz/otp-input @miz/money-summary
    ```
 
+**Use a Radix style.** Our components are built on Radix UI. In `components.json`, pick a Radix-based `style` such as `new-york`. With a Base UI style (`base-*`), the CLI rewrites `asChild` to `render` on install. Registry source avoids `asChild` on JSX elements for this reason, and a test enforces it.
+
 The theme maps Mizaniya colors onto shadcn's variables (`--primary`, `--muted`, `--destructive`…). That means regular shadcn components you add from the official registry also look like Mizaniya.
 
 **Font:** the theme sets `font-sans` to Satoshi (with IBM Plex Sans Arabic for Arabic). Satoshi isn't on Google Fonts, so self-host it with `next/font/local`.
@@ -45,6 +47,15 @@ The theme maps Mizaniya colors onto shadcn's variables (`--primary`, `--muted`, 
 | `amount-input` | Big DZD amount, formats while typing, quick-pick chips, min/max message, available balance. |
 | `otp-input` | 6 boxes, SMS auto-fill, `onComplete` fires on the last digit (auto-submit), error shake, `masked` for PIN/CVV. |
 | `money-summary` | Amount / fee / total card. A fee of 0 shows "Free". |
+| `card` | 16px-corner section card: header, title, description, action slot (e.g. "Change"), content, footer. |
+| `badge` | Status pill: default, secondary, success, warning, destructive, outline. |
+| `tabs` | Full-width segmented tabs (white active pill on a muted track). |
+| `sonner` | `<Toaster />` + `toast.success()`. Top-center, Mizaniya icons, no next-themes needed. |
+| `switch` | On/off toggle, RTL aware. |
+| `checkbox` | 20px touch-friendly checkbox with indeterminate state. |
+| `select` | 48px dropdown matching Input. |
+| `dialog` | Centered confirmation; footer buttons stack full-width on mobile (main action on top). |
+| `skeleton` | Loading placeholder; stops animating with reduced motion. |
 
 ## Work on the registry
 

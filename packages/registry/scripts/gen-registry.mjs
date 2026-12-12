@@ -151,7 +151,28 @@ const registry = {
       registryDependencies: [deps.utils, deps.format],
       files: [{ path: "registry/miz/ui/money-summary.tsx", type: "registry:ui" }],
     },
+    ui("card", "Card", "16px-corner section card with header, action slot, content and footer."),
+    ui("badge", "Badge", "Status pill with success, warning and destructive tones.", ["radix-ui", "class-variance-authority"]),
+    ui("tabs", "Tabs", "Full-width segmented tabs (white active pill on a muted track).", ["radix-ui"]),
+    ui("sonner", "Toaster", "Toasts with Mizaniya icons and colors. No next-themes needed.", ["sonner", "lucide-react"]),
+    ui("switch", "Switch", "On/off toggle, RTL aware.", ["radix-ui"]),
+    ui("checkbox", "Checkbox", "20px touch-friendly checkbox with indeterminate state.", ["radix-ui", "lucide-react"]),
+    ui("select", "Select", "48px dropdown matching Input.", ["radix-ui", "lucide-react"]),
+    ui("dialog", "Dialog", "Centered confirmation dialog; footer buttons stack on mobile.", ["radix-ui", "lucide-react"]),
+    ui("skeleton", "Skeleton", "Loading placeholder that respects reduced motion."),
   ],
+}
+
+function ui(name, title, description, dependencies) {
+  return {
+    name,
+    type: "registry:ui",
+    title,
+    description,
+    ...(dependencies ? { dependencies } : {}),
+    registryDependencies: [deps.utils],
+    files: [{ path: `registry/miz/ui/${name}.tsx`, type: "registry:ui" }],
+  }
 }
 
 const out = fileURLToPath(new URL("../registry.json", import.meta.url))
