@@ -20,6 +20,7 @@ export function baseOptions({ badge = false }: { badge?: boolean } = {}): BaseLa
       { text: "Docs", url: "/docs", active: "nested-url" },
       { text: "Partner dashboard", url: "/docs/partner", active: "nested-url" },
       { text: "Components", url: "/docs/partner-components", active: "nested-url" },
+      { text: "Mobile app", url: "/docs/mobile", active: "nested-url" },
       { text: "Flutter", url: "/docs/flutter", active: "url" },
     ],
   }

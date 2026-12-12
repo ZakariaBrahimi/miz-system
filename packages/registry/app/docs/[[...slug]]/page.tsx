@@ -20,6 +20,7 @@ const sectionLabel: Record<string, string> = {
   components: "App components",
   partner: "Partner dashboard",
   "partner-components": "Partner components",
+  mobile: "Mobile app",
 }
 
 type Props = { params: Promise<{ slug?: string[] }> }

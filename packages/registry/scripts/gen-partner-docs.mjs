@@ -90,11 +90,30 @@ const M = {
   badge: [{ path: "components/status-badge/tones", label: "Tones" }],
   loading: [{ path: "components/feedback/spinner", label: "Spinner" }, { path: "components/feedback/skeleton", label: "Skeleton" }],
   result: [{ path: "components/feedback/result-marks", label: "Result marks" }],
-  modal: [{ path: "payment-blocks/change-card-sheet/open", label: "Bottom sheet" }],
   balance: home,
   "quick-action": home,
   "transaction-tile": home,
-  "bottom-nav": home,
+  "bottom-nav": [
+    { path: "screens/activity/transactions", label: "Activity" },
+    { path: "screens/home-(new)/kyc-required", label: "Home" },
+    ...home,
+  ],
+  "icon-button": [{ path: "app-components/notification-bell/states", label: "Notification bell" }, { path: "app-components/app-bar/variants", label: "App bars" }],
+  select: [{ path: "app-components/form-fields/date,-select,-choice,-consent,-copy", label: "Select & choice" }],
+  avatar: [{ path: "app-components/avatar/variants", label: "Variants" }],
+  tabs: [
+    { path: "app-components/tabs/segmented", label: "Segmented" },
+    { path: "app-components/tabs/underline", label: "Underline" },
+    { path: "app-components/tabs/filter-chips", label: "Filter chips" },
+  ],
+  "empty-state": [{ path: "app-components/empty-state/empty", label: "Empty" }, { path: "app-components/empty-state/error", label: "Error" }],
+  logo: [{ path: "app-components/logo/sizes", label: "Sizes" }],
+  stepper: [{ path: "app-components/step-ring/progress", label: "Step ring" }, { path: "screens/sign-up/phone-number", label: "Sign up" }],
+  "date-input": [{ path: "app-components/form-fields/date,-select,-choice,-consent,-copy", label: "Date field" }],
+  "kyc-upload": [{ path: "app-components/document-capture/states", label: "States" }, { path: "screens/kyc/upload-id-card", label: "KYC screen" }],
+  receipt: [{ path: "payment-components/transaction-receipt/success", label: "Success" }],
+  "amount-suggestions": [{ path: "app-components/amount-suggestions/default", label: "Default" }],
+  modal: [{ path: "payment-blocks/change-card-sheet/open", label: "Bottom sheet" }, { path: "app-components/request-sheets/approve,-fingerprint,-filter", label: "Request sheets" }],
 }
 
 const screens = [

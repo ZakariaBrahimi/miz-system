@@ -43,8 +43,9 @@ export default function Home() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-20 md:px-6">
-        <Reveal className="grid gap-4 md:grid-cols-3">
+        <Reveal className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
+            ["Mobile app", "miz_design: every app screen and component, from sign up to More, running live.", "/docs/mobile", "See the app"],
             ["Partner dashboard", "@miz/react: every screen and component, live, light and dark.", "/docs/partner", "See the screens"],
             ["Web and mobile, one page", "Each component shows its React and Flutter versions side by side.", "/docs/partner-components", "Browse components"],
             ["App components", "shadcn components you own, installed with the CLI.", "/docs/installation", "Read the docs"],
@@ -63,8 +64,8 @@ export default function Home() {
       <section className="px-4 pb-24 md:px-6">
         <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#1F4E67] via-[#183B4E] to-[#0C1E27] px-6 py-16 text-center text-white">
           <div aria-hidden className="absolute -top-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-[#62A9D0]/30 blur-3xl" />
-          <h2 className="relative text-3xl font-bold tracking-tight sm:text-4xl">Ship the top-up flow this week</h2>
-          <p className="relative mx-auto mt-3 max-w-xl text-white/75">Connect your app to the registry, add one block and wire four callbacks.</p>
+          <h2 className="relative text-3xl font-bold tracking-tight sm:text-4xl">One system for the app and the dashboard</h2>
+          <p className="relative mx-auto mt-3 max-w-xl text-white/75">Install the React package or the Flutter package, and build with the same tokens, components and screens.</p>
           <Link
             href="/docs/installation"
             className="relative mt-8 inline-flex h-11 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-[#1F4E67] transition-transform hover:scale-[1.02] active:scale-[0.98]"

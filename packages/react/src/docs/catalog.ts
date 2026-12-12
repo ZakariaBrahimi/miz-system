@@ -56,7 +56,7 @@ export const catalog: CatalogEntry[] = [
     category: 'Actions',
     description: 'Square icon-only button that always carries a tooltip and accessible label.',
     react: { status: 'stable', exports: ['IconButton'], files: ['IconButton.tsx'], usage: `<IconButton label="Delete user" icon={<Trash />} tone="destructive" onClick={…} />` },
-    flutter: { status: 'planned' },
+    flutter: { status: 'stable', widgets: ['IconButton (themed by MizTheme)', 'MizBackButton', 'MizNotificationBell'], files: ['miz_app_bars.dart'], usage: `MizNotificationBell(count: unread, onPressed: openNotifications)` },
   },
   {
     id: 'input',
@@ -88,7 +88,7 @@ export const catalog: CatalogEntry[] = [
     category: 'Forms',
     description: 'Field and toolbar (Filter by / Sort by) dropdowns with keyboard support.',
     react: { status: 'stable', exports: ['Select'], files: ['Select.tsx'], usage: `<Select variant="toolbar" placeholder="Filter by" options={[{ value: 'active', label: 'Active' }]} onValueChange={setStatus} />` },
-    flutter: { status: 'planned' },
+    flutter: { status: 'stable', widgets: ['MizSelectField', 'MizChoiceGroup'], files: ['miz_form_fields.dart'], usage: `MizSelectField<String>(label: 'Wilaya', value: wilaya, options: wilayas, onChanged: setWilaya)` },
     figma: { partner: '82:7828' },
   },
   {
@@ -157,7 +157,7 @@ MizKeypad(onDigit: add, onDelete: removeLast, biometricIcon: Iconsax.finger_scan
     category: 'Data display',
     description: 'Image avatar with initials fallback in a stable tint.',
     react: { status: 'stable', exports: ['Avatar'], files: ['Avatar.tsx'], usage: `<Avatar name="Yacine Fares" src={photoUrl} size={40} />` },
-    flutter: { status: 'planned' },
+    flutter: { status: 'stable', widgets: ['MizAvatar', 'MizBrandMark', 'MizRecentRecipients', 'MizContactTile'], files: ['miz_avatar.dart'], usage: `MizAvatar(name: 'Yacine Haired', image: photo)` },
     figma: { app: '40:346' },
   },
   {
@@ -231,7 +231,7 @@ MizTransactionTile(icon: Iconsax.arrow_down_copy, title: 'Received from Yacine',
     category: 'Navigation',
     description: 'Underline tabs and pill segmented control with a sliding indicator.',
     react: { status: 'stable', exports: ['Tabs', 'SegmentedControl'], files: ['Tabs.tsx'], usage: `<SegmentedControl items={[{ value: 'business', label: 'Business' }, { value: 'technical', label: 'Technical' }]} />` },
-    flutter: { status: 'planned' },
+    flutter: { status: 'stable', widgets: ['MizSegmentedTabs', 'MizUnderlineTabs', 'MizFilterChips'], files: ['miz_tabs.dart'], usage: `MizSegmentedTabs(tabs: [MizTab('Transactions'), MizTab('Requests', count: 3)], index: tab, onChanged: setTab)` },
     figma: { partner: '7321:163577' },
   },
   {
@@ -335,7 +335,7 @@ notify({ tone: 'success', title: 'User deleted', action: { label: 'Undo', onClic
     category: 'Feedback',
     description: 'Icon, title, description and action for empty lists and errors.',
     react: { status: 'stable', exports: ['EmptyState'], files: ['EmptyState.tsx'], usage: `<EmptyState icon={<Profile2User />} title="No team members yet" action={<Button>Invite</Button>} />` },
-    flutter: { status: 'planned' },
+    flutter: { status: 'stable', widgets: ['MizEmptyState'], files: ['miz_empty_state.dart'], usage: `MizEmptyState(title: 'No cards yet', actionLabel: 'Add New Card', onAction: addCard)` },
   },
   {
     id: 'animated-icon',
@@ -361,7 +361,7 @@ notify({ tone: 'success', title: 'User deleted', action: { label: 'Undo', onClic
     category: 'Brand',
     description: 'Mizaniya Pay wordmark, regular and inverse.',
     react: { status: 'stable', exports: ['Logo'], files: ['Logo.tsx'], usage: `<Logo inverse height={28} />` },
-    flutter: { status: 'planned' },
+    flutter: { status: 'stable', widgets: ['MizLogo', 'MizBrandAppBar'], files: ['miz_app_bars.dart'], usage: `MizLogo(height: 32)` },
   },
   // Partner dashboard · new version
   {
@@ -598,12 +598,12 @@ notify({ tone: 'success', title: 'User deleted', action: { label: 'Undo', onClic
     flutter: { status: 'n/a' },
   },
   // Planned (from the Figma audit)
-  { id: 'stepper', name: 'Stepper', category: 'Navigation', description: 'Sign-up / KYC / payment steps.', react: { status: 'planned' }, flutter: { status: 'planned' }, figma: { app: '169:1611', partner: '2115:119895' } },
+  { id: 'stepper', name: 'Stepper', category: 'Navigation', description: 'Sign-up / KYC / payment steps.', react: { status: 'planned' }, flutter: { status: 'stable', widgets: ['MizStepAppBar', 'MizStepRing'], files: ['miz_app_bars.dart'], usage: `MizStepAppBar(step: 2, total: 3, onBack: back)` }, figma: { app: '169:1611', partner: '2115:119895' } },
   { id: 'timer', name: 'Timer', category: 'Feedback', description: 'Payment countdown timer.', react: { status: 'planned' }, flutter: { status: 'planned' }, figma: { partner: '2115:119595' } },
-  { id: 'date-input', name: 'Date input', category: 'Forms', description: 'Date field with picker.', react: { status: 'planned' }, flutter: { status: 'planned' }, figma: { app: '334:6078' } },
-  { id: 'kyc-upload', name: 'KYC document upload', category: 'Forms', description: 'ID card / passport / selfie capture with states.', react: { status: 'n/a' }, flutter: { status: 'planned' }, figma: { app: '268:3830' } },
-  { id: 'receipt', name: 'Receipt', category: 'Money', description: 'Transaction receipt with share / email.', react: { status: 'planned' }, flutter: { status: 'planned' } },
-  { id: 'amount-suggestions', name: 'Amount suggestions', category: 'Money', description: 'Quick amount chips (500 / 1000 / 2000).', react: { status: 'n/a' }, flutter: { status: 'planned' }, figma: { app: '6171:45691' } },
+  { id: 'date-input', name: 'Date input', category: 'Forms', description: 'Date field with picker.', react: { status: 'planned' }, flutter: { status: 'stable', widgets: ['MizDateField'], files: ['miz_form_fields.dart'], usage: `MizDateField(label: 'Date of birth', value: birth, onChanged: setBirth)` }, figma: { app: '334:6078' } },
+  { id: 'kyc-upload', name: 'KYC document upload', category: 'Forms', description: 'ID card / passport / selfie capture with states.', react: { status: 'n/a' }, flutter: { status: 'stable', widgets: ['MizDocumentCapture', 'MizCaptureTips'], files: ['miz_kyc.dart'], usage: `MizDocumentCapture(kind: MizDocumentKind.idFront, state: state, onCapture: capture)` }, figma: { app: '268:3830' } },
+  { id: 'receipt', name: 'Receipt', category: 'Money', description: 'Transaction receipt with share / email.', react: { status: 'planned' }, flutter: { status: 'stable', widgets: ['MizTransactionReceipt'], files: ['miz_transaction_receipt.dart'], usage: `MizTransactionReceipt(status: MizStatus.success, title: 'Transfer sent', amount: 15000, rows: rows)` } },
+  { id: 'amount-suggestions', name: 'Amount suggestions', category: 'Money', description: 'Quick amount chips (500 / 1000 / 2000).', react: { status: 'n/a' }, flutter: { status: 'stable', widgets: ['MizAmountSuggestions'], files: ['miz_home_widgets.dart'], usage: `MizAmountSuggestions(selected: amount, onSelected: setAmount)` }, figma: { app: '6171:45691' } },
 ];
 
 export const byId = (id: string) => catalog.find((c) => c.id === id);

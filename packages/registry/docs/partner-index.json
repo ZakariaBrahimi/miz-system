@@ -25,7 +25,7 @@
     "title": "Icon button",
     "description": "Square icon-only button that always carries a tooltip and accessible label.",
     "href": "/docs/partner-components/icon-button",
-    "tag": "Actions · Web"
+    "tag": "Actions · Web + Mobile"
   },
   {
     "name": "quick-action",
@@ -47,6 +47,13 @@
     "description": "Checkbox with drawn tick, indeterminate state and label/description.",
     "href": "/docs/partner-components/checkbox",
     "tag": "Forms · Web + Mobile"
+  },
+  {
+    "name": "date-input",
+    "title": "Date input",
+    "description": "Date field with picker.",
+    "href": "/docs/partner-components/date-input",
+    "tag": "Forms · Mobile"
   },
   {
     "name": "date-range-picker",
@@ -77,6 +84,13 @@
     "tag": "Forms · Mobile"
   },
   {
+    "name": "kyc-upload",
+    "title": "KYC document upload",
+    "description": "ID card / passport / selfie capture with states.",
+    "href": "/docs/partner-components/kyc-upload",
+    "tag": "Forms · Mobile"
+  },
+  {
     "name": "otp",
     "title": "OTP code",
     "description": "Six-box verification code with SMS autofill, paste, error shake and resend countdown.",
@@ -88,7 +102,7 @@
     "title": "Select",
     "description": "Field and toolbar (Filter by / Sort by) dropdowns with keyboard support.",
     "href": "/docs/partner-components/select",
-    "tag": "Forms · Web"
+    "tag": "Forms · Web + Mobile"
   },
   {
     "name": "switch",
@@ -130,7 +144,7 @@
     "title": "Avatar",
     "description": "Image avatar with initials fallback in a stable tint.",
     "href": "/docs/partner-components/avatar",
-    "tag": "Data display · Web"
+    "tag": "Data display · Web + Mobile"
   },
   {
     "name": "bar-chart",
@@ -196,6 +210,13 @@
     "tag": "Data display · Web"
   },
   {
+    "name": "amount-suggestions",
+    "title": "Amount suggestions",
+    "description": "Quick amount chips (500 / 1000 / 2000).",
+    "href": "/docs/partner-components/amount-suggestions",
+    "tag": "Money · Mobile"
+  },
+  {
     "name": "balance",
     "title": "Balance",
     "description": "Animated balance with hide/show (card in the app, pill in the dashboard top bar).",
@@ -222,6 +243,13 @@
     "description": "Scannable QR (error correction H) with brand finders, logo, PNG/SVG download and a share card.",
     "href": "/docs/partner-components/qr-code",
     "tag": "Money · Web"
+  },
+  {
+    "name": "receipt",
+    "title": "Receipt",
+    "description": "Transaction receipt with share / email.",
+    "href": "/docs/partner-components/receipt",
+    "tag": "Money · Mobile"
   },
   {
     "name": "transaction-tile",
@@ -256,7 +284,7 @@
     "title": "Empty state",
     "description": "Icon, title, description and action for empty lists and errors.",
     "href": "/docs/partner-components/empty-state",
-    "tag": "Feedback · Web"
+    "tag": "Feedback · Web + Mobile"
   },
   {
     "name": "illustration",
@@ -357,11 +385,18 @@
     "tag": "Navigation · Web"
   },
   {
+    "name": "stepper",
+    "title": "Stepper",
+    "description": "Sign-up / KYC / payment steps.",
+    "href": "/docs/partner-components/stepper",
+    "tag": "Navigation · Mobile"
+  },
+  {
     "name": "tabs",
     "title": "Tabs & segmented control",
     "description": "Underline tabs and pill segmented control with a sliding indicator.",
     "href": "/docs/partner-components/tabs",
-    "tag": "Navigation · Web"
+    "tag": "Navigation · Web + Mobile"
   },
   {
     "name": "top-bar",
@@ -396,6 +431,6 @@
     "title": "Logo",
     "description": "Mizaniya Pay wordmark, regular and inverse.",
     "href": "/docs/partner-components/logo",
-    "tag": "Brand · Web"
+    "tag": "Brand · Web + Mobile"
   }
 ]
