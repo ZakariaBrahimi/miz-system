@@ -58,6 +58,18 @@ const dark = {
   "warning-foreground": c.warning[50],
 }
 
+// Shake animation used by otp-input and pin-pad (each item carries it so it installs standalone).
+const shake = {
+  cssVars: { theme: { "animate-miz-shake": "miz-shake 0.4s ease-in-out" } },
+  css: {
+    "@keyframes miz-shake": {
+      "0%, 100%": { transform: "translateX(0)" },
+      "20%, 60%": { transform: "translateX(-6px)" },
+      "40%, 80%": { transform: "translateX(6px)" },
+    },
+  },
+}
+
 const deps = {
   utils: "utils", // shadcn's own lib/utils (cn)
   format: "@miz/format-dzd",
@@ -134,14 +146,7 @@ const registry = {
       dependencies: ["input-otp"],
       registryDependencies: [deps.utils],
       files: [{ path: "registry/miz/ui/otp-input.tsx", type: "registry:ui" }],
-      cssVars: { theme: { "animate-miz-shake": "miz-shake 0.4s ease-in-out" } },
-      css: {
-        "@keyframes miz-shake": {
-          "0%, 100%": { transform: "translateX(0)" },
-          "20%, 60%": { transform: "translateX(-6px)" },
-          "40%, 80%": { transform: "translateX(6px)" },
-        },
-      },
+      ...shake,
     },
     {
       name: "money-summary",
@@ -160,17 +165,23 @@ const registry = {
     ui("select", "Select", "48px dropdown matching Input.", ["radix-ui", "lucide-react"]),
     ui("dialog", "Dialog", "Centered confirmation dialog; footer buttons stack on mobile.", ["radix-ui", "lucide-react"]),
     ui("skeleton", "Skeleton", "Loading placeholder that respects reduced motion."),
+    ui("card-row", "Card row", "Saved card with card art, masked number, bank, badge; selectable or with an action.", ["lucide-react"]),
+    { ...ui("pin-pad", "PIN pad", "PIN dots + on-screen number pad, auto-submit, error shake, optional biometrics.", ["lucide-react"]), ...shake },
+    ui("cvv-input", "CVV input", "3 masked boxes with a hint showing where the CVV is printed.", undefined, ["@miz/otp-input"]),
+    ui("status-sheet", "Status sheet", "Success / failure / warning bottom sheet with up to two actions.", ["lucide-react"], ["@miz/sheet", "@miz/button"]),
+    ui("processing-steps", "Processing steps", "Spinner, title and a live checklist while a payment is confirmed.", ["lucide-react"]),
+    ui("transaction-receipt", "Transaction receipt", "Status, headline, details with copy, amount / fee / total, action slot.", ["lucide-react"], [deps.format]),
   ],
 }
 
-function ui(name, title, description, dependencies) {
+function ui(name, title, description, dependencies, extraRegistryDeps = []) {
   return {
     name,
     type: "registry:ui",
     title,
     description,
     ...(dependencies ? { dependencies } : {}),
-    registryDependencies: [deps.utils],
+    registryDependencies: [deps.utils, ...extraRegistryDeps],
     files: [{ path: `registry/miz/ui/${name}.tsx`, type: "registry:ui" }],
   }
 }

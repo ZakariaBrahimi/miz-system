@@ -56,6 +56,12 @@ The theme maps Mizaniya colors onto shadcn's variables (`--primary`, `--muted`, 
 | `select` | 48px dropdown matching Input. |
 | `dialog` | Centered confirmation; footer buttons stack full-width on mobile (main action on top). |
 | `skeleton` | Loading placeholder; stops animating with reduced motion. |
+| `card-row` | Saved card: card art, `Edahabia •••• 2378`, bank, badge. `action` for "Change", or `onSelect` + `selected` for the change-card list. Only `last4` is accepted, never the full number. |
+| `pin-pad` | PIN dots + on-screen number pad. `onComplete` auto-submits, `error` shakes, optional biometric key, keyboard support. |
+| `cvv-input` | 3 masked boxes plus a hint showing where the CVV is printed. Uses `otp-input`. |
+| `status-sheet` | Success / failure / warning bottom sheet with up to two actions. Uses `sheet` and `button`. |
+| `processing-steps` | Spinner, title, reassurance and a live checklist (done / active / pending / error). |
+| `transaction-receipt` | Status, headline, details with copy buttons, amount / fee (0 = Free) / total, and a slot for actions. |
 
 ## Work on the registry
 

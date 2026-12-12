@@ -361,6 +361,133 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "card-row",
+      "type": "registry:ui",
+      "title": "Card row",
+      "description": "Saved card with card art, masked number, bank, badge; selectable or with an action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/card-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pin-pad",
+      "type": "registry:ui",
+      "title": "PIN pad",
+      "description": "PIN dots + on-screen number pad, auto-submit, error shake, optional biometrics.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/pin-pad.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-miz-shake": "miz-shake 0.4s ease-in-out"
+        }
+      },
+      "css": {
+        "@keyframes miz-shake": {
+          "0%, 100%": {
+            "transform": "translateX(0)"
+          },
+          "20%, 60%": {
+            "transform": "translateX(-6px)"
+          },
+          "40%, 80%": {
+            "transform": "translateX(6px)"
+          }
+        }
+      }
+    },
+    {
+      "name": "cvv-input",
+      "type": "registry:ui",
+      "title": "CVV input",
+      "description": "3 masked boxes with a hint showing where the CVV is printed.",
+      "registryDependencies": [
+        "utils",
+        "@miz/otp-input"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/cvv-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-sheet",
+      "type": "registry:ui",
+      "title": "Status sheet",
+      "description": "Success / failure / warning bottom sheet with up to two actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@miz/sheet",
+        "@miz/button"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/status-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "processing-steps",
+      "type": "registry:ui",
+      "title": "Processing steps",
+      "description": "Spinner, title and a live checklist while a payment is confirmed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/processing-steps.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "transaction-receipt",
+      "type": "registry:ui",
+      "title": "Transaction receipt",
+      "description": "Status, headline, details with copy, amount / fee / total, action slot.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@miz/format-dzd"
+      ],
+      "files": [
+        {
+          "path": "registry/miz/ui/transaction-receipt.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
