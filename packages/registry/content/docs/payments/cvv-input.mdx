@@ -1,0 +1,51 @@
+---
+title: "CVV input"
+description: "3 masked boxes with a hint showing where the CVV is printed."
+---
+
+<ComponentPreview name="cvv-input" />
+
+## Installation
+
+<Installation name="cvv-input" />
+
+## Usage
+
+```tsx
+import { CvvInput } from "@/components/ui/cvv-input"
+
+<CvvInput value={cvv} onChange={setCvv} onComplete={pay} last4="2378" />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "value": {
+      "type": "string",
+      "description": "Digits so far.",
+      "required": true
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "description": "",
+      "required": true
+    },
+    "onComplete": {
+      "type": "(cvv: string) => void",
+      "description": "Called on the 3rd digit."
+    },
+    "last4": {
+      "type": "string",
+      "description": "Shown in the hint: \"on the back of the card ending 2378\"."
+    },
+    "error / disabled / autoFocus / className": {
+      "type": "…",
+      "description": "As usual."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Digits are masked; the field is labelled "Card security code (CVV)".

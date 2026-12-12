@@ -1,0 +1,1 @@
+{ "title": "Payment components", "pages": ["index", "amount-input", "otp-input", "pin-pad", "cvv-input", "card-row", "money-summary", "processing-steps", "status-sheet", "transaction-receipt", "format-dzd"] }

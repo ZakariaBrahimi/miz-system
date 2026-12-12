@@ -1,0 +1,53 @@
+---
+title: "Change card sheet"
+description: "Bottom sheet listing saved cards; tap selects and closes; Add a new card."
+---
+
+<ComponentPreview name="change-card-sheet" />
+
+## Installation
+
+<Installation name="change-card-sheet" />
+
+## Usage
+
+```tsx
+import { ChangeCardSheet } from "@/components/change-card-sheet"
+
+<ChangeCardSheet open={open} onOpenChange={setOpen} cards={cards} selectedId={cardId} onSelect={setCardId} onAddCard={goToAddCard} />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "open / onOpenChange": {
+      "type": "boolean / (open: boolean) => void",
+      "description": "",
+      "required": true
+    },
+    "cards": {
+      "type": "SavedCard[]",
+      "description": "`{ id, brand, last4, bank?, isDefault? }`",
+      "required": true
+    },
+    "selectedId": {
+      "type": "string",
+      "description": ""
+    },
+    "onSelect": {
+      "type": "(id: string) => void",
+      "description": "Tap selects and closes.",
+      "required": true
+    },
+    "onAddCard": {
+      "type": "() => void",
+      "description": "\"Add a new card\" row.",
+      "required": true
+    }
+  }}
+/>
+
+## Accessibility
+
+- Cards form a `radiogroup`; each card is a `role="radio"` button you can Tab to and pick with Enter or Space.

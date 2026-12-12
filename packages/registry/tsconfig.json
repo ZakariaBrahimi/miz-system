@@ -29,8 +29,8 @@
       "@/registry/*": [
         "./registry/*"
       ],
-      "@/lib/utils": [
-        "./lib/utils.ts"
+      "@/lib/*": [
+        "./lib/*"
       ],
       "@/docs/*": [
         "./docs/*"
@@ -42,6 +42,7 @@
     "lib",
     "docs",
     "app",
+    "content",
     "proxy.ts",
     "next.config.ts",
     ".next/types/**/*.ts",

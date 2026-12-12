@@ -1,0 +1,47 @@
+---
+title: "Dialog"
+description: "Centered confirmation dialog; footer buttons stack on mobile."
+---
+
+<ComponentPreview name="dialog" />
+
+## Installation
+
+<Installation name="dialog" />
+
+## Usage
+
+```tsx
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+
+<Dialog>
+  <DialogTrigger asChild><Button variant="outline">Delete card</Button></DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Delete this card?</DialogTitle>
+      <DialogDescription>You can add it again later.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter>…</DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "open / onOpenChange": {
+      "type": "boolean / (open: boolean) => void",
+      "description": "Control it yourself (on Dialog)."
+    },
+    "...props": {
+      "type": "Radix Dialog props",
+      "description": "Same API as shadcn/Radix Dialog."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Focus is trapped inside and returns to the trigger on close.
+- On phones the footer buttons stack full width, with the last one (put your main action last) on top.

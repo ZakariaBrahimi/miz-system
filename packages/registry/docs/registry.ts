@@ -13,19 +13,29 @@ export type Item = {
 
 export const items = registry.items as Item[]
 
+// Keep in sync with next.config.ts (redirects from the old flat URLs).
 const payments = new Set([
   "amount-input", "otp-input", "money-summary", "card-row", "pin-pad", "cvv-input",
-  "status-sheet", "processing-steps", "transaction-receipt",
+  "status-sheet", "processing-steps", "transaction-receipt", "format-dzd",
 ])
 
 export type Group = { title: string; items: Item[] }
 
 export const groups: Group[] = [
-  { title: "Foundations", items: items.filter((i) => i.type === "registry:theme" || i.type === "registry:lib") },
   { title: "Base components", items: items.filter((i) => i.type === "registry:ui" && !payments.has(i.name)) },
   { title: "Payment components", items: items.filter((i) => payments.has(i.name)) },
   { title: "Blocks", items: items.filter((i) => i.type === "registry:block") },
 ]
+
+/** Docs URL of a registry item. */
+export function docsHref(name: string) {
+  const item = getItem(name)
+  if (!item) return "/docs"
+  if (name === "miz-theme") return "/docs/theming"
+  if (item.type === "registry:block") return `/docs/blocks/${name}`
+  if (payments.has(name)) return `/docs/payments/${name}`
+  return `/docs/components/${name}`
+}
 
 export const getItem = (name: string) => items.find((i) => i.name === name)
 

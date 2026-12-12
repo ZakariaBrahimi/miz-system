@@ -1,0 +1,48 @@
+---
+title: Theming
+description: Mizaniya colors, radius and font as shadcn CSS variables, with dark mode and right-to-left.
+icon: Paintbrush
+---
+
+<ComponentPreview name="miz-theme" />
+
+## Installation
+
+<Installation name="miz-theme" />
+
+## How it works
+
+The theme sets the standard shadcn variables (`--primary`, `--background`, `--radius`…) to Mizaniya values, and adds three of its own: `--success`, `--warning` and their foregrounds. Every component reads only these variables, so changing one value restyles everything.
+
+```css title="app/globals.css"
+:root {
+  --primary: #1F4E67;   /* primary.600 */
+  --radius: 0.625rem;
+}
+```
+
+The values come from `@miz/tokens`. To change a brand color, change the token and regenerate; don't edit the CSS by hand. See [Colors](/docs/foundations/colors) for the full list.
+
+## Dark mode
+
+Add `class="dark"` to `<html>`. With `next-themes`:
+
+```tsx title="app/layout.tsx"
+<ThemeProvider attribute="class" defaultTheme="system">{children}</ThemeProvider>
+```
+
+<ComponentPreview name="miz-theme" example="theme-modes" />
+
+## Right-to-left
+
+Set `dir="rtl"` and `lang="ar"` on `<html>` (or on a section). Components use logical properties (`ms-`, `pe-`, `start-`…), so paddings and icons flip on their own.
+
+<ComponentPreview name="input" example="input-rtl" />
+
+<Callout>
+  Keep phone numbers, card numbers and amounts `dir="ltr"`, even inside Arabic text.
+</Callout>
+
+## Theme variables
+
+<ThemeColors />

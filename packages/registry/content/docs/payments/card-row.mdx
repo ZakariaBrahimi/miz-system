@@ -1,0 +1,59 @@
+---
+title: "Card row"
+description: "Saved card with card art, masked number, bank, badge; selectable or with an action."
+---
+
+<ComponentPreview name="card-row" />
+
+## Installation
+
+<Installation name="card-row" />
+
+## Usage
+
+```tsx
+import { CardRow } from "@/components/ui/card-row"
+
+<CardRow brand="edahabia" last4="2378" bank="Algérie Poste" action={<Button variant="link">Change</Button>} />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "brand": {
+      "type": "\"edahabia\" | \"cib\" | \"other\"",
+      "description": "Card art color.",
+      "required": true
+    },
+    "last4": {
+      "type": "string",
+      "description": "Last 4 digits only — never the full number.",
+      "required": true
+    },
+    "bank": {
+      "type": "ReactNode",
+      "description": "Issuer, for example \"Algérie Poste\"."
+    },
+    "badge": {
+      "type": "ReactNode",
+      "description": "Small pill after the bank."
+    },
+    "action": {
+      "type": "ReactNode",
+      "description": "Trailing element."
+    },
+    "onSelect": {
+      "type": "() => void",
+      "description": "Makes the row a radio button."
+    },
+    "selected / disabled": {
+      "type": "boolean",
+      "description": "Selection state."
+    }
+  }}
+/>
+
+## Accessibility
+
+- With `onSelect` the row is `role="radio"` with `aria-checked`; wrap rows in `role="radiogroup"`.

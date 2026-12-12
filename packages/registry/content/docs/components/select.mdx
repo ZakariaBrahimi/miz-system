@@ -1,0 +1,48 @@
+---
+title: "Select"
+description: "48px dropdown matching Input."
+---
+
+<ComponentPreview name="select" />
+
+## Installation
+
+<Installation name="select" />
+
+## Usage
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+
+<Select value={bank} onValueChange={setBank}>
+  <SelectTrigger aria-label="Bank"><SelectValue placeholder="Choose your bank" /></SelectTrigger>
+  <SelectContent>
+    <SelectItem value="ap">Algérie Poste (Edahabia)</SelectItem>
+    <SelectItem value="bna">BNA</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "value / onValueChange": {
+      "type": "string",
+      "description": "Selected value (on Select)."
+    },
+    "aria-invalid": {
+      "type": "boolean",
+      "description": "Error style (on SelectTrigger)."
+    },
+    "...props": {
+      "type": "Radix Select props",
+      "description": "Same API as shadcn/Radix Select."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Full keyboard support: arrows, type-ahead, Enter, Escape.
+- 48 px trigger, same height as Input.

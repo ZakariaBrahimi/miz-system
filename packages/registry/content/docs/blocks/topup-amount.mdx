@@ -1,0 +1,64 @@
+---
+title: "Top up · amount"
+description: "Amount, pay-with card or empty state, fee + total, terms, amount button."
+---
+
+<ComponentPreview name="topup-amount" />
+
+## Installation
+
+<Installation name="topup-amount" />
+
+## Usage
+
+```tsx
+import { TopupAmount } from "@/components/topup-amount"
+
+<TopupAmount balance={13000} card={card} onChangeCard={openSheet} onAddCard={addCard} onSubmit={(amount) => next(amount)} />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "balance": {
+      "type": "number",
+      "description": "",
+      "required": true
+    },
+    "card": {
+      "type": "SavedCard",
+      "description": "Card to pay with; empty state when missing."
+    },
+    "min / max / fee / presets / defaultAmount": {
+      "type": "number…",
+      "description": "Amount rules."
+    },
+    "onChangeCard / onAddCard": {
+      "type": "() => void",
+      "description": "",
+      "required": true
+    },
+    "onSubmit": {
+      "type": "(amount: number) => void",
+      "description": "",
+      "required": true
+    },
+    "submitting": {
+      "type": "boolean",
+      "description": ""
+    },
+    "termsHref": {
+      "type": "string",
+      "description": "Terms link."
+    },
+    "onBack": {
+      "type": "() => void",
+      "description": ""
+    }
+  }}
+/>
+
+## Accessibility
+
+- The main button repeats the amount ("Top up 7,500.00 DZD") so it's clear what happens.

@@ -1,0 +1,61 @@
+---
+title: "PIN pad"
+description: "PIN dots + on-screen number pad, auto-submit, error shake, optional biometrics."
+---
+
+<ComponentPreview name="pin-pad" />
+
+## Installation
+
+<Installation name="pin-pad" />
+
+## Usage
+
+```tsx
+import { PinPad } from "@/components/ui/pin-pad"
+
+<PinPad value={pin} onChange={setPin} onComplete={send} error={error} onBiometric={useFaceId} />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "value": {
+      "type": "string",
+      "description": "Digits so far.",
+      "required": true
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "description": "Called on every key.",
+      "required": true
+    },
+    "onComplete": {
+      "type": "(pin: string) => void",
+      "description": "Called when all digits are entered."
+    },
+    "length": {
+      "type": "number",
+      "description": "PIN length.",
+      "default": "4"
+    },
+    "error": {
+      "type": "string",
+      "description": "Clears the dots and shakes."
+    },
+    "onBiometric": {
+      "type": "() => void",
+      "description": "Shows a fingerprint key."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Locks the pad."
+    }
+  }}
+/>
+
+## Accessibility
+
+- The dots announce progress (`role="status"`), errors use `role="alert"`.
+- Physical keyboards work too (digits and Backspace).

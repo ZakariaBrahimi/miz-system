@@ -1,0 +1,44 @@
+---
+title: "Checkbox"
+description: "20px touch-friendly checkbox with indeterminate state."
+---
+
+<ComponentPreview name="checkbox" />
+
+## Installation
+
+<Installation name="checkbox" />
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+
+<label className="flex items-center gap-2">
+  <Checkbox checked={agree} onCheckedChange={(v) => setAgree(v === true)} />
+  I accept the terms
+</label>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "checked": {
+      "type": "boolean | \"indeterminate\"",
+      "description": "State. `indeterminate` shows a dash."
+    },
+    "onCheckedChange": {
+      "type": "(checked: boolean | \"indeterminate\") => void",
+      "description": "Called on change."
+    },
+    "aria-invalid": {
+      "type": "boolean",
+      "description": "Error style."
+    }
+  }}
+/>
+
+## Accessibility
+
+- 20 px box. Wrap it in a `<label>` so tapping the text works too.

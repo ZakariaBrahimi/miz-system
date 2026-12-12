@@ -1,0 +1,67 @@
+---
+title: "Button"
+description: "shadcn Button with Mizaniya styles, a success variant, block width and a loading state."
+---
+
+<ComponentPreview name="button" />
+
+## Installation
+
+<Installation name="button" />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button"
+
+<Button size="lg" block loading={paying} onClick={pay}>
+  Top up 7,500.00 DZD
+</Button>
+```
+
+## Examples
+
+### Loading state
+
+Click it: the label turns into a spinner, the width stays the same and the button is disabled.
+
+<ComponentPreview name="button" example="button-loading" />
+
+## API reference
+
+<TypeTable
+  type={{
+    "variant": {
+      "type": "\"default\" | \"secondary\" | \"outline\" | \"ghost\" | \"success\" | \"destructive\" | \"link\"",
+      "description": "Visual style. Use `success` for green confirm actions.",
+      "default": "\"default\""
+    },
+    "size": {
+      "type": "\"sm\" | \"default\" | \"lg\" | \"icon\"",
+      "description": "Height: 32, 40, 48 px, or a 40 px square for icons. `lg` is the mobile primary action size.",
+      "default": "\"default\""
+    },
+    "block": {
+      "type": "boolean",
+      "description": "Full width."
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Shows a spinner instead of the label, keeps the width and disables the button."
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "Renders the child (for example a `<Link>`) with button styles."
+    },
+    "...props": {
+      "type": "ComponentProps<\"button\">",
+      "description": "Every native button prop."
+    }
+  }}
+/>
+
+## Accessibility
+
+- It's a real `<button>`: Enter and Space work, and focus shows a 3 px ring.
+- While `loading`, it sets `aria-busy` and is disabled, so a payment can't be sent twice.
+- Icon-only buttons (`size="icon"`) need an `aria-label`.

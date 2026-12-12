@@ -1,0 +1,45 @@
+---
+title: "formatDZD"
+description: "One way to show money: 7,560.00 DZD. Plus helpers for amount fields."
+---
+
+<ComponentPreview name="format-dzd" />
+
+## Installation
+
+<Installation name="format-dzd" />
+
+## Usage
+
+```tsx
+import { formatAmountInput, formatDZD, parseAmount } from "@/lib/format-dzd"
+
+formatDZD(7560)                      // "7,560.00 DZD"
+formatDZD(7560, { currency: false }) // "7,560.00"
+formatAmountInput("7560.5")          // "7,560.5"  (while typing)
+parseAmount("7,560.50")              // 7560.5
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "formatDZD(amount, { currency? })": {
+      "type": "string",
+      "description": "Money for display: 2 decimals, comma thousands, \"DZD\" after. `currency: false` drops the suffix."
+    },
+    "formatAmountInput(raw)": {
+      "type": "string",
+      "description": "Cleans what someone types: digits and one dot, max 2 decimals, adds separators."
+    },
+    "parseAmount(text)": {
+      "type": "number | null",
+      "description": "Back to a number. Returns null for an empty field."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Always the same format everywhere, so screen readers read amounts the same way.
+- Amounts stay left-to-right inside Arabic text.

@@ -1,0 +1,34 @@
+---
+title: "Skeleton"
+description: "Loading placeholder that respects reduced motion."
+---
+
+<ComponentPreview name="skeleton" />
+
+## Installation
+
+<Installation name="skeleton" />
+
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton"
+
+<Skeleton className="h-14 w-full rounded-2xl" />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "...props": {
+      "type": "ComponentProps<\"div\">",
+      "description": "Size it with `className`."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Hidden from screen readers (`aria-hidden`). Announce loading elsewhere, for example with `aria-busy` on the region.
+- The pulse stops when the user prefers reduced motion.

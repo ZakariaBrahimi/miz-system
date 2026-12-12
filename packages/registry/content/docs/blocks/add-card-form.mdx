@@ -1,0 +1,52 @@
+---
+title: "Add card form"
+description: "Bank, card number (grouped), name, expiry MM/YY, save toggle, validation."
+---
+
+<ComponentPreview name="add-card-form" />
+
+## Installation
+
+<Installation name="add-card-form" />
+
+## Usage
+
+```tsx
+import { AddCardForm } from "@/components/add-card-form"
+
+<AddCardForm banks={banks} onSubmit={saveCard} onBack={back} submitting={saving} error={error} />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "banks": {
+      "type": "{ value: string; label: string }[]",
+      "description": "Bank picker options.",
+      "required": true
+    },
+    "onSubmit": {
+      "type": "(values: AddCardValues) => void | Promise<void>",
+      "description": "`{ bank, number, owner, expiry, save }` after validation.",
+      "required": true
+    },
+    "onBack": {
+      "type": "() => void",
+      "description": "Back arrow."
+    },
+    "error": {
+      "type": "string",
+      "description": "Server error shown above the button."
+    },
+    "submitting": {
+      "type": "boolean",
+      "description": "Loading button."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Card fields use `cc-number`, `cc-name`, `cc-exp` auto-fill.
+- Fields with an error get `aria-invalid`; the server error above the button uses `role="alert"`.

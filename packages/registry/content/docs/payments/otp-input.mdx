@@ -1,0 +1,74 @@
+---
+title: "OTP input"
+description: "SMS / PIN code boxes with SMS auto-fill, auto-submit on the last digit and error shake."
+---
+
+<ComponentPreview name="otp-input" />
+
+## Installation
+
+<Installation name="otp-input" />
+
+## Usage
+
+```tsx
+import { OtpInput } from "@/components/ui/otp-input"
+
+<OtpInput value={code} onChange={setCode} onComplete={verify} error={error} />
+```
+
+## Examples
+
+### Masked PIN
+
+`masked` shows dots, `length` changes the number of boxes.
+
+<ComponentPreview name="otp-input" example="otp-input-masked" />
+
+## API reference
+
+<TypeTable
+  type={{
+    "value": {
+      "type": "string",
+      "description": "Digits typed so far.",
+      "required": true
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "description": "Called on every change.",
+      "required": true
+    },
+    "onComplete": {
+      "type": "(code: string) => void",
+      "description": "Called once the last digit is typed (auto-submit)."
+    },
+    "length": {
+      "type": "number",
+      "description": "Number of boxes.",
+      "default": "6"
+    },
+    "masked": {
+      "type": "boolean",
+      "description": "Shows • instead of digits."
+    },
+    "error": {
+      "type": "string",
+      "description": "Error text; the boxes shake once."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Name for screen readers.",
+      "default": "\"Verification code\""
+    },
+    "disabled / autoFocus / className": {
+      "type": "…",
+      "description": "As usual."
+    }
+  }}
+/>
+
+## Accessibility
+
+- One real input with `autoComplete="one-time-code"`, so iOS and Android offer the SMS code.
+- The error shake respects reduced motion; the message uses `role="alert"`.

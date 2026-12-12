@@ -1,0 +1,47 @@
+---
+title: "Processing steps"
+description: "Spinner, title and a live checklist while a payment is confirmed."
+---
+
+<ComponentPreview name="processing-steps" />
+
+## Installation
+
+<Installation name="processing-steps" />
+
+## Usage
+
+```tsx
+import { ProcessingSteps } from "@/components/ui/processing-steps"
+
+<ProcessingSteps
+  title="Confirming your top up"
+  steps={[{ label: "Code checked", status: "done" }, { label: "Charging your card", status: "active" }]}
+/>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "title": {
+      "type": "ReactNode",
+      "description": "",
+      "required": true
+    },
+    "description": {
+      "type": "ReactNode",
+      "description": ""
+    },
+    "steps": {
+      "type": "{ label: ReactNode; status: \"done\" | \"active\" | \"pending\" | \"error\" }[]",
+      "description": "The checklist.",
+      "required": true
+    }
+  }}
+/>
+
+## Accessibility
+
+- The list is a live region: each change is announced.
+- The active step has `aria-current="step"`.

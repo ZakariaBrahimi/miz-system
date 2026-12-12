@@ -1,0 +1,69 @@
+---
+title: "Amount input"
+description: "Large DZD amount field with live formatting, quick-pick chips, min/max check and balance."
+---
+
+<ComponentPreview name="amount-input" />
+
+## Installation
+
+<Installation name="amount-input" />
+
+## Usage
+
+```tsx
+import { AmountInput } from "@/components/ui/amount-input"
+
+const [amount, setAmount] = useState<number | null>(null)
+
+<AmountInput value={amount} onValueChange={setAmount} min={500} max={100000} balance={13000} />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "value": {
+      "type": "number | null",
+      "description": "Amount in DZD, or null when empty.",
+      "required": true
+    },
+    "onValueChange": {
+      "type": "(value: number | null) => void",
+      "description": "Called on every change.",
+      "required": true
+    },
+    "min / max": {
+      "type": "number",
+      "description": "Shows \"Minimum amount is …\" / \"Maximum amount is …\" when out of range."
+    },
+    "presets": {
+      "type": "number[]",
+      "description": "Quick-pick chips.",
+      "default": "[500, 1000, 2000]"
+    },
+    "balance": {
+      "type": "number",
+      "description": "Shows \"Available balance\" under the field."
+    },
+    "label": {
+      "type": "string",
+      "description": "Field label.",
+      "default": "\"Amount\""
+    },
+    "error": {
+      "type": "string",
+      "description": "Your own error; wins over the min/max message."
+    },
+    "autoFocus / disabled / id / className": {
+      "type": "…",
+      "description": "As usual."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Uses `inputMode="decimal"` so phones show a number pad.
+- Errors use `role="alert"` and are linked with `aria-describedby`.
+- Preset chips are toggle buttons (`aria-pressed`).

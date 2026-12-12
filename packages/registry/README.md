@@ -98,15 +98,21 @@ npx shadcn@latest add @miz/send-money-review   # review + PIN
 
 ## Docs site
 
-The same project is also a docs site (Next.js): an overview with the setup steps, and one page per item with a live preview, the example code (with the import paths your app will have), the install command, and what gets installed with it.
+The same project is also the docs site, built with [Fumadocs](https://fumadocs.dev) on Next.js and animated with [Motion](https://motion.dev) (using the `@miz/tokens` durations, easings and springs; everything respects reduced motion). It has a home page with a live demo of the top-up flow, search (⌘K), a table of contents on every page, light and dark mode, and "Copy Markdown" / "Open in ChatGPT/Claude" on each page (`/docs/<page>.md`, `/llms.txt`).
 
 ```bash
 pnpm --filter @miz/registry dev        # http://localhost:3000 (no password locally)
 ```
 
-- Pages: `app/` (overview) and `app/docs/[name]/` (one per registry item, built from `registry.json`).
-- Examples: `docs/examples/<name>.tsx`. Each file is both the live preview and the code shown on the page, so keep it short and realistic. A test fails if a registry item has no example.
-- Theme: `app/miz-theme.css` is generated with `registry.json`, so the docs look exactly like an app with `@miz/miz-theme`.
+- Pages are MDX in `content/docs/`. The sidebar order is in the `meta.json` files.
+  - `index`, `installation`, `theming`, `flutter`: guides
+  - `foundations/`: colors, type, spacing, motion, drawn from `@miz/tokens`
+  - `components/`, `payments/`, `blocks/`: one page per registry item (preview, install, usage, examples, API table, accessibility)
+- Building blocks you can use in MDX (`docs/site/mdx.tsx`): `<ComponentPreview name="button" example="button-loading" />`, `<Installation name="button" />`, `<PmCommand args="@miz/button" />`, `<TypeTable>`, `<ComponentIndex group="Blocks" />`, the token visualizers, plus the Fumadocs ones (`Tabs`, `Steps`, `Callout`, `Cards`, `Accordions`).
+- Examples: `docs/examples/<name>.tsx`. Each file is both the live preview and the code shown on the page, so keep it short and realistic. Extra examples (for example `button-loading.tsx`) must also be listed in `docs/examples/index.ts`.
+- Tests fail if a registry item has no example or no page.
+- Old flat URLs (`/docs/button`) redirect to the new sections (`/docs/components/button`).
+- Theme: `app/miz-theme.css` is generated with `registry.json`; Fumadocs reads the same shadcn variables, so the docs look exactly like an app with `@miz/miz-theme`.
 
 ## Work on the registry
 
@@ -121,7 +127,7 @@ MIZ_REGISTRY_TOKEN=dev-token pnpm --filter @miz/registry serve   # registry only
 - Write imports as `@/lib/utils` and `@/registry/miz/lib/…`. The CLI rewrites them to the app's own aliases.
 - `registry.json` and `app/miz-theme.css` are **generated** by `scripts/gen-registry.mjs` from `@miz/tokens`. Edit that script, not the output, so the theme always matches the tokens.
 - Use shadcn's variable names (`bg-primary`, `text-muted-foreground`), not `--miz-*` variables, so components work in any shadcn app.
-- When you add an item, add `docs/examples/<name>.tsx` and list it in `docs/examples/index.ts`.
+- When you add an item, add `docs/examples/<name>.tsx`, list it in `docs/examples/index.ts`, and add its page in `content/docs/` (copy a neighbour).
 
 ## Hosting (Vercel, private)
 

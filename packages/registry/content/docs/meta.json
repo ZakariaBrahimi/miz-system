@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "---[Rocket]Get started---",
+    "index",
+    "installation",
+    "theming",
+    "flutter",
+    "---[Palette]Foundations---",
+    "...foundations",
+    "---[Component]Components---",
+    "...components",
+    "---[Wallet]Payment components---",
+    "...payments",
+    "---[Smartphone]Blocks---",
+    "...blocks"
+  ]
+}

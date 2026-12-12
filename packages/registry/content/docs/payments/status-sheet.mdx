@@ -1,0 +1,69 @@
+---
+title: "Status sheet"
+description: "Success / failure / warning bottom sheet with up to two actions."
+---
+
+<ComponentPreview name="status-sheet" />
+
+## Installation
+
+<Installation name="status-sheet" />
+
+## Usage
+
+```tsx
+import { StatusSheet } from "@/components/ui/status-sheet"
+
+<StatusSheet
+  open={open}
+  onOpenChange={setOpen}
+  status="error"
+  title="Top-up didn't go through"
+  description="No money was taken from your card."
+  primaryAction={{ label: "Try again", onClick: retry }}
+  secondaryAction={{ label: "Use another card", onClick: change }}
+/>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "open / onOpenChange": {
+      "type": "boolean / (open: boolean) => void",
+      "description": "Controlled.",
+      "required": true
+    },
+    "status": {
+      "type": "\"success\" | \"error\" | \"warning\"",
+      "description": "Icon and color.",
+      "required": true
+    },
+    "title": {
+      "type": "ReactNode",
+      "description": "",
+      "required": true
+    },
+    "description": {
+      "type": "ReactNode",
+      "description": ""
+    },
+    "icon": {
+      "type": "ReactNode",
+      "description": "Replaces the default icon."
+    },
+    "primaryAction / secondaryAction": {
+      "type": "{ label: ReactNode; onClick?: () => void; loading?: boolean }",
+      "description": "Up to two buttons."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Extra content under the text."
+    }
+  }}
+/>
+
+## Accessibility
+
+- A bottom Sheet: focus moves in and returns on close.
+- The title is the dialog's accessible name.

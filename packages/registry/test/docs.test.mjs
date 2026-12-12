@@ -12,3 +12,13 @@ test("every registry item has a docs example", () => {
     assert.match(index, new RegExp(`"?${name}"?: `), `${name} is not listed in docs/examples/index.ts`)
   }
 })
+
+// Every registry item has a page in content/docs (the theme lives on /docs/theming).
+test("every registry item has a docs page", () => {
+  const payments = new Set(["amount-input", "otp-input", "money-summary", "card-row", "pin-pad", "cvv-input", "status-sheet", "processing-steps", "transaction-receipt", "format-dzd"])
+  for (const { name, type } of registry.items) {
+    const file =
+      name === "miz-theme" ? "theming" : type === "registry:block" ? `blocks/${name}` : payments.has(name) ? `payments/${name}` : `components/${name}`
+    assert.ok(existsSync(new URL(`../content/docs/${file}.mdx`, import.meta.url)), `content/docs/${file}.mdx is missing`)
+  }
+})

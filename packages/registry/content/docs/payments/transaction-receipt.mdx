@@ -1,0 +1,68 @@
+---
+title: "Transaction receipt"
+description: "Status, headline, details with copy, amount / fee / total, action slot."
+---
+
+<ComponentPreview name="transaction-receipt" />
+
+## Installation
+
+<Installation name="transaction-receipt" />
+
+## Usage
+
+```tsx
+import { TransactionReceipt } from "@/components/ui/transaction-receipt"
+
+<TransactionReceipt status="success" title="Top up successful" rows={rows} amount={7500} fee={0}>
+  <Button size="lg" block>Done</Button>
+</TransactionReceipt>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "status": {
+      "type": "\"success\" | \"failed\" | \"pending\"",
+      "description": "",
+      "required": true
+    },
+    "title": {
+      "type": "ReactNode",
+      "description": "",
+      "required": true
+    },
+    "subtitle": {
+      "type": "ReactNode",
+      "description": ""
+    },
+    "rows": {
+      "type": "{ label: ReactNode; value: ReactNode; copy?: string }[]",
+      "description": "Details. `copy` adds a copy button.",
+      "required": true
+    },
+    "amount": {
+      "type": "number",
+      "description": "",
+      "required": true
+    },
+    "fee": {
+      "type": "number",
+      "description": "0 shows \"Free\"."
+    },
+    "total": {
+      "type": "number",
+      "description": "Defaults to amount + fee."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Actions at the bottom."
+    }
+  }}
+/>
+
+## Accessibility
+
+- The status is written out ("Successful"), not only shown by color.
+- Copy buttons are labelled "Copy" and change to "Copied" after a tap.

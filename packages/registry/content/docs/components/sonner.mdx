@@ -1,0 +1,48 @@
+---
+title: "Toaster"
+description: "Toasts with Mizaniya icons and colors. No next-themes needed."
+---
+
+<ComponentPreview name="sonner" />
+
+## Installation
+
+<Installation name="sonner" />
+
+## Usage
+
+```tsx
+import { Toaster } from "@/components/ui/sonner"
+import { toast } from "sonner"
+
+// once, in your root layout
+<Toaster />
+
+toast.success("Card added")
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "position": {
+      "type": "ToasterProps[\"position\"]",
+      "description": "Where toasts appear.",
+      "default": "\"top-center\""
+    },
+    "theme": {
+      "type": "\"light\" | \"dark\" | \"system\"",
+      "description": "Pass your app theme; next-themes isn't needed.",
+      "default": "\"light\""
+    },
+    "...props": {
+      "type": "ToasterProps",
+      "description": "Every Sonner Toaster prop."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Toasts are announced politely by screen readers.
+- Don't put the only copy of important information in a toast; it disappears.

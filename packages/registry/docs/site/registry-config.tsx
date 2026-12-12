@@ -1,8 +1,7 @@
 "use client"
 
 import * as React from "react"
-
-import { Code } from "./code"
+import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock"
 
 /** components.json snippet with this site's own address filled in. */
 export function RegistryConfig({ isPublic = false }: { isPublic?: boolean }) {
@@ -24,5 +23,5 @@ export function RegistryConfig({ isPublic = false }: { isPublic?: boolean }) {
     }
   }
 }`
-  return <Code title="components.json" code={code} />
+  return <DynamicCodeBlock lang="json" code={code} codeblock={{ title: "components.json" }} />
 }

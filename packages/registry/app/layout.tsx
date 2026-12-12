@@ -1,10 +1,15 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google"
+import { RootProvider } from "fumadocs-ui/provider/next"
 
-import { Nav } from "@/docs/site/nav"
+import { MotionProvider } from "@/docs/site/motion-provider"
 import "./globals.css"
 
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic" })
+const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code" })
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   title: { default: "Mizaniya UI", template: "%s · Mizaniya UI" },
   description: "Mizaniya Pay components for web apps, installed with the shadcn CLI.",
   robots: { index: false, follow: false },
@@ -12,29 +17,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-dvh">
-        <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
-          <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 lg:px-6">
-            <Link href="/" className="flex items-center gap-2 font-semibold">
-              <span className="grid size-7 place-items-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">M</span>
-              Mizaniya UI
-            </Link>
-            <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
-              {process.env.MIZ_REGISTRY_PUBLIC === "true" ? "Public preview" : "Private"}
-            </span>
-            <a
-              href="https://miz-system-react.vercel.app"
-              className="ml-auto text-sm text-muted-foreground hover:text-foreground"
-            >
-              Storybook
-            </a>
-          </div>
-        </header>
-        <div className="mx-auto flex max-w-7xl gap-10 px-4 lg:px-6">
-          <Nav />
-          <main className="min-w-0 flex-1 py-8 lg:py-10">{children}</main>
-        </div>
+    <html lang="en" className={`${arabic.variable} ${code.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Satoshi isn't on Google Fonts; Fontshare serves it. */}
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+      </head>
+      <body className="flex min-h-dvh flex-col">
+        <RootProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </RootProvider>
       </body>
     </html>
   )

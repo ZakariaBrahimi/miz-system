@@ -1,0 +1,37 @@
+---
+title: Flutter
+description: The same components for the mobile app, in the miz_design package.
+icon: Smartphone
+---
+
+The Flutter package `miz_design` is built from the same tokens and follows the same rules. Blocks have the same steps and wording, so a flow looks and reads the same on web and mobile.
+
+<Cards>
+  <Card title="Widgetbook" href="https://miz-widgetbook.vercel.app" icon={<Smartphone />}>
+    Every Flutter widget and block, live in the browser.
+  </Card>
+  <Card title="Storybook" href="https://miz-system-react.vercel.app" icon={<Component />}>
+    The React package (@miz/react) workbench.
+  </Card>
+</Cards>
+
+## Install
+
+```yaml title="pubspec.yaml"
+dependencies:
+  miz_design:
+    git:
+      url: https://github.com/ZakariaBrahimi/miz-system.git
+      path: packages/flutter
+      ref: flutter-v0.3.0
+```
+
+```dart
+import 'package:miz_design/miz_design.dart';
+
+MaterialApp(theme: MizTheme.app(), home: const HomeScreen());
+```
+
+## Web to Flutter
+
+<FlutterMap />

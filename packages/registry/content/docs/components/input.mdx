@@ -1,0 +1,50 @@
+---
+title: "Input"
+description: "48px text field with focus and error styles."
+---
+
+<ComponentPreview name="input" />
+
+## Installation
+
+<Installation name="input" />
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input"
+
+<label>
+  Name on card
+  <Input autoComplete="cc-name" aria-invalid={!!error} aria-describedby="name-error" />
+</label>
+```
+
+## Examples
+
+### Right-to-left
+
+Inside `dir="rtl"` the field flips on its own. Keep phone numbers and card numbers `dir="ltr"`.
+
+<ComponentPreview name="input" example="input-rtl" />
+
+## API reference
+
+<TypeTable
+  type={{
+    "aria-invalid": {
+      "type": "boolean",
+      "description": "Turns the border and ring red. Pair it with `aria-describedby` pointing at the error text."
+    },
+    "...props": {
+      "type": "ComponentProps<\"input\">",
+      "description": "Every native input prop (`type`, `inputMode`, `autoComplete`…)."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Always give it a visible `<label>`; placeholders disappear while typing.
+- Height is 48 px, a comfortable touch target.
+- Use `inputMode` and `autoComplete` so phones show the right keyboard and can auto-fill.

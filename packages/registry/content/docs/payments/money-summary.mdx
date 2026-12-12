@@ -1,0 +1,42 @@
+---
+title: "Money summary"
+description: "Amount, fee and total card shown before a payment. A fee of 0 shows Free."
+---
+
+<ComponentPreview name="money-summary" />
+
+## Installation
+
+<Installation name="money-summary" />
+
+## Usage
+
+```tsx
+import { MoneySummary } from "@/components/ui/money-summary"
+
+<MoneySummary
+  rows={[{ label: "Top-up amount", value: 7500 }, { label: "Card fee", value: 0, fee: true }]}
+  total={{ label: "You pay", value: 7500 }}
+/>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "rows": {
+      "type": "{ label: ReactNode; value: number | ReactNode; fee?: boolean }[]",
+      "description": "Lines above the total. Numbers are formatted as DZD; a `fee` of 0 shows \"Free\".",
+      "required": true
+    },
+    "total": {
+      "type": "{ label: ReactNode; value: number | ReactNode }",
+      "description": "Bold last line.",
+      "required": true
+    }
+  }}
+/>
+
+## Accessibility
+
+- Rendered as a description list, so each label is read with its value.

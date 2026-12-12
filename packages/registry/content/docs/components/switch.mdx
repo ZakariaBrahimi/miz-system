@@ -1,0 +1,45 @@
+---
+title: "Switch"
+description: "On/off toggle, RTL aware."
+---
+
+<ComponentPreview name="switch" />
+
+## Installation
+
+<Installation name="switch" />
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/ui/switch"
+
+<label className="flex items-center gap-3">
+  <Switch checked={save} onCheckedChange={setSave} />
+  Save this card
+</label>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "checked / defaultChecked": {
+      "type": "boolean",
+      "description": "On or off."
+    },
+    "onCheckedChange": {
+      "type": "(checked: boolean) => void",
+      "description": "Called when toggled."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Can't be toggled."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Has `role="switch"`; Space toggles it.
+- Moves the right way in RTL.

@@ -1,0 +1,52 @@
+---
+title: "Sheet"
+description: "Bottom sheet by default, with grab handle and safe-area padding."
+---
+
+<ComponentPreview name="sheet" />
+
+## Installation
+
+<Installation name="sheet" />
+
+## Usage
+
+```tsx
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+
+<Sheet>
+  <SheetTrigger asChild><Button>Choose a card</Button></SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Choose a card</SheetTitle>
+      <SheetDescription>Your saved cards</SheetDescription>
+    </SheetHeader>
+    …
+  </SheetContent>
+</Sheet>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "side": {
+      "type": "\"bottom\" | \"top\" | \"left\" | \"right\"",
+      "description": "Where it slides in from (on SheetContent). Bottom gets a grab handle and safe-area padding.",
+      "default": "\"bottom\""
+    },
+    "hideClose": {
+      "type": "boolean",
+      "description": "Hides the close (×) button (on SheetContent)."
+    },
+    "open / onOpenChange": {
+      "type": "boolean / (open: boolean) => void",
+      "description": "Control it yourself (on Sheet)."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Built on Radix Dialog: focus moves into the sheet, stays inside and returns to the trigger when it closes.
+- Escape closes it. Always include a `SheetTitle` (visually hidden is fine).

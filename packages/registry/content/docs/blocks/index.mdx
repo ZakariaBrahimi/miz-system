@@ -1,0 +1,12 @@
+---
+title: Overview
+description: Whole screens and flows. You pass functions that call your API; the block handles the UI.
+---
+
+Blocks are built from the payment components. They never call a server themselves: every step goes through a callback (`onPay`, `onVerify`, `onSend`…), so they work with any backend. The Flutter package has the same blocks with the same steps and wording.
+
+<Callout title="Try the demos">
+  In the previews, SMS code `000000` is a wrong code and `111111` is a declined card. Any other code works. PIN `1234` is accepted.
+</Callout>
+
+<ComponentIndex group="Blocks" />

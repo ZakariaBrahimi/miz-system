@@ -1,0 +1,41 @@
+---
+title: "Card"
+description: "16px-corner section card with header, action slot, content and footer."
+---
+
+<ComponentPreview name="card" />
+
+## Installation
+
+<Installation name="card" />
+
+## Usage
+
+```tsx
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+
+<Card>
+  <CardHeader>
+    <CardTitle>Pay with</CardTitle>
+    <CardDescription>Edahabia •••• 2378</CardDescription>
+    <CardAction><Button variant="link">Change</Button></CardAction>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter>…</CardFooter>
+</Card>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter": {
+      "type": "ComponentProps<\"div\">",
+      "description": "Plain styled `div`s. `CardAction` sits at the top right of the header."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Cards are not landmarks. If a card is a section, put a real heading inside `CardTitle` (for example `<h2>`).

@@ -1,0 +1,42 @@
+---
+title: "Badge"
+description: "Status pill with success, warning and destructive tones."
+---
+
+<ComponentPreview name="badge" />
+
+## Installation
+
+<Installation name="badge" />
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+
+<Badge variant="success">Successful</Badge>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "variant": {
+      "type": "\"default\" | \"secondary\" | \"success\" | \"warning\" | \"destructive\" | \"outline\"",
+      "description": "Tone.",
+      "default": "\"default\""
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "Render the child element with badge styles."
+    },
+    "...props": {
+      "type": "ComponentProps<\"span\">",
+      "description": "Every native span prop."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Color is never the only signal: the text says the status ("Failed", "Pending").

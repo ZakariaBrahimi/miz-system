@@ -1,0 +1,62 @@
+---
+title: "Send money · review + PIN"
+description: "Recipient, amount, purpose, fee, total, balance after, then PIN sheet with auto-submit."
+---
+
+<ComponentPreview name="send-money-review" />
+
+## Installation
+
+<Installation name="send-money-review" />
+
+## Usage
+
+```tsx
+import { SendMoneyReview } from "@/components/send-money-review"
+
+<SendMoneyReview recipient={{ name: "Amina Benali", phone: "+213 •• •• •• 12" }} amount={15000} balance={20500} onEdit={back} onSend={(pin) => api.transfer(pin)} />
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "recipient": {
+      "type": "{ name: string; phone: string }",
+      "description": "",
+      "required": true
+    },
+    "amount / balance": {
+      "type": "number",
+      "description": "",
+      "required": true
+    },
+    "fee / purpose / note": {
+      "type": "number / string",
+      "description": ""
+    },
+    "onSend": {
+      "type": "(pin: string) => Promise<void>",
+      "description": "Reject with an Error to show \"Wrong PIN…\".",
+      "required": true
+    },
+    "onEdit": {
+      "type": "() => void",
+      "description": "",
+      "required": true
+    },
+    "pinLength": {
+      "type": "number",
+      "description": "",
+      "default": "4"
+    },
+    "onBiometric / onBack": {
+      "type": "() => void",
+      "description": ""
+    }
+  }}
+/>
+
+## Accessibility
+
+- The send button is disabled when the amount is more than the balance, with a reason shown.

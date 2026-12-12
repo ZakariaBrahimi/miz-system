@@ -1,0 +1,63 @@
+---
+title: Introduction
+description: Mizaniya Pay components for web apps, installed with the shadcn CLI.
+icon: BookOpen
+---
+
+Mizaniya UI is the web half of the Mizaniya Pay design system. It's a **private shadcn registry**: you don't install a package, the shadcn CLI copies each component's code into your app, already styled with Mizaniya colors. You own that code and can change it.
+
+<Cards>
+  <Card icon={<Rocket />} title="Installation" href="/docs/installation">
+    Connect an app to the registry in two minutes.
+  </Card>
+  <Card icon={<Palette />} title="Theming" href="/docs/theming">
+    Colors, dark mode, fonts and right-to-left.
+  </Card>
+  <Card icon={<Wallet />} title="Payment components" href="/docs/payments">
+    Amount input, PIN pad, receipts and more.
+  </Card>
+  <Card icon={<Smartphone />} title="Blocks" href="/docs/blocks">
+    The whole top-up flow in one component.
+  </Card>
+</Cards>
+
+## What's inside
+
+<ComponentIndex />
+
+## How it fits together
+
+<Steps>
+<Step>
+### Tokens
+
+Every color, size and animation comes from `@miz/tokens`. Change a value there and both web and Flutter follow. See [Foundations](/docs/foundations/colors).
+</Step>
+<Step>
+### Components
+
+shadcn/ui components restyled for Mizaniya, plus payment-specific ones. Same API as shadcn, so existing knowledge carries over.
+</Step>
+<Step>
+### Blocks
+
+Whole screens built from those components. They take callbacks (`onPay`, `onVerify`) and never call your server themselves.
+</Step>
+</Steps>
+
+## Principles
+
+<Accordions type="single">
+  <Accordion title="Phone first">
+    Primary buttons are 48 px tall, inputs are 48 px, sheets come from the bottom and respect the safe area. Everything works with one thumb.
+  </Accordion>
+  <Accordion title="Money is always clear">
+    One format everywhere (`7,560.00 DZD`), the button repeats the amount, fees of 0 say "Free", and a failure always says whether money was taken.
+  </Accordion>
+  <Accordion title="Arabic and French ready">
+    Every component works in `dir="rtl"`. Amounts and card numbers stay left-to-right inside Arabic text.
+  </Accordion>
+  <Accordion title="Accessible by default">
+    Real buttons and inputs, labels on every control, focus rings, SMS auto-fill, and animations that stop when the phone asks for reduced motion.
+  </Accordion>
+</Accordions>

@@ -1,0 +1,45 @@
+---
+title: "Tabs"
+description: "Full-width segmented tabs (white active pill on a muted track)."
+---
+
+<ComponentPreview name="tabs" />
+
+## Installation
+
+<Installation name="tabs" />
+
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+<Tabs defaultValue="card">
+  <TabsList>
+    <TabsTrigger value="card">Card</TabsTrigger>
+    <TabsTrigger value="ccp">CCP</TabsTrigger>
+  </TabsList>
+  <TabsContent value="card">…</TabsContent>
+  <TabsContent value="ccp">…</TabsContent>
+</Tabs>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "defaultValue / value / onValueChange": {
+      "type": "string",
+      "description": "Uncontrolled or controlled selected tab (on Tabs)."
+    },
+    "...props": {
+      "type": "Radix Tabs props",
+      "description": "Same API as shadcn/Radix Tabs."
+    }
+  }}
+/>
+
+## Accessibility
+
+- Arrow keys move between tabs; the selected tab is announced.
+- RTL aware: arrow direction follows `dir`.

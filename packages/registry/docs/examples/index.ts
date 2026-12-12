@@ -5,6 +5,7 @@ import AddCardForm from "./add-card-form"
 import AmountInput from "./amount-input"
 import Badge from "./badge"
 import Button from "./button"
+import ButtonLoading from "./button-loading"
 import Card from "./card"
 import CardRow from "./card-row"
 import ChangeCardSheet from "./change-card-sheet"
@@ -13,9 +14,11 @@ import CvvInput from "./cvv-input"
 import Dialog from "./dialog"
 import FormatDzd from "./format-dzd"
 import Input from "./input"
+import InputRtl from "./input-rtl"
 import MizTheme from "./miz-theme"
 import MoneySummary from "./money-summary"
 import OtpInput from "./otp-input"
+import OtpInputMasked from "./otp-input-masked"
 import PinPad from "./pin-pad"
 import ProcessingSteps from "./processing-steps"
 import Select from "./select"
@@ -26,6 +29,7 @@ import Sonner from "./sonner"
 import StatusSheet from "./status-sheet"
 import Switch from "./switch"
 import Tabs from "./tabs"
+import ThemeModes from "./theme-modes"
 import TopupAmount from "./topup-amount"
 import TopupFlow from "./topup-flow"
 import TransactionReceipt from "./transaction-receipt"
@@ -59,4 +63,9 @@ export const examples: Record<string, ComponentType> = {
   "topup-amount": TopupAmount,
   "topup-flow": TopupFlow,
   "send-money-review": SendMoneyReview,
+  // Extra examples used inside docs pages.
+  "button-loading": ButtonLoading,
+  "input-rtl": InputRtl,
+  "otp-input-masked": OtpInputMasked,
+  "theme-modes": ThemeModes,
 }

@@ -1,0 +1,71 @@
+---
+title: "Top up by card · full flow"
+description: "Amount → CVV → SMS (auto-submit) → processing → receipt, with change card, add card and failure handling."
+---
+
+<ComponentPreview name="topup-flow" />
+
+## Installation
+
+<Installation name="topup-flow" />
+
+## Usage
+
+```tsx
+import { TopupFlow } from "@/components/topup-flow"
+
+<TopupFlow
+  balance={balance}
+  cards={cards}
+  banks={banks}
+  onPay={({ amount, cardId, cvv }) => api.topup.start({ amount, cardId, cvv })}   // -> { maskedPhone }
+  onVerify={(code) => api.topup.verify(code)}                                    // -> TopupResult
+  onAddCard={(values) => api.cards.add(values)}                                  // -> SavedCard
+  onDone={() => router.push("/home")}
+/>
+```
+
+## API reference
+
+<TypeTable
+  type={{
+    "balance / cards / banks": {
+      "type": "number / SavedCard[] / Bank[]",
+      "description": "Starting data.",
+      "required": true
+    },
+    "onPay": {
+      "type": "({ amount, cardId, cvv }) => Promise<{ maskedPhone: string }>",
+      "description": "Starts the payment; the SMS sheet opens next.",
+      "required": true
+    },
+    "onVerify": {
+      "type": "(code: string) => Promise<TopupResult>",
+      "description": "`{ status: \"success\", newBalance, operationId, date }`, `{ status: \"wrong-code\" }` or `{ status: \"failed\", reason }`.",
+      "required": true
+    },
+    "onAddCard": {
+      "type": "(values: AddCardValues) => Promise<SavedCard>",
+      "description": "",
+      "required": true
+    },
+    "onResendCode": {
+      "type": "() => Promise<void>",
+      "description": ""
+    },
+    "onDone": {
+      "type": "() => void",
+      "description": "Receipt's Done button.",
+      "required": true
+    },
+    "min / max / onBack": {
+      "type": "number / () => void",
+      "description": ""
+    }
+  }}
+/>
+
+## Accessibility
+
+- Every step is built from the components above, so their keyboard and screen-reader support carries over.
+- Throw an Error from a callback to show its message.

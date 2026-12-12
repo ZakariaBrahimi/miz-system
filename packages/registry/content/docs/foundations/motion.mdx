@@ -1,0 +1,19 @@
+---
+title: Motion
+description: Durations, easings and springs. Press Play to feel them.
+---
+
+Motion explains what changed: a sheet slides up from where it lives, a wrong code shakes once. Nothing moves just for decoration, and everything stops when the phone asks for reduced motion.
+
+<MotionTokens />
+
+## In code
+
+```ts
+import { motion } from "@miz/tokens"
+
+<motion.div transition={motion.spring.snappy} />                         // Motion / Framer Motion
+<motion.div transition={{ duration: motion.duration.base, ease: motion.ease.standard }} />
+```
+
+Flutter reads the same values through `MizMotion.of(context)`, which returns zero durations when reduced motion is on.

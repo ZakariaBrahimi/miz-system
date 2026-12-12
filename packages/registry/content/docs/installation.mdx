@@ -1,0 +1,87 @@
+---
+title: Installation
+description: Connect a Next.js or Vite app to the Mizaniya registry.
+icon: Download
+---
+
+<Steps>
+<Step>
+### Set up shadcn once
+
+Your app needs Tailwind CSS v4. Pick a **Radix** style such as `new-york` when asked.
+
+<PmCommand args="init" />
+
+<Callout type="warn">
+  With a Base UI style (`base-*`), the CLI rewrites our components while installing them. Use a Radix style.
+</Callout>
+</Step>
+
+<Step>
+### Add the registry to `components.json`
+
+<RegistryConfig />
+</Step>
+
+<PrivateOnly>
+<Step>
+### Put the registry token in `.env.local`
+
+Ask the design system team for the token. Never commit it.
+
+```bash title=".env.local"
+MIZ_REGISTRY_TOKEN=…
+```
+</Step>
+</PrivateOnly>
+
+<Step>
+### Add the theme
+
+<PmCommand args="@miz/miz-theme" />
+
+This writes the Mizaniya colors, radius and font into your global CSS. See [Theming](/docs/theming).
+</Step>
+
+<Step>
+### Add components
+
+<PmCommand args="@miz/button @miz/amount-input" />
+
+Or a whole flow; its components come with it:
+
+<PmCommand args="@miz/topup-flow" />
+</Step>
+</Steps>
+
+## Fonts
+
+The theme uses **Satoshi**, with **IBM Plex Sans Arabic** for Arabic. Satoshi isn't on Google Fonts, so self-host it:
+
+```tsx title="app/layout.tsx"
+import localFont from "next/font/local"
+import { IBM_Plex_Sans_Arabic } from "next/font/google"
+
+const satoshi = localFont({ src: "./fonts/Satoshi-Variable.woff2", variable: "--font-satoshi" })
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "700"] })
+```
+
+## Updating a component
+
+Run `add` again. If the file already exists, the CLI asks before replacing it, so your own edits aren't lost by surprise. Add `--overwrite` to replace without asking.
+
+<PmCommand args="@miz/button" />
+
+## Troubleshooting
+
+<Accordions type="single">
+  <Accordion title="401 Unauthorized when adding a component">
+    The token is missing or wrong. Check `MIZ_REGISTRY_TOKEN` in `.env.local` and that `components.json` sends the `Authorization` header.
+  </Accordion>
+  <Accordion title="Components look unstyled">
+    The theme isn't installed, or your global CSS doesn't import Tailwind. Run `add @miz/miz-theme` and check that `globals.css` is imported in your root layout.
+  </Accordion>
+  <Accordion title="The font looks different">
+    Satoshi isn't loaded. Self-host it as shown above; the fallback is the system font.
+  </Accordion>
+</Accordions>
