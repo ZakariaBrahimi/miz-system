@@ -28,6 +28,7 @@ export 'src/widgets/miz_form_fields.dart';
 export 'src/widgets/miz_home_widgets.dart';
 export 'src/widgets/miz_keypad.dart';
 export 'src/widgets/miz_kyc.dart';
+export 'src/widgets/miz_market_entrance.dart';
 export 'src/widgets/miz_marketplace.dart';
 export 'src/widgets/miz_money.dart';
 export 'src/widgets/miz_money_summary.dart';

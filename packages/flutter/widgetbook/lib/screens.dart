@@ -666,44 +666,81 @@ class _NotificationsScreenDemoState extends State<NotificationsScreenDemo> {
 
 // ───────────────────────────── Marketplace ─────────────────────────────
 
+// ---------------------------------------------------------------- Marketplace
+
+typedef _Biller = ({String name, int cat, Color color, String? badge});
+
+const _marketCats = [
+  MizService(Iconsax.element_3_copy, 'All'),
+  MizService(Iconsax.mobile_copy, 'Phone'),
+  MizService(Iconsax.wifi_copy, 'Internet'),
+  MizService(Iconsax.receipt_2_copy, 'Bills', badge: '2%'),
+  MizService(Iconsax.truck_fast_copy, 'Delivery'),
+  MizService(Iconsax.global_copy, 'eSIM', badge: 'New'),
+  MizService(Iconsax.game_copy, 'Gaming'),
+  MizService(Iconsax.monitor_copy, 'IPTV'),
+  MizService(Iconsax.ticket_discount_copy, 'Subscriptions'),
+  MizService(Iconsax.box_copy, 'Products'),
+  MizService(Iconsax.gift_copy, 'Gift cards'),
+];
+
+const List<_Biller> _billers = [
+  (name: 'Djezzy', cat: 1, color: Color(0xFFE30613), badge: null),
+  (name: 'Mobilis', cat: 1, color: Color(0xFF00A651), badge: null),
+  (name: 'Ooredoo', cat: 1, color: Color(0xFFED1C24), badge: null),
+  (name: 'Idoom ADSL', cat: 2, color: Color(0xFF5B2A86), badge: null),
+  (name: 'Idoom 4G LTE', cat: 2, color: Color(0xFF3B82F6), badge: null),
+  (name: 'Sonelgaz', cat: 3, color: Color(0xFFF2A900), badge: '2%'),
+  (name: 'SEAAL', cat: 3, color: Color(0xFF0077C8), badge: null),
+  (name: 'ADE', cat: 3, color: Color(0xFF00A3E0), badge: null),
+  (name: 'Yalidine', cat: 4, color: Color(0xFFD92D20), badge: null),
+  (name: 'Zimou Express', cat: 4, color: Color(0xFF1F4E67), badge: null),
+  (name: 'Global eSIM', cat: 5, color: Color(0xFF1F4E67), badge: 'New'),
+  (name: 'PUBG', cat: 6, color: Color(0xFF1E293B), badge: null),
+  (name: 'Free Fire', cat: 6, color: Color(0xFFF79009), badge: '5%'),
+  (name: 'Steam', cat: 6, color: Color(0xFF171A21), badge: null),
+  (name: 'Shahid', cat: 7, color: Color(0xFF16A34A), badge: null),
+  (name: 'Amazon', cat: 10, color: Color(0xFF232F3E), badge: null),
+];
+
+String _catName(int i) => _marketCats[i].label;
+
+void _openBiller(BuildContext context, _Biller b) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => BillScreenDemo(biller: b.name, color: b.color),
+  ),
+);
+
+void _openCategory(BuildContext context, int cat) =>
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MarketCategoryScreenDemo(initialCat: cat)));
+
+void _openSearch(BuildContext context) => Navigator.of(context).push(
+  PageRouteBuilder<void>(
+    transitionDuration: const Duration(milliseconds: 280),
+    pageBuilder: (_, _, _) => const MarketSearchScreenDemo(),
+    transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child),
+  ),
+);
+
+/// Marketplace entrance: collapsing title, search, promo hero, pay again, service grid and shelves.
 class MarketplaceScreenDemo extends StatefulWidget {
-  const MarketplaceScreenDemo({super.key, this.error = false});
+  const MarketplaceScreenDemo({super.key, this.error = false, this.holdLoading = false});
   final bool error;
+
+  /// Keeps the skeleton on screen (for the Loading use case).
+  final bool holdLoading;
   @override
   State<MarketplaceScreenDemo> createState() => _MarketplaceScreenDemoState();
 }
 
 class _MarketplaceScreenDemoState extends State<MarketplaceScreenDemo> {
-  int cat = 0;
-  String q = '';
-  bool loading = true;
   late bool error = widget.error;
-
-  static const cats = [
-    (Iconsax.element_3_copy, 'All'),
-    (Iconsax.mobile_copy, 'Phone'),
-    (Iconsax.wifi_copy, 'ADSL/4G'),
-    (Iconsax.receipt_2_copy, 'Bills'),
-    (Iconsax.game_copy, 'Games'),
-    (Iconsax.global_copy, 'eSIM'),
-  ];
-  static const billers = [
-    ('Djezzy', 1, Color(0xFFE30613)),
-    ('Mobilis', 1, Color(0xFF00A651)),
-    ('Ooredoo', 1, Color(0xFFED1C24)),
-    ('Idoom', 2, Color(0xFF5B2A86)),
-    ('Sonelgaz', 3, Color(0xFFF2A900)),
-    ('SEAAL', 3, Color(0xFF0077C8)),
-    ('ADE', 3, Color(0xFF00A3E0)),
-    ('PUBG', 4, Color(0xFF1E293B)),
-    ('Free Fire', 4, Color(0xFFF79009)),
-    ('Global eSIM', 5, Color(0xFF1F4E67)),
-  ];
+  late bool loading = !widget.error;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    if (!error && !widget.holdLoading) _load();
   }
 
   Future<void> _load() async {
@@ -712,43 +749,201 @@ class _MarketplaceScreenDemoState extends State<MarketplaceScreenDemo> {
     if (mounted) setState(() => loading = false);
   }
 
+  void _more() => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    backgroundColor: MizColors.white,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('All services', style: context.miz.text.h5),
+            const SizedBox(height: 16),
+            MizServiceGrid(
+              items: _marketCats.sublist(1),
+              onTap: (i) {
+                Navigator.pop(ctx);
+                _openCategory(context, i + 1);
+              },
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    final list = billers.where((b) => (cat == 0 || b.$2 == cat) && b.$1.toLowerCase().contains(q.toLowerCase())).toList();
+    final miz = context.miz;
+    final grid = [..._marketCats.sublist(1, 6), _marketCats[6], _marketCats[10], const MizService(Iconsax.category_copy, 'More')];
+    final gridIndex = [1, 2, 3, 4, 5, 6, 10, -1];
+    Widget pad(Widget w) => Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: w);
+    List<Widget> body;
+    if (error) {
+      body = [
+        pad(
+          MizEmptyState(
+            tone: MizEmptyTone.error,
+            title: 'Something went wrong',
+            message: 'We could not load the marketplace. Check your connection and try again.',
+            actionLabel: 'Try again',
+            onAction: () {
+              setState(() => error = false);
+              _load();
+            },
+          ),
+        ),
+      ];
+    } else if (loading) {
+      body = [
+        pad(const MizSkeleton(height: 150, radius: MizRadius.xl)),
+        const SizedBox(height: 24),
+        pad(const MizSkeleton(width: 120, height: 18)),
+        const SizedBox(height: 12),
+        pad(
+          Row(
+            children: [
+              for (var i = 0; i < 2; i++) ...[const Expanded(child: MizSkeleton(height: 112, radius: MizRadius.lg)), if (i == 0) const SizedBox(width: 8)],
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        pad(Wrap(spacing: 24, runSpacing: 16, children: [for (var i = 0; i < 8; i++) const MizSkeleton(width: 56, height: 56, radius: MizRadius.lg)])),
+      ];
+    } else {
+      final popular = _billers.where((b) => ['Djezzy', 'Sonelgaz', 'PUBG', 'Mobilis', 'Idoom ADSL', 'Free Fire'].contains(b.name)).toList();
+      List<Widget> shelf(int cat) => [
+        for (final b in _billers.where((b) => b.cat == cat))
+          MizShelfTile(name: b.name, color: b.color, caption: _catName(b.cat), badge: b.badge, onTap: () => _openBiller(context, b)),
+      ];
+      body = [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 16),
+          child: const MizPromoCarousel(
+            pages: [
+              MizPromoSlide(title: 'Top up once, pay for everything', subtitle: 'Phone, internet, bills and games.'),
+              MizPromoSlide(
+                title: '2% cashback on Sonelgaz',
+                subtitle: 'Pay your electricity bill this month.',
+                icon: Iconsax.flash_1_copy,
+                colors: [Color(0xFF2B6B3E), Color(0xFF3D9456)],
+              ),
+              MizPromoSlide(
+                title: 'Travel with eSIM',
+                subtitle: 'Data in 150+ countries, no SIM swap.',
+                icon: Iconsax.global_copy,
+                colors: [Color(0xFF5B2A86), Color(0xFF7C3AED)],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        pad(const MizSectionHeader(title: 'Pay again', subtitle: 'Your recent payments')),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 128,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            children: [
+              for (final (i, p) in [
+                ('Djezzy', 1000.0, '0770 12 34 56', const Color(0xFFE30613)),
+                ('Sonelgaz', 4320.0, 'Ref. 30 2214 8810', const Color(0xFFF2A900)),
+                ('Idoom ADSL', 2000.0, '036 54 12 77', const Color(0xFF5B2A86)),
+              ].indexed) ...[
+                if (i > 0) const SizedBox(width: 8),
+                MizPayAgainCard(
+                  name: p.$1,
+                  amount: p.$2,
+                  detail: p.$3,
+                  color: p.$4,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => BillScreenDemo(biller: p.$1, color: p.$4),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        pad(const MizSectionHeader(title: 'Services')),
+        const SizedBox(height: 12),
+        pad(MizServiceGrid(items: grid, onTap: (i) => gridIndex[i] < 0 ? _more() : _openCategory(context, gridIndex[i]))),
+        const SizedBox(height: 24),
+        MizShelf(
+          title: 'Popular now',
+          subtitle: 'What people pay most this week',
+          onSeeAll: () => _openCategory(context, 0),
+          children: [
+            for (final b in popular) MizShelfTile(name: b.name, color: b.color, caption: _catName(b.cat), badge: b.badge, onTap: () => _openBiller(context, b)),
+          ],
+        ),
+        const SizedBox(height: 20),
+        MizShelf(title: 'Bills', onSeeAll: () => _openCategory(context, 3), children: shelf(3)),
+        const SizedBox(height: 20),
+        MizShelf(title: 'Gaming', onSeeAll: () => _openCategory(context, 6), children: shelf(6)),
+        const SizedBox(height: 24),
+      ];
+    }
     return Scaffold(
       backgroundColor: MizColors.gray50,
-      appBar: MizBrandAppBar(backgroundColor: MizColors.gray50, onNotifications: () {}),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar.medium(
+            pinned: true,
+            backgroundColor: MizColors.gray50,
+            surfaceTintColor: Colors.transparent,
+            automaticallyImplyLeading: false,
+            title: Text('Marketplace', style: miz.text.h5.copyWith(color: MizColors.gray900)),
+            actions: [
+              MizNotificationBell(count: 2, onPressed: () {}),
+              const SizedBox(width: 8),
+            ],
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(60),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                child: MizSearchLauncher(onTap: () => _openSearch(context)),
+              ),
+            ),
+          ),
+          SliverList.list(children: body),
+        ],
+      ),
+      bottomNavigationBar: _nav(1),
+    );
+  }
+}
+
+/// Category page reached from the service grid or "See all": chips plus the biller grid.
+class MarketCategoryScreenDemo extends StatefulWidget {
+  const MarketCategoryScreenDemo({super.key, this.initialCat = 0});
+  final int initialCat;
+  @override
+  State<MarketCategoryScreenDemo> createState() => _MarketCategoryScreenDemoState();
+}
+
+class _MarketCategoryScreenDemoState extends State<MarketCategoryScreenDemo> {
+  late int cat = widget.initialCat;
+
+  @override
+  Widget build(BuildContext context) {
+    final list = _billers.where((b) => cat == 0 || b.cat == cat).toList();
+    return Scaffold(
+      backgroundColor: MizColors.gray50,
+      appBar: MizAppBar(title: cat == 0 ? 'All services' : _catName(cat)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Marketplace', style: context.miz.text.h5),
-          const SizedBox(height: 12),
-          MizSearchBar(hint: 'Search services', onChanged: (v) => setState(() => q = v)),
-          const SizedBox(height: 12),
-          MizCategoryStrip(items: cats, index: cat, onChanged: (i) => setState(() => cat = i)),
+          MizCategoryStrip(items: [for (final c in _marketCats) (c.icon, c.label)], index: cat, onChanged: (i) => setState(() => cat = i)),
           const SizedBox(height: 16),
-          if (error)
-            MizEmptyState(
-              tone: MizEmptyTone.error,
-              title: 'Something went wrong',
-              message: 'We could not load the services.',
-              actionLabel: 'Try again',
-              onAction: () {
-                setState(() => error = false);
-                _load();
-              },
-            )
-          else if (loading)
-            GridView.count(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 3,
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              children: List.generate(6, (_) => const MizSkeleton(height: 100, radius: MizRadius.lg)),
-            )
-          else if (list.isEmpty)
-            const MizEmptyState(title: 'No services found', icon: Iconsax.search_normal_1_copy)
+          if (list.isEmpty)
+            const MizEmptyState(title: 'Coming soon', message: 'New services are added every month.', icon: Iconsax.box_copy)
           else
             GridView.count(
               shrinkWrap: true,
@@ -758,22 +953,149 @@ class _MarketplaceScreenDemoState extends State<MarketplaceScreenDemo> {
               crossAxisSpacing: 8,
               children: [
                 for (var i = 0; i < list.length; i++)
-                  MizBillerTile(
-                    index: i,
-                    name: list[i].$1,
-                    color: list[i].$3,
-                    badge: list[i].$1 == 'Sonelgaz' ? '2%' : null,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => BillScreenDemo(biller: list[i].$1, color: list[i].$3),
-                      ),
-                    ),
-                  ),
+                  MizBillerTile(index: i, name: list[i].name, color: list[i].color, badge: list[i].badge, onTap: () => _openBiller(context, list[i])),
               ],
             ),
         ],
       ),
-      bottomNavigationBar: _nav(1),
+    );
+  }
+}
+
+/// Full-screen search: recent searches, suggestions, highlighted results and no-results state.
+class MarketSearchScreenDemo extends StatefulWidget {
+  const MarketSearchScreenDemo({super.key, this.initialQuery = ''});
+  final String initialQuery;
+  @override
+  State<MarketSearchScreenDemo> createState() => _MarketSearchScreenDemoState();
+}
+
+class _MarketSearchScreenDemoState extends State<MarketSearchScreenDemo> {
+  late final ctrl = TextEditingController(text: widget.initialQuery);
+  final recent = ['Sonelgaz', 'Djezzy 1000', 'PUBG UC'];
+
+  @override
+  Widget build(BuildContext context) {
+    final miz = context.miz;
+    final q = ctrl.text.trim();
+    final results = q.isEmpty
+        ? <_Biller>[]
+        : _billers.where((b) => b.name.toLowerCase().contains(q.toLowerCase()) || _catName(b.cat).toLowerCase().contains(q.toLowerCase())).toList();
+    return Scaffold(
+      backgroundColor: MizColors.gray50,
+      appBar: AppBar(
+        backgroundColor: MizColors.gray50,
+        surfaceTintColor: Colors.transparent,
+        leading: const MizBackButton(),
+        titleSpacing: 0,
+        title: Padding(
+          padding: const EdgeInsetsDirectional.only(end: 16),
+          child: Hero(
+            tag: 'miz-market-search',
+            child: Material(
+              type: MaterialType.transparency,
+              child: TextField(
+                controller: ctrl,
+                autofocus: true,
+                textInputAction: TextInputAction.search,
+                onChanged: (_) => setState(() {}),
+                style: miz.text.md,
+                decoration: InputDecoration(
+                  hintText: 'Search services',
+                  isDense: true,
+                  filled: true,
+                  fillColor: MizColors.white,
+                  prefixIcon: const Icon(Iconsax.search_normal_1_copy, size: 20, color: MizColors.gray500),
+                  suffixIcon: q.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'Clear search',
+                          onPressed: () => setState(ctrl.clear),
+                          icon: const Icon(Iconsax.close_circle_copy, size: 20, color: MizColors.gray500),
+                        ),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(MizRadius.md),
+                    borderSide: const BorderSide(color: MizColors.gray200),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(MizRadius.md),
+                    borderSide: const BorderSide(color: MizColors.gray200),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(MizRadius.md),
+                    borderSide: const BorderSide(color: MizColors.primary600, width: 1.5),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+      body: q.isEmpty
+          ? ListView(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              children: [
+                if (recent.isNotEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text('Recent searches', style: miz.text.lg.copyWith(fontWeight: FontWeight.w600)),
+                        ),
+                        TextButton(onPressed: () => setState(recent.clear), child: const Text('Clear')),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final r in recent)
+                          MizRecentSearchChip(
+                            label: r,
+                            onTap: () => setState(() => ctrl.text = r.split(' ').first),
+                            onRemove: () => setState(() => recent.remove(r)),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text('Suggested', style: miz.text.lg.copyWith(fontWeight: FontWeight.w600)),
+                ),
+                const SizedBox(height: 4),
+                for (final b in _billers.where((b) => ['Mobilis', 'Global eSIM', 'Yalidine', 'Free Fire'].contains(b.name)))
+                  MizSearchResultTile(name: b.name, category: _catName(b.cat), color: b.color, onTap: () => _openBiller(context, b)),
+              ],
+            )
+          : results.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.all(16),
+              child: MizEmptyState(
+                title: 'No results for "$q"',
+                message: 'Check the spelling or browse the categories.',
+                icon: Iconsax.search_normal_1_copy,
+                actionLabel: 'Browse categories',
+                onAction: () => _openCategory(context, 0),
+              ),
+            )
+          : ListView(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 4),
+                  child: Text('${results.length} result${results.length == 1 ? '' : 's'}', style: miz.text.sm.copyWith(color: MizSemanticColors.textMuted)),
+                ),
+                for (final b in results)
+                  MizSearchResultTile(name: b.name, category: _catName(b.cat), color: b.color, query: q, onTap: () => _openBiller(context, b)),
+              ],
+            ),
     );
   }
 }

@@ -36,6 +36,7 @@
     "payment-card-tile",
     "notification-tile",
     "marketplace-tiles",
+    "marketplace-entrance",
     "settings",
     "document-capture",
     "empty-state",

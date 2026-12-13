@@ -117,6 +117,20 @@ MizCopyField(label: 'My Mizaniya ID', value: '127432321')`,
     `MizCategoryStrip(items: categories, index: cat, onChanged: setCat)
 MizBillerTile(name: 'Sonelgaz', color: sonelgazYellow, onTap: openBill)
 MizProductCard(title: '4G 30 GB', price: 2000, selected: true)`, []],
+  ["marketplace-entrance", "Marketplace entrance", "Building blocks of the marketplace home: service icon grid with badges, Pay again cards, App Store style shelves with See all, a search launcher that opens full-screen search, recent-search chips and highlighted results.", comp("Marketplace entrance", "Grid, pay again, shelf"), ["MizServiceGrid", "MizService", "MizPayAgainCard", "MizShelf", "MizShelfTile", "MizSectionHeader", "MizSearchLauncher", "MizRecentSearchChip", "MizSearchResultTile"], "miz_market_entrance.dart",
+    `MizServiceGrid(
+  items: const [
+    MizService(Iconsax.mobile_copy, 'Phone'),
+    MizService(Iconsax.receipt_2_copy, 'Bills', badge: '2%'),
+    MizService(Iconsax.category_copy, 'More'),
+  ],
+  onTap: openService,
+)
+MizPayAgainCard(name: 'Djezzy', amount: 1000, detail: '0770 12 34 56', onTap: repeat)
+MizShelf(title: 'Popular now', onSeeAll: openAll, children: [
+  MizShelfTile(name: 'Sonelgaz', caption: 'Bills', badge: '2%', onTap: openBill),
+])
+MizSearchLauncher(onTap: openSearch)`, []],
   ["settings", "Settings & profile", "Profile card with copyable ID and KYC badge, settings sections and rows (value, switch or destructive) and the app version footer.", comp("Settings", "Profile and rows"), ["MizProfileHeader", "MizSettingsSection", "MizSettingsTile", "MizKycBadge", "MizAppVersion"], "miz_settings.dart",
     `MizSettingsSection(
   title: 'App Settings',
@@ -146,7 +160,7 @@ const screens = [
   ["send-money", "Send money", "Recipient by phone, Mizaniya ID or contact, recent recipients and quick amounts. A number ending in 01 shows the “does not exist” error.", screen("Send money", "Phone number"), ["tabs", "avatar", "phone-field", "amount-suggestions"]],
   ["cards", "Cards", "Saved cards with status, remove with confirmation, and the empty state.", screen("Cards", "List", "No cards"), ["payment-card-tile", "empty-state", "confirm-dialog"]],
   ["notifications", "Notifications", "Notifications and OTP history, filters, mark all as read, and the empty state.", screen("Notifications", "List", "Empty"), ["tabs", "notification-tile", "empty-state"]],
-  ["marketplace", "Marketplace", "Search, categories and services; tap a biller to open its bill form. Includes loading and error states.", screen("Marketplace", "Services", "Error"), ["search-bar", "marketplace-tiles", "empty-state"]],
+  ["marketplace", "Marketplace", "The marketplace entrance: title that shrinks on scroll, search that opens a full-screen search (recent, suggested, highlighted results, no results), promo banner, Pay again, a services grid with More, and shelves (Popular now, Bills, Gaming) with See all into each category. Includes loading and error states.", screen("Marketplace", "Services", "Loading", "Error", "Search", "Search results", "No results", "Category"), ["marketplace-entrance", "marketplace-tiles", "empty-state"]],
   ["bill-payment", "Bill payment", "Bill form with field info tips, enabled once the invoice and amount are filled.", screen("Bill payment", "Sonelgaz"), ["marketplace-tiles", "form-fields"]],
   ["more", "More & profile", "Profile with KYC status (approved, pending, rejected), settings, language picker and logout confirmation.", screen("More", "Approved", "Pending KYC", "Rejected KYC"), ["settings", "confirm-dialog"]],
   ["sign-up", "Sign up", "Three steps: phone number with terms, email code (000000 is wrong), and password with live rules.", screen("Sign up", "Phone number", "Verify code", "Password"), ["app-bar", "step-ring", "phone-field", "password-rules", "form-fields"]],

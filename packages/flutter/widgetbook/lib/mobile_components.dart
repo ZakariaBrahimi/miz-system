@@ -31,7 +31,15 @@ final appScreens = <WidgetbookComponent>[
   _c('Send money', [_uc('Phone number', (_) => const SendMoneyScreenDemo())]),
   _c('Cards', [_uc('List', (_) => const CardsScreenDemo()), _uc('No cards', (_) => const CardsScreenDemo(empty: true))]),
   _c('Notifications', [_uc('List', (_) => const NotificationsScreenDemo()), _uc('Empty', (_) => const NotificationsScreenDemo(empty: true))]),
-  _c('Marketplace', [_uc('Services', (_) => const MarketplaceScreenDemo()), _uc('Error', (_) => const MarketplaceScreenDemo(error: true))]),
+  _c('Marketplace', [
+    _uc('Services', (_) => const MarketplaceScreenDemo()),
+    _uc('Loading', (_) => const MarketplaceScreenDemo(holdLoading: true)),
+    _uc('Error', (_) => const MarketplaceScreenDemo(error: true)),
+    _uc('Search', (_) => const MarketSearchScreenDemo()),
+    _uc('Search results', (_) => const MarketSearchScreenDemo(initialQuery: 'so')),
+    _uc('No results', (_) => const MarketSearchScreenDemo(initialQuery: 'pizza')),
+    _uc('Category', (_) => const MarketCategoryScreenDemo(initialCat: 3)),
+  ]),
   _c('Bill payment', [_uc('Sonelgaz', (_) => const BillScreenDemo())]),
   _c('More', [
     _uc('Approved', (_) => const MoreScreenDemo()),
@@ -295,6 +303,7 @@ final appComponents = <WidgetbookComponent>[
     ),
   ]),
   _c('Marketplace tiles', [_uc('Categories, billers, offers', (_) => _box(const _MarketDemo()))]),
+  _c('Marketplace entrance', [_uc('Grid, pay again, shelf', (_) => _box(const _EntranceDemo()))]),
   _c('Settings', [
     _uc(
       'Profile and rows',
@@ -685,4 +694,75 @@ class _MarketDemoState extends State<_MarketDemo> {
       ),
     ],
   );
+}
+
+class _EntranceDemo extends StatelessWidget {
+  const _EntranceDemo();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: MizSearchLauncher(onTap: () {}),
+        ),
+        const SizedBox(height: 20),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: MizServiceGrid(
+            onTap: (_) {},
+            items: const [
+              MizService(Iconsax.mobile_copy, 'Phone'),
+              MizService(Iconsax.wifi_copy, 'Internet'),
+              MizService(Iconsax.receipt_2_copy, 'Bills', badge: '2%'),
+              MizService(Iconsax.truck_fast_copy, 'Delivery'),
+              MizService(Iconsax.global_copy, 'eSIM', badge: 'New'),
+              MizService(Iconsax.game_copy, 'Gaming'),
+              MizService(Iconsax.gift_copy, 'Gift cards'),
+              MizService(Iconsax.category_copy, 'More'),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        SizedBox(
+          height: 128,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            children: [
+              MizPayAgainCard(name: 'Djezzy', amount: 1000, detail: '0770 12 34 56', color: const Color(0xFFE30613), onTap: () {}),
+              const SizedBox(width: 8),
+              MizPayAgainCard(name: 'Sonelgaz', amount: 4320, detail: 'Ref. 30 2214 8810', color: const Color(0xFFF2A900), onTap: () {}),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        MizShelf(
+          title: 'Popular now',
+          onSeeAll: () {},
+          children: [
+            MizShelfTile(name: 'Djezzy', caption: 'Phone', color: const Color(0xFFE30613), onTap: () {}),
+            MizShelfTile(name: 'Sonelgaz', caption: 'Bills', badge: '2%', color: const Color(0xFFF2A900), onTap: () {}),
+            MizShelfTile(name: 'PUBG', caption: 'Gaming', color: const Color(0xFF1E293B), onTap: () {}),
+            MizShelfTile(name: 'Mobilis', caption: 'Phone', color: const Color(0xFF00A651), onTap: () {}),
+          ],
+        ),
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              MizRecentSearchChip(label: 'Sonelgaz', onTap: () {}, onRemove: () {}),
+              MizRecentSearchChip(label: 'PUBG UC', onTap: () {}, onRemove: () {}),
+            ],
+          ),
+        ),
+        MizSearchResultTile(name: 'Sonelgaz', category: 'Bills', query: 'son', color: const Color(0xFFF2A900), onTap: () {}),
+      ],
+    );
+  }
 }
